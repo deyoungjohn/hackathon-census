@@ -3,7 +3,7 @@
   "title": "2026_Hackathons_Census",
   "exported_at": "2026-10-29",
   "last_research_update": "2026-10-29",
-  "scope": "Main2026prize-filtered corpus plus authorized October exceptions; one Colosseum AI Agent unit/four awards admitted22October after extended review. Separate all-year native Colosseum archive is not merged wholesale; Stocklana main-track and Clawpump bounty units added 23 October after results publication, with other Stocklana bounty tracks deferred; Nimiq Mini Apps Competition Cycles 1 and 2 added 29 October with complete main rosters plus Community Council special mentions; Cycle 3 remains deferred.",
+  "scope": "Main2026prize-filtered corpus plus authorized October exceptions; one Colosseum AI Agent unit/four awards admitted22October after extended review. Separate all-year native Colosseum archive is not merged wholesale; Stocklana main-track and Clawpump bounty units added 23 October after results publication, with other Stocklana bounty tracks deferred; Nimiq Mini Apps Competition Cycles 1 and 2 added 29 October with complete main rosters plus Community Council special mentions; Cycle 3 remains deferred. Hedera Scaffold-HBAR Template Bounty (five $2,000 awards, results 2026-10-19) added 29 October by explicit user instruction.",
   "counts": {
     "competitions_or_independently_judged_award_units": 84,
     "rewarded_submission_records": 460,
@@ -38,7 +38,8 @@
     "competitiveness": "Retain established/funded-team, enterprise/professional-agency participation, beginner access, participant/submission scale, track and bounty distribution, award distribution, technical/resource barriers and small-team feasibility review. Required multi-person teams alone never fail this review.",
     "latest_policy_recheck": "On 2026-10-14, 17 prior team-size exclusions were reviewed: 11 reopened as deferred for independent evidence gaps, four prize-band exclusions and two other exclusions; zero new canonical additions.",
     "demo_evidence": "Unviewed is not inaccessible. Video viewing requires direct audiovisual inspection and timestamped observations. Failed URL retrieval is not by itself a failed playback attempt. Live website inspection, metadata, thumbnail and transcript review are separate evidence types.",
-    "0g_apac_exception": "Explicit user instruction October 17: admit all 23 0G APAC winners regardless of price filter; assigned prize_review_band $51k–$100k is a user review category, not a cash estimate. Published total stays 150000 mixed USDT/credits; cash remains null. Other event filters unchanged."
+    "0g_apac_exception": "Explicit user instruction October 17: admit all 23 0G APAC winners regardless of price filter; assigned prize_review_band $51k–$100k is a user review category, not a cash estimate. Published total stays 150000 mixed USDT/credits; cash remains null. Other event filters unchanged.",
+    "solana_network": "Solana winner records begin evidence_notes with \"Solana network: <mainnet|devnet|testnet|localnet_only|no_onchain_component|unknown> — <evidence>\", stating whether it applied at submission or later (Research_Strategy §37). \"(configured)\" means repository or site configuration only, not a verified deployment."
   },
   "key_field_meanings": {
     "hackathon.winner_count": "Distinct rewarded submission records in this competition unit, matching the projects array; not number of people, award categories or globally unique products.",
@@ -301,5 +302,30 @@
       "payouts_verified": 0,
       "notion_access": "none"
     }
+  },
+  "hedera_scaffold_and_solana_backfill_2026_10_29": {
+    "added_award_units": 1,
+    "added_rewarded_submissions": 5,
+    "hackathon_id": "hedera:scaffold-hbar-template-bounty:2026",
+    "results_date": "2026-10-19",
+    "solana_network_backfill": {
+      "records": 124,
+      "units": 30,
+      "counts": {
+        "unknown": 63,
+        "devnet": 35,
+        "mainnet": 12,
+        "no_onchain_component": 10,
+        "testnet": 2,
+        "localnet_only": 2
+      },
+      "deployed_contracts_set_true": 23,
+      "evidence": "solana_network_evidence_2026_10_29.json"
+    },
+    "derived_metric_rounding": "nine values rounded to strategy precision; see metric_rounding_2026_10_29.json",
+    "deferred": [
+      "MoonPay PayBox Hackathon: 13 finalists named and paid, grand-prize placements not yet announced"
+    ],
+    "limits": "No code executed, no wallets connected, no videos viewed, no payouts verified; on-chain checks used public RPC and mirror-node reads only."
   }
 }

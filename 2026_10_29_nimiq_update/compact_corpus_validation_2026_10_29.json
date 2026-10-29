@@ -1,126 +1,124 @@
 {
-  "status": "CHECK PASSED",
-  "compact_file": "hackathon_winners_compact_corpus_2026_10_29.md",
-  "census_file": "2026_Hackathons_Census_2026_10_29.jsonl",
+ "status": "CHECK PASSED",
+ "compact_file": "hackathon_winners_compact_corpus_2026_10_29.md",
+ "census_file": "2026_Hackathons_Census_2026_10_29.jsonl",
+ "award_units": 85,
+ "submissions": 465,
+ "untagged": 64,
+ "untagged_fraction": 0.1376,
+ "units_added": [
+  "hedera:scaffold-hbar-template-bounty:2026"
+ ],
+ "units_removed": [],
+ "records_added": 5,
+ "tag_counts": {
+  "GATE": 102,
+  "RECEIPT": 98,
+  "ESCROW": 18,
+  "PAY": 113,
+  "MARKET": 48,
+  "PRIVACY": 80,
+  "CREDIT": 34,
+  "TRADING": 84,
+  "IDENTITY": 37,
+  "DEVTOOL": 58,
+  "DATA": 77,
+  "RWA": 19,
+  "CHANNEL": 26,
+  "GAME": 34,
+  "MEMORY": 10,
+  "MULTIAGENT": 18,
+  "VERTICAL": 37,
+  "WORKSPACE": 9
+ },
+ "tag_changes": {
+  "GATE": 4,
+  "RECEIPT": 1,
+  "ESCROW": 1,
+  "PAY": 2,
+  "CREDIT": 1,
+  "TRADING": 5,
+  "DATA": 2
+ },
+ "density_changes_of_five_or_more": {
+  "TRADING": 5
+ },
+ "script_edits": "None. Regenerated with the existing generator after the Solana network backfill (evidence_notes only; no compact column depends on it) and the Hedera addition. E-number keys from E84 onward shifted by one because the new unit sorts by results date.",
+ "previous_receipt": {
   "award_units": 84,
   "submissions": 460,
-  "untagged": 64,
-  "untagged_fraction": 0.1391304347826087,
   "units_added": [
-    "nimiq:mini-apps-competition:2026:cycle1",
-    "nimiq:mini-apps-competition:2026:cycle2"
-  ],
-  "units_removed": [],
-  "records_added": 15,
-  "tag_counts": {
-    "GATE": 98,
-    "RECEIPT": 97,
-    "ESCROW": 17,
-    "PAY": 111,
-    "MARKET": 48,
-    "PRIVACY": 80,
-    "CREDIT": 33,
-    "TRADING": 79,
-    "IDENTITY": 37,
-    "DEVTOOL": 58,
-    "DATA": 75,
-    "RWA": 19,
-    "CHANNEL": 26,
-    "GAME": 34,
-    "MEMORY": 10,
-    "MULTIAGENT": 18,
-    "VERTICAL": 37,
-    "WORKSPACE": 9
+   "nimiq:mini-apps-competition:2026:cycle1",
+   "nimiq:mini-apps-competition:2026:cycle2"
+  ]
+ },
+ "five_random_source_checks": [
+  {
+   "event_key": "E73",
+   "project_id": "devfolio:project:e9b77a02f47f4427b9749e19c2f57ae3",
+   "project": "StayOnTask",
+   "placement": "3rd Prize",
+   "track": "Software",
+   "mechanism": "Checks AI-agent actions against intended tasks using deterministic rules, local embeddings and selective LLM… → Stages deterministic rules, local embeddings and selective",
+   "result": "PASS"
   },
-  "tag_changes": {
-    "GATE": 1,
-    "RECEIPT": 2,
-    "PAY": 2,
-    "PRIVACY": 2,
-    "IDENTITY": 1,
-    "RWA": 1,
-    "GAME": 2,
-    "VERTICAL": 2
+  {
+   "event_key": "E27",
+   "project_id": "superteam:submission:55dcd855-888c-498c-bde5-b054f423ab08",
+   "project": "AgentForge",
+   "placement": "1st place; 1000 USDC",
+   "track": "Nosana Builders Challenge: ElizaOS",
+   "mechanism": "An agent orchestration pipeline that distributes dependent tasks across Nosana GPU nodes. → Expresses dependent multi-agent work as a DAG scheduled across Nosana GPU jobs",
+   "result": "PASS"
   },
-  "density_changes_of_five_or_more": {},
-  "script_edits": "None to tag names, regexes, columns or headings. Main output regenerated with the current generator; the optional guide-driven award-unit note is unused for the main corpus.",
-  "five_random_source_checks": [
-    {
-      "event_key": "E73",
-      "project_id": "devfolio:project:e9b77a02f47f4427b9749e19c2f57ae3",
-      "project": "StayOnTask",
-      "placement": "3rd Prize",
-      "track": "Software",
-      "mechanism": "Checks AI-agent actions against intended tasks using deterministic rules, local embeddings and selective LLM review.",
-      "result": "PASS"
-    },
-    {
-      "event_key": "E27",
-      "project_id": "superteam:submission:55dcd855-888c-498c-bde5-b054f423ab08",
-      "project": "AgentForge",
-      "placement": "1st place; 1000 USDC",
-      "track": "Nosana Builders Challenge: ElizaOS",
-      "mechanism": "An agent orchestration pipeline that distributes dependent tasks across Nosana GPU nodes.",
-      "result": "PASS"
-    },
-    {
-      "event_key": "E75",
-      "project_id": "dorahacks:friendzone-2026:rob-a-base",
-      "project": "Rob a Base",
-      "placement": "4th; $1,000 in MANA",
-      "track": "Overall",
-      "mechanism": "Multiplayer base building and theft.",
-      "result": "PASS"
-    },
-    {
-      "event_key": "E50",
-      "project_id": "hackquest:0g-apac-hackathon-2026:agentra",
-      "project": "Agentra",
-      "placement": "Community Award",
-      "track": "(blank)",
-      "mechanism": "Deployable agents with subscription-based revenue mechanisms.",
-      "result": "PASS"
-    },
-    {
-      "event_key": "E57",
-      "project_id": "superteam:submission:d46f4d53-8bed-451e-b2cf-98560005e2ae",
-      "project": "BIT Agents",
-      "placement": "5th place; 500 USDG",
-      "track": "Imperial AI Agent Hackathon: Build the Agent Economy",
-      "mechanism": "(not recovered)",
-      "result": "PASS"
-    }
-  ],
-  "new_unit_checks": [
-    {
-      "event_key": "E65",
-      "hackathon_id": "nimiq:mini-apps-competition:2026:cycle1",
-      "winners": 5,
-      "main_winners": 3,
-      "special_mentions": 2,
-      "result": "PASS"
-    },
-    {
-      "event_key": "E81",
-      "hackathon_id": "nimiq:mini-apps-competition:2026:cycle2",
-      "winners": 10,
-      "main_winners": 4,
-      "special_mentions": 6,
-      "result": "PASS"
-    }
-  ],
-  "unmapped_fields": [],
-  "unverified_items": [
-    "Cycle 3 has no results; build 2026-10-14 to 2026-11-11, winners scheduled 2026-11-27, deferred.",
-    "Eight Community Council special mentions have only an announcement source; no descriptions, submission pages or demos were recovered for most, and NimBooks reports its GitHub is no longer available.",
-    "Special mentions are attached to their cycles rather than treated as a separate sub-$1,000 unit; the $800 aggregate is disclosed in cycle cash totals.",
-    "Prize currency is reported as USDT in the supplied file; current rules describe USDC for Cycle 3. Settlement was not verified and payouts are made in three monthly instalments.",
-    "Nimiq Space, NimJump and Blacktop have positive pre-start public commits; the other four main winners and all special mentions do not. No video was watched and no program was executed.",
-    "No Notion read/write occurred; workbook and deep-review sidecars were not regenerated."
-  ],
-  "new_runtime_or_video_verification": false,
-  "hashes": {
-    "census_sha256": "cd2a79148d80483219b7dda18ee15763d5cf4199ae341c80bdbdab8a82d3ac40",
-    "compact_sha256": "49eed4aa71cfc95ae834196b0d613f1aedd1dee96479975d26babc50c4bd1c5c"
+  {
+   "event_key": "E75",
+   "project_id": "dorahacks:friendzone-2026:rob-a-base",
+   "project": "Rob a Base",
+   "placement": "4th; $1,000 in MANA",
+   "track": "Overall",
+   "mechanism": "Multiplayer base building and theft. → Base theft makes interactions between players part of the game economy.",
+   "result": "PASS"
+  },
+  {
+   "event_key": "E50",
+   "project_id": "hackquest:0g-apac-hackathon-2026:agentra",
+   "project": "Agentra",
+   "placement": "Community Award",
+   "track": null,
+   "mechanism": "Deployable agents with subscription-based revenue mechanisms. → Connects agent deployment to subscriptions; recorded detail does not prove actual recurring revenue.",
+   "result": "PASS"
+  },
+  {
+   "event_key": "E57",
+   "project_id": "superteam:submission:d46f4d53-8bed-451e-b2cf-98560005e2ae",
+   "project": "BIT Agents",
+   "placement": "5th place; 500 USDG",
+   "track": "Imperial AI Agent Hackathon: Build the Agent Economy",
+   "mechanism": "(not recovered)",
+   "result": "PASS"
   }
+ ],
+ "new_unit_checks": [
+  {
+   "event_key": "E84",
+   "project_id": "hedera:scaffold-hbar-template-bounty:2026:hedera-governed-operations",
+   "project": "Hedera Governed Operations",
+   "placement": "Winner — one of five equal $2,000 awards (paid in HBAR)",
+   "track": null,
+   "mechanism": "A Scaffold-HBAR template in which a council approves operations through an account threshold key: each… → Uses native threshold keys and the Schedule Service instead of a",
+   "result": "PASS"
+  },
+  {
+   "event_key": "E84",
+   "project_id": "hedera:scaffold-hbar-template-bounty:2026:saucerswap-limit-orders",
+   "project": "SaucerSwap Limit Orders",
+   "placement": "Winner — one of five equal $2,000 awards (paid in HBAR)",
+   "track": null,
+   "mechanism": "An OrderVault contract escrows tokens with a small HBAR budget, mints an HTS NFT that represents the order… → The network re-schedules the vault's own price checks so no ",
+   "result": "PASS"
+  }
+ ],
+ "checked_at": "2026-10-29",
+ "agent_id": "claude-lead"
 }

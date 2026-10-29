@@ -8,7 +8,6 @@ Scope examples: `research: DoraHacks, 2026-10 results`, `research: deferred queu
 
 | Agent ID | Scope | Files to change | Claimed | Notes |
 |---|---|---|---|---|
-| claude-lead | research: Solana network backfill (30 units/124 records); MoonPay hackathon winners discovery; Hedera scaffold hackathon results | package canonical JSONL, new dated audit/overlay, evidence ledgers, derived exports | 2026-10-29 | In progress |
 
 ## Closed claims
 
@@ -16,3 +15,4 @@ Scope examples: `research: DoraHacks, 2026-10 results`, `research: deferred queu
 |---|---|---|---|---|
 | claude-lead | housekeeping: agent docs, protocol restore, strategy numbering, workbook rebuild, complete 29 Oct package | 2026-10-29 | 2026-10-29 | Done. Canonical data unchanged at 84/460. |
 | claude-lead | metric rounding (9 values) and Solana network rule | 2026-10-29 | 2026-10-29 | Done. 84/460 unchanged; nine values rounded per §10. |
+| claude-lead | Solana network backfill; MoonPay and Hedera discovery | 2026-10-29 | 2026-10-29 | 124 Solana records backfilled; Hedera Scaffold-HBAR bounty added (1/5); MoonPay PayBox deferred pending grand prize. Now 85/465. |

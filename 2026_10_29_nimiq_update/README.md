@@ -1,6 +1,6 @@
 # 2026 Hackathons Census — main package, 29 October 2026
 
-Current main census: **84 award units / 460 rewarded submissions**, 49 hackathon fields / 30 project fields, 45 verified pre-start commit flags.
+Current main census: **85 award units / 465 rewarded submissions**, 49 hackathon fields / 30 project fields, 46 verified pre-start commit flags.
 
 Start here:
 
@@ -9,13 +9,14 @@ Start here:
 3. `hackathons.jsonl` and `projects.jsonl` — the canonical source of truth. Edit these, never the derived files.
 4. `2026_Hackathons_Census_2026_10_29.jsonl` — derived nested export for chatbot reading (one guide line plus one line per award unit).
 5. `hackathon_winners_compact_corpus_2026_10_29.md` — derived compact corpus for ideation.
-6. `january_september_2026_review.xlsx` — derived three-sheet review workbook, regenerated 29 October at 84/460.
+6. `january_september_2026_review.xlsx` — derived three-sheet review workbook, regenerated 29 October at 85/465.
 
 Derived files (CSV, schemas, field map, nested census, compact corpus, recheck queue, workbook, this ZIP) are regenerated from the canonical pair. The routine order is in Research_Strategy §29.2.
 
 Known limits of this release:
 
-- The deep-review dossiers and gap files cover 439 records (22 October). The 21 Stocklana and Nimiq records have no dossier yet.
+- The deep-review dossiers and gap files cover 439 records (22 October). The 26 Stocklana, Nimiq and Hedera records have no dossier yet.
+- Solana winner records start `evidence_notes` with a `Solana network:` line (strategy §37–38).
 - No Notion reads or writes occurred since 22 October; Notion was last confirmed at 77/419.
 - No full video viewing, program execution or payout verification was performed.
 - Dated reports and receipts (for example `Gap_Review_2026_10_20.md`) are historical snapshots; their counts were correct on their own dates only.

@@ -1,6 +1,6 @@
 # 2026 Hackathon Winner Census
 
-Current main census (29 October 2026): **84 award units / 460 rewarded submissions**, 49 hackathon fields / 30 project fields, 45 verified pre-start commit flags.
+Current main census (29 October 2026): **85 award units / 465 rewarded submissions**, 49 hackathon fields / 30 project fields, 46 verified pre-start commit flags.
 
 **Agents: read [`AGENTS.md`](AGENTS.md) first.** Commit straight to `main`; every commit carries the agent's identifier (`[agent-id]` subject prefix and `Agent-Id:` trailer). Note what you're working on in [`CLAIMS.md`](CLAIMS.md).
 
@@ -10,7 +10,7 @@ Current main census (29 October 2026): **84 award units / 460 rewarded submissio
 |---|---|
 | `release.json` | Pointer to the current release: date, package directory, ZIP, strategy, census, compact corpus and expected counts. |
 | `2026_10_29_nimiq_update/` | Current working package. Its `hackathons.jsonl` and `projects.jsonl` are the canonical source of truth. |
-| `2026_Hackathons_Census_2026_10_29.zip` | Complete portable main package (211 members) with canonical files, exports, workbook, reports, evidence ledgers and scripts. Rebuilt 29 October as a complete package. |
+| `2026_Hackathons_Census_2026_10_29.zip` | Complete portable main package (217 members) with canonical files, exports, workbook, reports, evidence ledgers and scripts. Rebuilt 29 October as a complete package. |
 | `Research_Strategy_2026_10_29.md` | Full operating specification. Read §0 first. |
 | `RESEARCH_PROTOCOL.md` | Short policy summary. |
 | `2026_Hackathons_Census_2026_10_29.jsonl` | Nested export for chatbot reading. |
@@ -23,7 +23,8 @@ Current main census (29 October 2026): **84 award units / 460 rewarded submissio
 
 ## Known limits
 
-- The 21 Stocklana and Nimiq records have no deep-review dossier yet.
+- The 26 Stocklana, Nimiq and Hedera records have no deep-review dossier yet.
+- MoonPay's PayBox Hackathon is deferred until its grand-prize results are announced.
 - Notion reads and writes have been paused since 22 October; Notion was last confirmed at 77/419.
 - No full video viewing, program execution or payout verification was performed.
 - Commits before 29 October carry no agent identifier.
