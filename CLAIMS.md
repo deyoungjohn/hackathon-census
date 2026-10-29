@@ -8,6 +8,7 @@ Scope examples: `research: DoraHacks, 2026-10 results`, `research: deferred queu
 
 | Agent ID | Scope | Files to change | Claimed | Notes |
 |---|---|---|---|---|
+| claude-lead | research: Solana network backfill (30 units/124 records); MoonPay hackathon winners discovery; Hedera scaffold hackathon results | package canonical JSONL, new dated audit/overlay, evidence ledgers, derived exports | 2026-10-29 | In progress |
 
 ## Closed claims
 
