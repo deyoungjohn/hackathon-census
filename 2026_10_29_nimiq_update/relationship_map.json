@@ -1,0 +1,16 @@
+{
+  "hackathon_to_winners": {
+    "source_file": "hackathons.jsonl",
+    "source_key": "winner_project_ids",
+    "target_file": "projects.jsonl",
+    "target_key": "project_id",
+    "notion_property": "Winners"
+  },
+  "winner_to_hackathon": {
+    "source_file": "projects.jsonl",
+    "source_key": "hackathon_id",
+    "target_file": "hackathons.jsonl",
+    "target_key": "hackathon_id",
+    "notion_property": "Hackathon"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "candidate": "NEAR HACKATHON \u2014 Build what\u2019s next",
+  "year": 2026,
+  "status": "upcoming",
+  "build_start": "2026-11-01T00:00:00Z",
+  "submission_deadline": "2026-11-14T23:59:00Z",
+  "judging_start": "2026-11-16",
+  "results_by": "2026-11-18T23:59:00Z",
+  "prize_pool_nominal_usd": 250000,
+  "denomination": "NEAR",
+  "prizes": {
+    "grand_prize": 55000,
+    "track_first": 10000,
+    "track_second": 3000,
+    "track_third": 2000,
+    "tracks": 13
+  },
+  "tracks": [
+    "Unstoppable DeFi",
+    "Investment Thesis",
+    "Privacy & Private AI",
+    "Autonomous Business",
+    "AI Swarms",
+    "AI Security & Defense",
+    "Agent Economy",
+    "Real-World Money",
+    "Games With Real Economies",
+    "NFTs That Do Something",
+    "Memecoins With Mechanics",
+    "Social Money",
+    "Open Innovation"
+  ],
+  "roster_verified": false,
+  "source_urls": [
+    "https://nearhackathon.com/"
+  ],
+  "retrieved_at": "2026-10-20",
+  "decision": "deferred_upcoming",
+  "notes": "Official current title supersedes unsupported Build Beyond Boundaries subtitle.13tracks verified rather than attachment four broad labels. No prize-band override implied. Results deadline is scheduled, not actual."
+}

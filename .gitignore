@@ -1,0 +1,12 @@
+*:Zone.Identifier
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.env
+.env.*
+.venv/
+venv/
+node_modules/
+*.tmp
+*.log

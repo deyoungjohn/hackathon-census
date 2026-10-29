@@ -1,0 +1,16 @@
+{
+  "record_type": "corpus_metadata",
+  "title": "NEAR Hackathons and Rewarded Submissions2025\u20132026",
+  "as_of": "2026-10-20",
+  "counts": {
+    "complete_award_units": 3,
+    "rewarded_submission_records": 41,
+    "software_rewarded_submissions": 41,
+    "content_rewarded_submissions": 0,
+    "inventory_candidates": 7,
+    "main_2026_additions": 1,
+    "main_2026_projects": 13
+  },
+  "scope": "Software hackathons only. Content contests and rewarded content submissions are excluded by user instruction2026-10-20. Completed verified allocations are canonical; future and unresolved events live in inventory/pending ledgers. Only qualifying2026allocations also appear in main.",
+  "how_to_read": "One line metadata then one competition_with_projects object per included award unit. Flat canonical49/30field JSONLs plus normalized award ledger preserve multiple awards per project. Null means unknown. Demo videos unviewed."
+}

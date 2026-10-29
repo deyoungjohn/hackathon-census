@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "as_of": "2026-10-20",
+  "award_units": 3,
+  "rewarded_submission_records": 41,
+  "software_records": 41,
+  "content_records": 0,
+  "award_rows": 46,
+  "reciprocal_relations_verified": true,
+  "unique_award_ids": true,
+  "main_events": 78,
+  "main_projects": 432,
+  "prior_main_events_preserved": 77,
+  "prior_main_projects_preserved": 419,
+  "main_added_events": 1,
+  "main_added_projects": 13,
+  "main_0g_apac_winners": 23,
+  "new_positive_pre_start_commits": 0,
+  "historical_records_in_main": false,
+  "notion_field_relation_checks": 452,
+  "notion_mismatches": 0,
+  "content_removal": "30content submissions,30awards and2content-only units removed; main unchanged78/432"
+}

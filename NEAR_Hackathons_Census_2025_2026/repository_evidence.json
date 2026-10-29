@@ -1,0 +1,148 @@
+[
+  {
+    "devspot_project_id": 1112,
+    "repo_url": "https://github.com/VitalPointAI/argus",
+    "checked_on": "2026-10-20",
+    "source_url": "https://api.github.com/repos/VitalPointAI/argus/commits?until=2026-01-26T16:59:59Z&per_page=1",
+    "start_boundary": "2026-01-26T17:00:00Z",
+    "commits_before_hackathon_start": false,
+    "commit_sha": null,
+    "commit_date": null,
+    "commit_url": null,
+    "limitation": "Bounded default-branch query; inherited history and entrant-specific development unclassified. No returned pre-start commit does not prove fresh work."
+  },
+  {
+    "devspot_project_id": 1139,
+    "commits_before_hackathon_start": false,
+    "checked_on": "2026-10-20",
+    "error": "HTTP Error 404: Not Found",
+    "limitation": "Unchecked means not verified yes; history check unresolved."
+  },
+  {
+    "devspot_project_id": 1121,
+    "repo_url": "https://github.com/Nest-on-near/nest-ui",
+    "checked_on": "2026-10-20",
+    "source_url": "https://api.github.com/repos/Nest-on-near/nest-ui/commits?until=2026-01-26T16:59:59Z&per_page=1",
+    "start_boundary": "2026-01-26T17:00:00Z",
+    "commits_before_hackathon_start": false,
+    "commit_sha": null,
+    "commit_date": null,
+    "commit_url": null,
+    "limitation": "Bounded default-branch query; inherited history and entrant-specific development unclassified. No returned pre-start commit does not prove fresh work."
+  },
+  {
+    "devspot_project_id": 1145,
+    "repo_url": "https://github.com/leomanza/near-shade-coordination",
+    "checked_on": "2026-10-20",
+    "source_url": "https://api.github.com/repos/leomanza/near-shade-coordination/commits?until=2026-01-26T16:59:59Z&per_page=1",
+    "start_boundary": "2026-01-26T17:00:00Z",
+    "commits_before_hackathon_start": false,
+    "commit_sha": null,
+    "commit_date": null,
+    "commit_url": null,
+    "limitation": "Bounded default-branch query; inherited history and entrant-specific development unclassified. No returned pre-start commit does not prove fresh work."
+  },
+  {
+    "devspot_project_id": 1133,
+    "repo_url": "https://github.com/nionis/near-innovation-sandbox",
+    "checked_on": "2026-10-20",
+    "source_url": "https://api.github.com/repos/nionis/near-innovation-sandbox/commits?until=2026-01-26T16:59:59Z&per_page=1",
+    "start_boundary": "2026-01-26T17:00:00Z",
+    "commits_before_hackathon_start": false,
+    "commit_sha": null,
+    "commit_date": null,
+    "commit_url": null,
+    "limitation": "Bounded default-branch query; inherited history and entrant-specific development unclassified. No returned pre-start commit does not prove fresh work."
+  },
+  {
+    "devspot_project_id": 1092,
+    "repo_url": "https://github.com/danielgmorosan/NestHome",
+    "checked_on": "2026-10-20",
+    "source_url": "https://api.github.com/repos/danielgmorosan/NestHome/commits?until=2026-01-26T16:59:59Z&per_page=1",
+    "start_boundary": "2026-01-26T17:00:00Z",
+    "commits_before_hackathon_start": false,
+    "commit_sha": null,
+    "commit_date": null,
+    "commit_url": null,
+    "limitation": "Bounded default-branch query; inherited history and entrant-specific development unclassified. No returned pre-start commit does not prove fresh work."
+  },
+  {
+    "devspot_project_id": 1094,
+    "repo_url": "https://github.com/vg239/privateRAG",
+    "checked_on": "2026-10-20",
+    "source_url": "https://api.github.com/repos/vg239/privateRAG/commits?until=2026-01-26T16:59:59Z&per_page=1",
+    "start_boundary": "2026-01-26T17:00:00Z",
+    "commits_before_hackathon_start": false,
+    "commit_sha": null,
+    "commit_date": null,
+    "commit_url": null,
+    "limitation": "Bounded default-branch query; inherited history and entrant-specific development unclassified. No returned pre-start commit does not prove fresh work."
+  },
+  {
+    "devspot_project_id": 1102,
+    "commits_before_hackathon_start": false,
+    "checked_on": "2026-10-20",
+    "error": "HTTP Error 404: Not Found",
+    "limitation": "Unchecked means not verified yes; history check unresolved."
+  },
+  {
+    "devspot_project_id": 1117,
+    "repo_url": "https://github.com/harjaapdhillon16/privy-finance",
+    "checked_on": "2026-10-20",
+    "source_url": "https://api.github.com/repos/harjaapdhillon16/privy-finance/commits?until=2026-01-26T16:59:59Z&per_page=1",
+    "start_boundary": "2026-01-26T17:00:00Z",
+    "commits_before_hackathon_start": false,
+    "commit_sha": null,
+    "commit_date": null,
+    "commit_url": null,
+    "limitation": "Bounded default-branch query; inherited history and entrant-specific development unclassified. No returned pre-start commit does not prove fresh work."
+  },
+  {
+    "devspot_project_id": 943,
+    "repo_url": "https://github.com/cuongdcdev/openclaw-near-skills",
+    "checked_on": "2026-10-20",
+    "source_url": "https://api.github.com/repos/cuongdcdev/openclaw-near-skills/commits?until=2026-01-26T16:59:59Z&per_page=1",
+    "start_boundary": "2026-01-26T17:00:00Z",
+    "commits_before_hackathon_start": false,
+    "commit_sha": null,
+    "commit_date": null,
+    "commit_url": null,
+    "limitation": "Bounded default-branch query; inherited history and entrant-specific development unclassified. No returned pre-start commit does not prove fresh work."
+  },
+  {
+    "devspot_project_id": 998,
+    "repo_url": "https://github.com/TheDarrk/N-agent",
+    "checked_on": "2026-10-20",
+    "source_url": "https://api.github.com/repos/TheDarrk/N-agent/commits?until=2026-01-26T16:59:59Z&per_page=1",
+    "start_boundary": "2026-01-26T17:00:00Z",
+    "commits_before_hackathon_start": false,
+    "commit_sha": null,
+    "commit_date": null,
+    "commit_url": null,
+    "limitation": "Bounded default-branch query; inherited history and entrant-specific development unclassified. No returned pre-start commit does not prove fresh work."
+  },
+  {
+    "devspot_project_id": 932,
+    "repo_url": "https://github.com/iJ03l/crixen",
+    "checked_on": "2026-10-20",
+    "source_url": "https://api.github.com/repos/iJ03l/crixen/commits?until=2026-01-26T16:59:59Z&per_page=1",
+    "start_boundary": "2026-01-26T17:00:00Z",
+    "commits_before_hackathon_start": false,
+    "commit_sha": null,
+    "commit_date": null,
+    "commit_url": null,
+    "limitation": "Bounded default-branch query; inherited history and entrant-specific development unclassified. No returned pre-start commit does not prove fresh work."
+  },
+  {
+    "devspot_project_id": 1175,
+    "repo_url": "https://github.com/akashbiswas0/Cabo",
+    "checked_on": "2026-10-20",
+    "source_url": "https://api.github.com/repos/akashbiswas0/Cabo/commits?until=2026-01-26T16:59:59Z&per_page=1",
+    "start_boundary": "2026-01-26T17:00:00Z",
+    "commits_before_hackathon_start": false,
+    "commit_sha": null,
+    "commit_date": null,
+    "commit_url": null,
+    "limitation": "Bounded default-branch query; inherited history and entrant-specific development unclassified. No returned pre-start commit does not prove fresh work."
+  }
+]

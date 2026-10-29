@@ -1,0 +1,807 @@
+[
+  {
+    "key": "devspot_event",
+    "url": "https://near-innovation-sandbox.devspot.app/",
+    "final_url": "https://near-innovation-sandbox.devspot.app/",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "4ef5e87e8069a71c1ad1bff6b11d8b6a4aeb66062754fbd48bb8049b9e2023cf",
+    "bytes": 44016
+  },
+  {
+    "key": "coinbase",
+    "url": "https://near.org/blog/coinbase-onchain-ai-hackathon",
+    "final_url": "https://near.org/blog/coinbase-onchain-ai-hackathon",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "3598b2c0cb7ffc465407fc67dcb7e42dc50b573787c7d7c9f150699ccc45e406",
+    "bytes": 147293
+  },
+  {
+    "key": "useful_rules",
+    "url": "https://luma.com/7jqs1l34",
+    "final_url": "https://luma.com/7jqs1l34",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "d03ae48a09f996c26a0a807dd5d3818ba9026b028f4ac5f7411cbbe8c3dc7ab8",
+    "bytes": 205668
+  },
+  {
+    "key": "1t_home",
+    "url": "https://1t-agents.devpost.com/",
+    "final_url": "https://1t-agents.devpost.com/",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "b10adbe7f5247aae81f4f59aabcd2a3b5deebf4c99afca3468231c25e5cbc035",
+    "bytes": 200977
+  },
+  {
+    "key": "1t_rules",
+    "url": "https://1t-agents.devpost.com/rules",
+    "final_url": "https://1t-agents.devpost.com/rules",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "e6fd76f592e9f902e5876c882bb0487304698f296053bdb1d109d02f3b5cbcce",
+    "bytes": 187160
+  },
+  {
+    "key": "devspot_1112",
+    "url": "https://devspot.app/projects/1112",
+    "final_url": "https://devspot.app/projects/1112",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "f0d3e7590da2c774a478fe2e3113def3e749e69addbd45408cad9c22f9185a17",
+    "bytes": 40751
+  },
+  {
+    "key": "devspot_1139",
+    "url": "https://devspot.app/projects/1139",
+    "final_url": "https://devspot.app/projects/1139",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "38c91566740795b59e559791ccb3456728658496093c02f2b23826d6af2b8d99",
+    "bytes": 36561
+  },
+  {
+    "key": "devspot_1121",
+    "url": "https://devspot.app/projects/1121",
+    "final_url": "https://devspot.app/projects/1121",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "23a7858c352aba6dea92038662cca5844d0ec121694cd74d646cf0e904462da0",
+    "bytes": 36404
+  },
+  {
+    "key": "devspot_1145",
+    "url": "https://devspot.app/projects/1145",
+    "final_url": "https://devspot.app/projects/1145",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "5644fa4327d7f841116a288e556d186cb693d7c64d3cfe4244fd62a3e3b5a0f3",
+    "bytes": 36863
+  },
+  {
+    "key": "devspot_1092",
+    "url": "https://devspot.app/projects/1092",
+    "final_url": "https://devspot.app/projects/1092",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "66ffd69e5a40a89678b51344c82c25eeaaa2224afe20ebe0a7c0530b11e601ec",
+    "bytes": 36893
+  },
+  {
+    "key": "devspot_943",
+    "url": "https://devspot.app/projects/943",
+    "final_url": "https://devspot.app/projects/943",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "1e03167828957ca0719401a9f84aa72f99550e131d303b8b68a5daa0f07fe271",
+    "bytes": 36827
+  },
+  {
+    "key": "devspot_1175",
+    "url": "https://devspot.app/projects/1175",
+    "final_url": "https://devspot.app/projects/1175",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "99dd55c00d384fb0aad8adee26a77473216fe89e2042a082edd7689d34f5922d",
+    "bytes": 36559
+  },
+  {
+    "key": "devspot_932",
+    "url": "https://devspot.app/projects/932",
+    "final_url": "https://devspot.app/projects/932",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "5b26d2dc995c9c74f4e37c2eaa3d4ebaf6838a02df1f7c9daaed794f3a25e8fa",
+    "bytes": 36720
+  },
+  {
+    "key": "devspot_1094",
+    "url": "https://devspot.app/projects/1094",
+    "final_url": "https://devspot.app/projects/1094",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "41da1d969602a03058364859e256993de9313979289616caa0fd00e6fefee7d6",
+    "bytes": 36948
+  },
+  {
+    "key": "devspot_1102",
+    "url": "https://devspot.app/projects/1102",
+    "final_url": "https://devspot.app/projects/1102",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "e8a9680aded00a91db743a44cab9eb19e4be70a31e15f929522a762cd0839603",
+    "bytes": 41032
+  },
+  {
+    "key": "devspot_998",
+    "url": "https://devspot.app/projects/998",
+    "final_url": "https://devspot.app/projects/998",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "97b781501fd565a6bb3601bae476ded1d3350f43751983fddc05842f6e3a3e49",
+    "bytes": 36762
+  },
+  {
+    "key": "1t_gallery_2",
+    "url": "https://1t-agents.devpost.com/project-gallery?page=2",
+    "final_url": "https://1t-agents.devpost.com/project-gallery?page=2",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "dc42aa020f623ad3e745949f92f9bf6fec65899503b12d18210d20bb0bfb6139",
+    "bytes": 187926
+  },
+  {
+    "key": "1t_gallery_3",
+    "url": "https://1t-agents.devpost.com/project-gallery?page=3",
+    "final_url": "https://1t-agents.devpost.com/project-gallery?page=3",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "168feac7cdc2eab1f00e4d91714675eaac8f11828f5a5c03a34936e675b62d53",
+    "bytes": 184580
+  },
+  {
+    "key": "1t_gallery_4",
+    "url": "https://1t-agents.devpost.com/project-gallery?page=4",
+    "final_url": "https://1t-agents.devpost.com/project-gallery?page=4",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "7ff12f6c228761121e1c6005f3879916fb41d73daddf06eaf92ac2307d4861ef",
+    "bytes": 189868
+  },
+  {
+    "key": "1t_gallery_5",
+    "url": "https://1t-agents.devpost.com/project-gallery?page=5",
+    "final_url": "https://1t-agents.devpost.com/project-gallery?page=5",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "2cf46fe56036907a56db5ae22ef0ccaaf8b697d051ea790280ac931a6cb13e65",
+    "bytes": 183961
+  },
+  {
+    "key": "1t_gallery_6",
+    "url": "https://1t-agents.devpost.com/project-gallery?page=6",
+    "final_url": "https://1t-agents.devpost.com/project-gallery?page=6",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "aa585fab80bdebc887d4e4eac9d8f52ab3803fcfdca29bb9b17ba9f2d0bc57ad",
+    "bytes": 167345
+  },
+  {
+    "key": "devspot_1094_slug",
+    "url": "https://devspot.app/projects/private-rag-1094",
+    "final_url": "https://devspot.app/projects/private-rag-1094",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "9d6eddc8a6b6b6bb76df7c6fc4e16322f1f62713fb792498a47f2ad428a12cff",
+    "bytes": 40802
+  },
+  {
+    "key": "devspot_1175_slug",
+    "url": "https://devspot.app/projects/cabo-1175",
+    "final_url": "https://devspot.app/projects/cabo-1175",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "c1cf5f0102d7dafc4f980be27c2e78f6a9cd319b7ef696c500995105f3955ee1",
+    "bytes": 40399
+  },
+  {
+    "key": "devspot_998_slug",
+    "url": "https://devspot.app/projects/neptune-ai-998",
+    "final_url": "https://devspot.app/projects/neptune-ai-998",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "cda274cd260b504fd0dd75e3eebdf9c5eff88f83953305289ea00ae3234417c6",
+    "bytes": 40614
+  },
+  {
+    "key": "devspot_943_slug",
+    "url": "https://devspot.app/projects/near-skills-for-openclaw-943",
+    "final_url": "https://devspot.app/projects/near-skills-for-openclaw-943",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "0dc7f699e1333d14430200bef24643e5752e80fa3ee26c48869d26237f6cf53c",
+    "bytes": 40720
+  },
+  {
+    "key": "devspot_1121_slug",
+    "url": "https://devspot.app/projects/nest-1121",
+    "final_url": "https://devspot.app/projects/nest-1121",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "8b126f28463ea093e951474b30fe454486a301b97191f97669c70f50e3b3dac1",
+    "bytes": 40244
+  },
+  {
+    "key": "devspot_1145_slug",
+    "url": "https://devspot.app/projects/delibera-1145",
+    "final_url": "https://devspot.app/projects/delibera-1145",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "140d4b6dceb7ac5e93f6ecbc3d8f53a100b8591809f88b84ca559b0f2f9c6b8d",
+    "bytes": 40711
+  },
+  {
+    "key": "devspot_1139_slug",
+    "url": "https://devspot.app/projects/clankr-1139",
+    "final_url": "https://devspot.app/projects/clankr-1139",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "d08ac41f3e6583714e5ec9e601adfa1434afe6e78253d91a87a28ceeb982497a",
+    "bytes": 40405
+  },
+  {
+    "key": "devspot_932_slug",
+    "url": "https://devspot.app/projects/crixen-ai-932",
+    "final_url": "https://devspot.app/projects/crixen-ai-932",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "4fc7342e2e9053f4af1957d32fcae7eb6c9fa417a5114527d0cd881a0148b47a",
+    "bytes": 40570
+  },
+  {
+    "key": "devspot_1092_slug",
+    "url": "https://devspot.app/projects/nesthome-1092",
+    "final_url": "https://devspot.app/projects/nesthome-1092",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "74815741649e0f1be2df4d8758b8dabf011e2ae1cfa3d28074b47770e6e0f4cb",
+    "bytes": 40741
+  },
+  {
+    "key": "chunk_5303-c3592816fceb35e4.js",
+    "url": "https://devspot.app/_next/static/chunks/5303-c3592816fceb35e4.js",
+    "final_url": "https://devspot.app/_next/static/chunks/5303-c3592816fceb35e4.js",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "8129e1f775b0418b10fc42cb09116386d17fbb26b0c34d704539d72f9e99fa8a",
+    "bytes": 63296
+  },
+  {
+    "key": "chunk_9041-9b245dffc4460e03.js",
+    "url": "https://devspot.app/_next/static/chunks/9041-9b245dffc4460e03.js",
+    "final_url": "https://devspot.app/_next/static/chunks/9041-9b245dffc4460e03.js",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "b49b05e4de8cc2a40a8144bdb31e164d89a71686f678414de95e6c70f1b34229",
+    "bytes": 15221
+  },
+  {
+    "key": "chunk_4871-73d6c33b472026bf.js",
+    "url": "https://devspot.app/_next/static/chunks/4871-73d6c33b472026bf.js",
+    "final_url": "https://devspot.app/_next/static/chunks/4871-73d6c33b472026bf.js",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "69d49c7d6252b2bf86dd9403a5d60d346f64e5ff56191f5fdff084123b7db35d",
+    "bytes": 193587
+  },
+  {
+    "key": "chunk_page-3b2eed2cd78aa78c.js",
+    "url": "https://devspot.app/_next/static/chunks/app/%5Blocale%5D/(dashboard)/hackathons/%5Bhackathon%5D/page-3b2eed2cd78aa78c.js",
+    "final_url": "https://devspot.app/_next/static/chunks/app/%5Blocale%5D/(dashboard)/hackathons/%5Bhackathon%5D/page-3b2eed2cd78aa78c.js",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "e0ef339504828cc81fcf4cb7978886069abb4cf9a3dd3c97a529b734766945fe",
+    "bytes": 242
+  },
+  {
+    "key": "1t_project_dailies-dailies-read-all-about-it",
+    "url": "https://devpost.com/software/dailies-dailies-read-all-about-it",
+    "final_url": "https://devpost.com/software/dailies-dailies-read-all-about-it",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "7fe80d780c32702b38dc27cfda88b39c3f0bdccbc70adaedab3679c3d1950ce0",
+    "bytes": 135320
+  },
+  {
+    "key": "1t_project_hedgefi",
+    "url": "https://devpost.com/software/hedgefi",
+    "final_url": "https://devpost.com/software/hedgefi",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "dd7493b109622855ec908b6069fa6b18e00e2e286ff0ece6109bb2dd1ce9bf2d",
+    "bytes": 137457
+  },
+  {
+    "key": "1t_project_betvex-ai-agent",
+    "url": "https://devpost.com/software/betvex-ai-agent",
+    "final_url": "https://devpost.com/software/betvex-ai-agent",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "058eef939e0e9a5d36e52e79bf1100babb4328f9e8aa665c5a35a87baa6f86a1",
+    "bytes": 137369
+  },
+  {
+    "key": "1t_project_balancer-ai-agent",
+    "url": "https://devpost.com/software/balancer-ai-agent",
+    "final_url": "https://devpost.com/software/balancer-ai-agent",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "92bc18ba6b0e343f72bf427251247bc5bea4d631dc282e430137b755742483f3",
+    "bytes": 137643
+  },
+  {
+    "key": "1t_project_bitcoin-agent",
+    "url": "https://devpost.com/software/bitcoin-agent",
+    "final_url": "https://devpost.com/software/bitcoin-agent",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "f0bb551dd38604338a8738adbbd28f0b4b6a1cd3cfee2aadc57a2501f6c116fa",
+    "bytes": 134788
+  },
+  {
+    "key": "1t_project_commchain",
+    "url": "https://devpost.com/software/commchain",
+    "final_url": "https://devpost.com/software/commchain",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "fe7bd7d60aab58565493f3a43a8110b908eb622ccb5cccf4956191a3f436453f",
+    "bytes": 137692
+  },
+  {
+    "key": "1t_project_near-social-scheduler",
+    "url": "https://devpost.com/software/near-social-scheduler",
+    "final_url": "https://devpost.com/software/near-social-scheduler",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "1de5ba7d64af5661af4da76891114a97ea7aebcb0bb99edf9b6d69f014bdc5e8",
+    "bytes": 136317
+  },
+  {
+    "key": "1t_project_aigency",
+    "url": "https://devpost.com/software/aigency",
+    "final_url": "https://devpost.com/software/aigency",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "eeca57f04eda0b70cfebc86caba22a022ae7231e0a55932f6dc08297a0d246c8",
+    "bytes": 145761
+  },
+  {
+    "key": "1t_project_x-dropbot",
+    "url": "https://devpost.com/software/x-dropbot",
+    "final_url": "https://devpost.com/software/x-dropbot",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "345861a046427b6099bb5c6a641af835026350f72215a0d21905dc790c354e41",
+    "bytes": 132607
+  },
+  {
+    "key": "1t_project_saslinger",
+    "url": "https://devpost.com/software/saslinger",
+    "final_url": "https://devpost.com/software/saslinger",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "fc1c7544f604db439440e1659ea5638d0c7ef98be921dc89178e6c1fb6ab5df3",
+    "bytes": 137293
+  },
+  {
+    "key": "1t_project_ping-subscription-shade-agent",
+    "url": "https://devpost.com/software/ping-subscription-shade-agent",
+    "final_url": "https://devpost.com/software/ping-subscription-shade-agent",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "8f1c37a88aeee5417edb7e2a2a0d287d850a9e107c1e64510061c3548bbfec8c",
+    "bytes": 136334
+  },
+  {
+    "key": "1t_project_multai-agent-builders",
+    "url": "https://devpost.com/software/multai-agent-builders",
+    "final_url": "https://devpost.com/software/multai-agent-builders",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "dd74a7d93444abf3553eb92c74543182345821b6d79cd6cf28e0756e40f3643c",
+    "bytes": 133763
+  },
+  {
+    "key": "1t_project_need-of-escrow",
+    "url": "https://devpost.com/software/need-of-escrow",
+    "final_url": "https://devpost.com/software/need-of-escrow",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "49381018153957db4a808ff8b5b105f4ddd8ad062206f0929bc097648bc7353d",
+    "bytes": 133746
+  },
+  {
+    "key": "1t_project_near-anti-rug-ai-agent-zodpsq",
+    "url": "https://devpost.com/software/near-anti-rug-ai-agent-zodpsq",
+    "final_url": "https://devpost.com/software/near-anti-rug-ai-agent-zodpsq",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "6957345def3062e6c4f1290b3f222125ec3d8f1190ed54f72d6c9ea7867528f7",
+    "bytes": 132517
+  },
+  {
+    "key": "1t_project_squidchain",
+    "url": "https://devpost.com/software/squidchain",
+    "final_url": "https://devpost.com/software/squidchain",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "687cdedec9634b334538f5b0dcf13cc53cdf587cf3275fc83e278846b669ef07",
+    "bytes": 137722
+  },
+  {
+    "key": "1t_project_ava-social-layer-for-ai-agents",
+    "url": "https://devpost.com/software/ava-social-layer-for-ai-agents",
+    "final_url": "https://devpost.com/software/ava-social-layer-for-ai-agents",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "b4c7cd1e31262fc156080b06a89dea0bb24164381362f31d7a09c969ab10b842",
+    "bytes": 149436
+  },
+  {
+    "key": "1t_project_ai-apocalypse-chain",
+    "url": "https://devpost.com/software/ai-apocalypse-chain",
+    "final_url": "https://devpost.com/software/ai-apocalypse-chain",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "71cda6ea4f319b82d4962d8d336ea6c99d59dc0ec5fe4aa46a9b020ff875b750",
+    "bytes": 141452
+  },
+  {
+    "key": "1t_project_icanguess-ai",
+    "url": "https://devpost.com/software/icanguess-ai",
+    "final_url": "https://devpost.com/software/icanguess-ai",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "cc76f3961447e5c75fa7316c83305dbcd2ce2306daa19c57b721b56b585b97de",
+    "bytes": 136214
+  },
+  {
+    "key": "1t_project_ideapulse",
+    "url": "https://devpost.com/software/ideapulse",
+    "final_url": "https://devpost.com/software/ideapulse",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "e045c92f100b17c310468dc1c4fea66ef0ac44c02cdd65fd540d3820a0cb46b9",
+    "bytes": 147279
+  },
+  {
+    "key": "1t_project_fluxfolio",
+    "url": "https://devpost.com/software/fluxfolio",
+    "final_url": "https://devpost.com/software/fluxfolio",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "c55e3bc054f0e544a559b066938d484e5a7ddaf34646b81240117eec83217ad5",
+    "bytes": 129807
+  },
+  {
+    "key": "1t_project_betbotx",
+    "url": "https://devpost.com/software/betbotx",
+    "final_url": "https://devpost.com/software/betbotx",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "32b076f666bc6cbd514a11ee287fa70eaa34951aed572acfedbfb2ca9f2bb046",
+    "bytes": 133221
+  },
+  {
+    "key": "1t_project_coolfi",
+    "url": "https://devpost.com/software/coolfi",
+    "final_url": "https://devpost.com/software/coolfi",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "c668e3c6e29b9caff9dadde3082251d965797f5b11a7eba394d0bc9add79c65b",
+    "bytes": 141402
+  },
+  {
+    "key": "1t_project_gt",
+    "url": "https://devpost.com/software/gt",
+    "final_url": "https://devpost.com/software/gt",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "2d6ca38c23122618d50dc01c84834071a4fadc70a4ab2db6925022f0d74d3dee",
+    "bytes": 126667
+  },
+  {
+    "key": "1t_project_123-2a56po",
+    "url": "https://devpost.com/software/123-2a56po",
+    "final_url": "https://devpost.com/software/123-2a56po",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "a5dedcdec163039976cf21d9136a3330d0e8134cd3b2e9bc24d3c8510753ca4a",
+    "bytes": 139670
+  },
+  {
+    "key": "1t_project_veax-ai-agent",
+    "url": "https://devpost.com/software/veax-ai-agent",
+    "final_url": "https://devpost.com/software/veax-ai-agent",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "3144faa18081157339bc2d649d4cf845e5986fb67380d0e8795550cb1e18c52f",
+    "bytes": 135641
+  },
+  {
+    "key": "1t_announcement",
+    "url": "https://1t-agents.devpost.com/updates/34519-and-the-winner-is",
+    "final_url": "https://1t-agents.devpost.com/updates/34519-and-the-winner-is",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "210b0afade3c4287a8437a5d8eed785146e1288d2c0e35358f16594c9c8ea6c7",
+    "bytes": 124137
+  },
+  {
+    "key": "api_event_",
+    "url": "https://devspot.app/api/hackathons/55",
+    "final_url": "https://devspot.app/api/hackathons/55",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "ccfe493fe75e6fbf7fbac5d203d6920e34e71e768db5026a76c4e5af3cea735e",
+    "bytes": 4369
+  },
+  {
+    "key": "api_event_overview",
+    "url": "https://devspot.app/api/hackathons/55/overview",
+    "final_url": "https://devspot.app/api/hackathons/55/overview",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "7dc96108854be8d132cd0eb4b2fa35bac2f0510d9d2261870e105c25b38aa1b1",
+    "bytes": 7324
+  },
+  {
+    "key": "api_event_challenges",
+    "url": "https://devspot.app/api/hackathons/55/challenges?page=1&page_size=50",
+    "final_url": "https://devspot.app/api/hackathons/55/challenges?page=1&page_size=50",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "4665e348fc215f1a5f916f32e11443a0e13ba9a515747a6ff6f30a556513266a",
+    "bytes": 26877
+  },
+  {
+    "key": "api_event_schedule",
+    "url": "https://devspot.app/api/hackathons/55/schedule",
+    "final_url": "https://devspot.app/api/hackathons/55/schedule",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "18215533a3b20094ba380128207047aa623117f6e6989ce147b82eb6a7c55054",
+    "bytes": 4201
+  },
+  {
+    "key": "api_event_resources",
+    "url": "https://devspot.app/api/hackathons/55/resources",
+    "final_url": "https://devspot.app/api/hackathons/55/resources",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "e7d66cae5b2f26074c20ec43c16df7f2e4b4beaf517dc1f38bca656b8a8f0bb8",
+    "bytes": 3382
+  },
+  {
+    "key": "api_event_prizes",
+    "url": "https://devspot.app/api/hackathons/55/prizes",
+    "final_url": "https://devspot.app/api/hackathons/55/prizes",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "12cf62e0f9312510a301c4d88d0cf0eba38668ebf2a13b97fd10223ba6837a99",
+    "bytes": 30309
+  },
+  {
+    "key": "api_event_announcements",
+    "url": "https://devspot.app/api/hackathons/55/announcements",
+    "final_url": "https://devspot.app/api/hackathons/55/announcements",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "e0e4b85269c93b9854f5e8f04acd3614b823b8e02aebcc81a6c6feac6dace6f0",
+    "bytes": 141
+  },
+  {
+    "key": "api_event_leaderboard",
+    "url": "https://devspot.app/api/hackathons/55/leaderboard",
+    "final_url": "https://devspot.app/api/hackathons/55/leaderboard",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "e7c474c5517af90bf0812d60b0d6dd85f316fbd7e2559601f41bee7d2ef8e0ff",
+    "bytes": 157
+  },
+  {
+    "key": "api_event_projects",
+    "url": "https://devspot.app/api/hackathons/55/projects?page=1&page_size=100",
+    "final_url": "https://devspot.app/api/hackathons/55/projects?page=1&page_size=100",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "17c5f10cb9e4ac3a1c8e7096b455101cbe8fec79f1d55b06e89aeb4399cde6a9",
+    "bytes": 316449
+  },
+  {
+    "key": "api_project_1112",
+    "url": "https://devspot.app/api/projects/1112",
+    "final_url": "https://devspot.app/api/projects/1112",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "9526ea500982f72f338dd7e1527d0a8556efc40d95aed805ca2d4bcd2d9701de",
+    "bytes": 15411
+  },
+  {
+    "key": "api_project_1139",
+    "url": "https://devspot.app/api/projects/1139",
+    "final_url": "https://devspot.app/api/projects/1139",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "192f65708f107d74778ec78d909ae413418f77023dfcdf5fbd3ca536d7fc022c",
+    "bytes": 15118
+  },
+  {
+    "key": "api_project_1121",
+    "url": "https://devspot.app/api/projects/1121",
+    "final_url": "https://devspot.app/api/projects/1121",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "d1e9f66210e5eba833faed6e276a4a9f579e720065fba52d88764f1ad3ed08eb",
+    "bytes": 14588
+  },
+  {
+    "key": "api_project_1145",
+    "url": "https://devspot.app/api/projects/1145",
+    "final_url": "https://devspot.app/api/projects/1145",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "39ec10e5ec7628e98264cf265c5327c95c9be5c1af33fa60b2df257674907476",
+    "bytes": 22196
+  },
+  {
+    "key": "api_project_1092",
+    "url": "https://devspot.app/api/projects/1092",
+    "final_url": "https://devspot.app/api/projects/1092",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "82df6eaf822880a07dade797c497a98e8ae692e444d9d3beee2c25ae16760277",
+    "bytes": 25713
+  },
+  {
+    "key": "api_project_943",
+    "url": "https://devspot.app/api/projects/943",
+    "final_url": "https://devspot.app/api/projects/943",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "09604e6c0b8f543daf6f49bd0d59d606b75d910ce11a15508596ad8a2b9675a1",
+    "bytes": 21632
+  },
+  {
+    "key": "api_project_1175",
+    "url": "https://devspot.app/api/projects/1175",
+    "final_url": "https://devspot.app/api/projects/1175",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "3d1259dc94444f633fbc00ec5782dc7cae8b9c5c1cb841fcafa40b57c27f701d",
+    "bytes": 22204
+  },
+  {
+    "key": "api_project_932",
+    "url": "https://devspot.app/api/projects/932",
+    "final_url": "https://devspot.app/api/projects/932",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "b4f55ea71109d634cbc211f055ccc34130338e101d0e4ca3301f97fc68da7236",
+    "bytes": 12429
+  },
+  {
+    "key": "api_project_1094",
+    "url": "https://devspot.app/api/projects/1094",
+    "final_url": "https://devspot.app/api/projects/1094",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "c9700c6354093b30dc947c1c8b9a4f986b20cae869277c7001ffc7f78a726997",
+    "bytes": 15505
+  },
+  {
+    "key": "api_project_1102",
+    "url": "https://devspot.app/api/projects/1102",
+    "final_url": "https://devspot.app/api/projects/1102",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "11469b363ba8d8514097efc5a604c0d90152e0eafe050be139d1426c4db4b1a5",
+    "bytes": 15040
+  },
+  {
+    "key": "api_project_998",
+    "url": "https://devspot.app/api/projects/998",
+    "final_url": "https://devspot.app/api/projects/998",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "793f959e671321fc0c8bc3246059ecf4aab9e8ee41ac1fd12e86e582a3eb0947",
+    "bytes": 16362
+  },
+  {
+    "key": "api_project_1133",
+    "url": "https://devspot.app/api/projects/1133",
+    "final_url": "https://devspot.app/api/projects/1133",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "c028eb5770a856818f010d132ebb389daa2139b11902cf3b20a41307acd7ca68",
+    "bytes": 11718
+  },
+  {
+    "key": "api_project_1117",
+    "url": "https://devspot.app/api/projects/1117",
+    "final_url": "https://devspot.app/api/projects/1117",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "b544190d5f01b6d11a731389c34b9b13b8aa4be71b8893a1280e60a3059f5443",
+    "bytes": 14972
+  },
+  {
+    "key": "devspot_report",
+    "url": "https://devspot.app/report/h1-2026",
+    "final_url": "https://devspot.app/report/h1-2026",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "64d01c499ec5def90dd5034c91d1fd788962b65ef9608f8be9f37bac3ce3e148",
+    "bytes": 109947
+  },
+  {
+    "key": "aurora_announcement",
+    "url": "https://api.fxtwitter.com/auroraisnear/status/1934989445545275807",
+    "retrieved_at": "2026-10-20",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "key": "near_awm_announcement",
+    "url": "https://api.fxtwitter.com/NEARProtocol/status/1935075060579983615",
+    "retrieved_at": "2026-10-20",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "key": "sandbox_announcement",
+    "url": "https://api.fxtwitter.com/NEARLegion/status/2024709512184344737",
+    "retrieved_at": "2026-10-20",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "key": "sandbox",
+    "url": "https://nearn.io/nf-bo/8/",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "6198d0c3d9885ccc2043fe479f74bc6fb0d0036eaf92e115483c2aefe1cd7006",
+    "bytes": 71121
+  },
+  {
+    "key": "nearcon",
+    "url": "https://nearcon.org/",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "91e5dcb6076ec3977dcc4894c18a9d537c365293870ce3e7d617f7b785b6d44f",
+    "bytes": 134104
+  },
+  {
+    "key": "useful",
+    "url": "https://www.near.org/blog/building-useful-agents-sf-hackathon-shows-the-power-of-practical-ai",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "be6079550c7a5c36b287d22b0b5d50d5a2e4f178aee431e46571eb343099122e",
+    "bytes": 144548
+  },
+  {
+    "key": "upcoming",
+    "url": "https://nearhackathon.com/",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "460e1589702f236aca4a538aa5826005e6782c7e31b4de2415fbc12d8ddbc942",
+    "bytes": 305091
+  },
+  {
+    "key": "1t",
+    "url": "https://1t-agents.devpost.com/project-gallery",
+    "status": 200,
+    "retrieved_at": "2026-10-20",
+    "sha256": "362e4359b0c33e365c1d6f6b619b5df41f7147e3cebccf4a85b7c54c97b503e1",
+    "bytes": 196201
+  }
+]

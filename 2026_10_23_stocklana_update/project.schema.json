@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProjectResearchRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_id",
+    "project",
+    "hackathon_id",
+    "hackathon_name",
+    "placement",
+    "track",
+    "submission_url",
+    "repo_url",
+    "commits_before_hackathon_start",
+    "demo_url",
+    "team_size",
+    "solo",
+    "problem",
+    "solution",
+    "differentiators",
+    "tech_stack",
+    "deployed_contracts",
+    "ai_role",
+    "web3_role",
+    "complexity",
+    "frontend_polish",
+    "smart_contract_complexity",
+    "ai_complexity",
+    "infrastructure_requirements",
+    "sponsor_technology_use",
+    "assessment_confidence",
+    "evidence_notes",
+    "research_status",
+    "source_urls",
+    "retrieved_at"
+  ],
+  "properties": {
+    "project_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "project": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hackathon_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hackathon_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "placement": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "track": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "submission_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "repo_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "commits_before_hackathon_start": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "demo_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "team_size": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "solo": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "problem": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "solution": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "differentiators": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tech_stack": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "deployed_contracts": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "ai_role": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "web3_role": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "complexity": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "frontend_polish": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "smart_contract_complexity": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ai_complexity": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "infrastructure_requirements": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sponsor_technology_use": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "assessment_confidence": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "research_status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_urls": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "retrieved_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

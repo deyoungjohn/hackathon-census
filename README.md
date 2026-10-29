@@ -1,0 +1,10 @@
+# Hackathon research release — updated 29 October 2026
+
+This download contains two 22 October corpus packages plus the 23 October Stocklana bundle and the 29 October Nimiq update:
+
+- Colosseum_All_Published_Results_2026_10_22.zip:7native units/185public records;6complete cash-award rosters/184submissions plus1Eternal recognition whose monetary details are unknown. Includes a separate appendix of19previously recorded Frontier-related tracks/74awards.
+- 2026_Hackathons_Census_2026_10_22.zip:80award units/439submissions. Added the qualifying Colosseum AI Agent Hackathon/four official awards after extended review; all prior79/435record values preserved.
+
+Both contain canonical JSONL/CSV, schema/mappings, workbook, reports, evidence ledgers, validation and member hashes. Main also contains the regenerated compact corpus and updated complete strategy. Copies of the compact Markdown, main nested JSONL and standalone strategy are provided here for convenience. Crypto World's Fair remains judging; Eternal monetary/private-disclosure gaps remain explicit. No Notion reads or writes occurred. No full video/runtime or payout verification was performed.
+
+The 29 October update is `2026_Hackathons_Census_2026_10_29.zip` (also expanded in `2026_10_29_nimiq_update/`). It adds Nimiq Mini Apps Competition Cycle 1 (5 winners) and Cycle 2 (10 winners), including eight $100 Community Council special mentions attached to their cycles, bringing the main corpus to 84 award units / 460 rewarded submissions and 45 positive pre-start flags. Nimiq Cycle 3 has no results and remains deferred. The loose root files are dated 2026-10-29: `2026_Hackathons_Census_2026_10_29.jsonl`, `hackathon_winners_compact_corpus_2026_10_29.md` and `Research_Strategy_2026_10_29.md`. The 22 October ZIP/workbook and the 23 October Stocklana bundle remain historical snapshots. No Notion access, video review, runtime execution or payout verification was performed; the workbook and deep-review sidecars were not regenerated.

@@ -1,0 +1,273 @@
+{
+  "record_type": "dataset_guide",
+  "title": "2026_Hackathons_Census",
+  "exported_at": "2026-10-23",
+  "last_research_update": "2026-10-23",
+  "scope": "Main2026prize-filtered corpus plus authorized October exceptions; one Colosseum AI Agent unit/four awards admitted22October after extended review. Separate all-year native Colosseum archive is not merged wholesale; Stocklana main-track and Clawpump bounty units added 23 October after results publication, with other Stocklana bounty tracks deferred.",
+  "counts": {
+    "competitions_or_independently_judged_award_units": 82,
+    "rewarded_submission_records": 445,
+    "data_lines": 82,
+    "guide_lines": 1,
+    "total_jsonl_lines": 83,
+    "hackathon_attributes_per_record": 49,
+    "project_attributes_per_record": 30
+  },
+  "structure": "First line guide; then competition_with_projects with complete hackathon and nested projects in exact winner_project_ids order.",
+  "how_to_read": [
+    "Read this guide first. Treat projects nested under a competition as that competition's rewarded submissions. Use project_id and hackathon_id as identifiers, not names.",
+    "Every project.hackathon_id matches its parent hackathon.hackathon_id, and every hackathon.winner_project_ids value resolves to one nested project.project_id.",
+    "Competition records can be separate sponsor or regional award units within the same parent event. Do not count all recorded units as necessarily distinct parent hackathons. A product winning at two events has separate award records; do not silently merge those records.",
+    "All project records represent verified rewards; no redundant winner or finalist flags are needed. Exact placement and track appear in the project object. Winning does not imply profitable operation, production readiness or investment success.",
+    "Use source_urls and retrieved_at for provenance. Keep observed facts separate from assessments/inferences; preserve assessment_confidence, evidence_notes, notes and research_status. Descriptions and project claims are not independent performance audits.",
+    "null, empty arrays and blank values mean unavailable/unrecorded unless notes specify otherwise. Do not fabricate missing repositories, demos, dates, amounts, judging weights or participant numbers.",
+    "commits_before_hackathon_start=true means at least one public pre-start commit was verified. false means not verified yes; read evidence_notes. It does not prove fresh development or absence of private earlier work. Inherited fork history does not prove when event-specific work began.",
+    "A published start_date may reflect a build window or an earlier launch; consult notes before making timing comparisons. results_date is an evidenced announcement date, not automatically the planned ceremony date. Dates are ISO strings.",
+    "registrations, submissions and actual final teams are different populations. Do not substitute one for another or interpret missing counts as zero.",
+    "Use cash_prize_pool_usd for the cash-based eligibility band where known. prize_pool_usd may be an advertised mixed headline or defensible token approximation; consult prize_type and notes. Dollar-valued noncash benefits are not automatically cash.",
+    "All supplied URLs are preserved research evidence; they are not guaranteed to remain available. This export does not freshly recheck websites.",
+    "Answer questions using specific competition/project IDs and source URLs. Describe uncertainty and gaps; do not claim discovery saturation, complete deep research or guaranteed winning ideas.",
+    "Dated review sections describe historical batches. This export merges the complete canonical hackathon and project objects; separate comparative dossiers and evidence sidecars are referenced, not embedded."
+  ],
+  "current_research_rules": {
+    "participation": "Online, hybrid and in-person events are eligible. Mandatory teams of two or more are eligible; team size is descriptive, not a research exclusion. solo_allowed=no remains valid when terms explicitly prohibit solo participation; when silent, assume solo allowed. Actual entry restrictions still matter for personal competition advice.",
+    "prize_filter": "USD 1,000–50,000 normal screening; USD 51,000–100,000 extended review; above USD 100,000 and below USD 1,000 outside current main band. Separate cash/token components from credits, goods and services.",
+    "completion_and_awards": "Require concluded judging and clear rewarded-project evidence, ordinarily a complete roster for the recorded award unit. Independently judged sponsor tracks may be separate units with their own scope, allocation and complete roster; never split arbitrary pools to evade the band.",
+    "exception": "Binance Agent OS October 12 top-three study is a specifically requested partial-roster exception: three verified awards included; 50 other advertised Track A awards remain deferred. It is not a general waiver of complete-roster requirements.",
+    "elimination_tournaments": "Include every rewarded project from the earliest rewarded round and record its exact place/round; not just the final champion.",
+    "competitiveness": "Retain established/funded-team, enterprise/professional-agency participation, beginner access, participant/submission scale, track and bounty distribution, award distribution, technical/resource barriers and small-team feasibility review. Required multi-person teams alone never fail this review.",
+    "latest_policy_recheck": "On 2026-10-14, 17 prior team-size exclusions were reviewed: 11 reopened as deferred for independent evidence gaps, four prize-band exclusions and two other exclusions; zero new canonical additions.",
+    "demo_evidence": "Unviewed is not inaccessible. Video viewing requires direct audiovisual inspection and timestamped observations. Failed URL retrieval is not by itself a failed playback attempt. Live website inspection, metadata, thumbnail and transcript review are separate evidence types.",
+    "0g_apac_exception": "Explicit user instruction October 17: admit all 23 0G APAC winners regardless of price filter; assigned prize_review_band $51k–$100k is a user review category, not a cash estimate. Published total stays 150000 mixed USDT/credits; cash remains null. Other event filters unchanged."
+  },
+  "key_field_meanings": {
+    "hackathon.winner_count": "Distinct rewarded submission records in this competition unit, matching the projects array; not number of people, award categories or globally unique products.",
+    "hackathon.winner_project_ids": "Stable foreign keys resolving to nested project.project_id values.",
+    "hackathon.source_urls": "Evidence URLs for event facts and award decisions; project-specific evidence also appears on each project.",
+    "project.placement": "Exact awarded place, special category or rewarded tournament round, as recorded.",
+    "project.submission_url": "Original submission/showcase page when known, not automatically the repository.",
+    "project.repo_url": "Published source repository when known.",
+    "project.demo_url": "Recorded working demo URL when available at research time; blank/null otherwise.",
+    "project.team_size": "Actual rewarded-project team size when evidenced, not the event minimum.",
+    "project.solo": "Actual project participation evidence, distinct from event solo_allowed.",
+    "assessment_fields": "Interpret competition_signal, technical_barrier, resource_requirement, solo_feasibility, beginner_accessibility, small_team_fit, complexity and polish as documented researcher assessments; consult confidence and notes.",
+    "hackathon.prize_review_band": "Explicit review classification, not an amount; null means unclassified. May reflect a documented user override. 0G APAC is $51k–$100k by user instruction despite its 150000 mixed-value headline."
+  },
+  "canonical_source_sha256": {
+    "hackathons.jsonl": "f328e11d0fc9bc5edff25145565c7254de931c59ce0632e8f0c00316f2f22c97",
+    "projects.jsonl": "841ab8061d30420202fb83ea4e4cc74e97336fdcbb08209e9213960255f4e164"
+  },
+  "latest_targeted_review": {
+    "added_competitions": [
+      "Metamorph 2.0",
+      "NottsHack 2026 — BGA awards",
+      "NottsHack 2026 — Dash awards"
+    ],
+    "added_competition_records": 3,
+    "added_rewarded_submission_records": 18,
+    "remaining_project_identity_gaps": [
+      "byteBuilt second-place Dabang Coders",
+      "byteBuilt third-place CodeBliss"
+    ],
+    "caveats": [
+      "Complete independently judged NottsHack BGA and Dash cash allocations are included; DCAI was subsequently resolved and included; parent is not duplicated.",
+      "Backpack-only recognition remains unresolved and is not inferred to be a project win.",
+      "Metamorph results date uses the dated public September 20 recap; exact first announcement date is unknown."
+    ]
+  },
+  "handoff_followup_2026_10_16": {
+    "added_competitions": 1,
+    "added_rewarded_submissions": 3,
+    "identity_resolution": "Geek Quokkas = Turtles Must Eat",
+    "remaining_project_identity_gaps": [
+      "byteBuilt Dabang Coders",
+      "byteBuilt CodeBliss"
+    ]
+  },
+  "deep_review_2026_10_16": {
+    "scope": "original 271 IDs in cohort manifest; later 21 unchanged",
+    "coverage": {
+      "cohort_projects": 271,
+      "cohort_award_units": 57,
+      "later_records_preserved": 21,
+      "unique_github_repositories_attempted": 153,
+      "current_repository_archives_statically_inspected": 109,
+      "deadline_snapshot_attempts": 154,
+      "dated_default_branch_commits_found": 125,
+      "deadline_readmes_retrieved": 122,
+      "browser_demos_inspected": 13,
+      "project_records_with_verified_pre_start_history_after": 28,
+      "new_pre_start_positive_records": 4,
+      "deep_research_complete_records_this_pass": 0,
+      "manual_project_specific_interpretations": 159,
+      "source_retrievals": 977,
+      "source_successes": 781
+    },
+    "finding_report": "Deep_Research_Findings_2026_10_16.md",
+    "assessment_file": "deep_review_assessments_2026_10_16.json",
+    "limits": "No causal win model, blanket full replication, announcement-date proof or all-demo visual rating. Current sources may postdate awards."
+  },
+  "handoff_followup_2026_10_17": {
+    "added_units": 1,
+    "added_rewarded_submissions": 16,
+    "unit": "OKX Build X Season 2 Agent Track",
+    "final_results_date": "2026-04-26",
+    "deferred_units": [
+      "Build X Season 1 / Phase 1",
+      "Build X S2 Human Track"
+    ],
+    "report": "Attachment_Review_2026_10_17.md",
+    "videos_viewed_in_this_pass": 0,
+    "notion_counts": [
+      62,
+      308
+    ],
+    "0g_status_update": "Included subsequently by explicit user exception; see 0g_apac_inclusion_2026_10_17."
+  },
+  "0g_apac_inclusion_2026_10_17": {
+    "added_units": 1,
+    "added_rewarded_submissions": 23,
+    "prize_review_band": "$51k–$100k",
+    "advertised_prize_usd": 150000,
+    "verified_cash_prize_usd": null,
+    "report": "0G_APAC_Inclusion_2026_10_17.md"
+  },
+  "brief_expansion_2026_10_18": {
+    "new_award_units": 10,
+    "new_rewarded_records": 60,
+    "brief_event_groups": 29,
+    "report": "Discovery_Expansion_2026_10_18.md",
+    "remaining_deferred_candidates": 309,
+    "queue_candidate_labels": 699,
+    "notion_readback_checks": 2054,
+    "notion_mismatches": 0,
+    "videos_viewed": 0,
+    "new_git_history_checks": 0,
+    "limits": "Full parent rosters, exact first-publication dates and many project links remain unresolved; no saturation or causal odds claim."
+  },
+  "zama_followup_2026_10_19": {
+    "award_units": 4,
+    "rewarded_submissions": 28,
+    "pending_season1_winners": 7,
+    "notes": "Complete S2/S3/S4 rosters; only independently allocated Season1 payroll award admitted. cUSDT is confidential USDT, not credits. Published allocations are not confirmed transfers. Three added pre-launch-proxy flags; no video viewing."
+  },
+  "main_deep_review_2026_10_20": {
+    "scope": "all435 main rewarded records,79award units",
+    "dossiers": "main_deep_review_dossiers_2026_10_20.jsonl",
+    "findings": "Deep_Research_Findings_2026_10_20.md",
+    "gaps": "main_deep_review_gaps_2026_10_20.jsonl",
+    "limits": "Bounded static inspection, current visual observations and researcher interpretations; zero full videos or complete runtime replications verified.",
+    "coverage": {
+      "project_records_with_current_static_sponsor_references": 143,
+      "solutions_recovered": 10,
+      "demo_urls_recovered": 1,
+      "new_pre_start_positive_records": 4,
+      "repositories_recovered": 9,
+      "projects": 435,
+      "award_units": 79,
+      "previously_compared": 271,
+      "new_comparative_dossiers": 164,
+      "public_pages_attempted": 668,
+      "public_pages_retrieved": 583,
+      "github_repositories_attempted": 274,
+      "current_repositories_statically_inspected": 202,
+      "repo_date_phase_checks": 533,
+      "deadline_dated_commits": 226,
+      "deadline_readmes_retrieved": 221,
+      "positive_pre_start_records": 41,
+      "new_browser_observations": 6,
+      "new_live_site_visual_observations": 4,
+      "video_playback_sampled": 1,
+      "full_videos_reviewed": 0,
+      "fully_replicated": 0,
+      "missing_repositories_after": 157,
+      "missing_demo_urls_after": 212,
+      "missing_solution_after": 39,
+      "missing_problem_after": 151,
+      "missing_differentiators_after": 50,
+      "changed_fields": {
+        "evidence_notes": 435,
+        "source_urls": 202,
+        "retrieved_at": 419,
+        "problem": 159,
+        "solution": 12,
+        "differentiators": 159,
+        "frontend_polish": 4,
+        "demo_url": 1,
+        "commits_before_hackathon_start": 4,
+        "repo_url": 9
+      },
+      "input_hashes": {
+        "projects.jsonl": "57f8642717415a957d42a3cdbb8265efd1b3070c44710a8225e8c012372cc52e",
+        "hackathons.jsonl": "c509acfd35e11cc1cb51e8dce2c8fd179a6cd1c16eab723ff9706f90005d907c"
+      },
+      "static_review_limit": "Automated bounded source inspection and selected manual reading, not a full code/security audit."
+    }
+  },
+  "source_checkpoint": "2026_Hackathons_Census_2026_10_23.jsonl",
+  "compact_corpus": {
+    "generator": "compact_corpus.py",
+    "output": "hackathon_winners_compact_corpus_2026_10_23.md",
+    "standing_instruction": "Regenerate after any main census change or JSONL export, then validate and spot-check."
+  },
+  "limits": "Reward records are not unique products or people. Monetary allocations are not verified payments. Current descriptions/repositories can postdate awards. Unviewed videos and HTTP responses do not prove runtime. False pre-start flags mean not positively verified. Facts, entrant claims and assessments are distinct.",
+  "main_deep_review_2026_10_22": {
+    "coverage": 439,
+    "prior_dossiers_retained": 435,
+    "new_source_bounded_dossiers": 4,
+    "dossiers": "main_deep_review_dossiers_2026_10_22.jsonl",
+    "gaps": "main_deep_review_gaps_2026_10_22.jsonl",
+    "full_runtime_replications": 0,
+    "full_video_reviews_this_pass": 0
+  },
+  "stocklana_2026_10_23": {
+    "added_award_units": 2,
+    "added_rewarded_submissions": 6,
+    "main_track": {
+      "hackathon_id": "solana-hackathons:stocklana:main-2026",
+      "winners": 5,
+      "cash_prize_pool_usd": 100000,
+      "prize_review_band": "$51k–$100k",
+      "results_date": "2026-10-22",
+      "results_date_caveat": "Platform completed_at/updated_at date used as an approximate boundary; exact announcement date not separately located.",
+      "joint_third_places": 3,
+      "payment_status": "platform invoices pending; payout not verified"
+    },
+    "clawpump_bounty": {
+      "hackathon_id": "solana-hackathons:stocklana:clawpump-2026",
+      "winner": "Afterhours",
+      "cash_prize_pool_usd": 5000,
+      "results_date": "2026-10-14",
+      "caveat": "Bounty text advertised three winners, but the platform records one $5,000 award; complete platform-final roster treated as one."
+    },
+    "deferred_bounties": [
+      {
+        "track": "Best Use of PreStocks",
+        "amount_usd": 10000,
+        "reason": "No winners published at retrieval."
+      },
+      {
+        "track": "Best Use of Tessera, Pre-IPO stocks",
+        "amount_usd": 6000,
+        "reason": "No winners published at retrieval."
+      },
+      {
+        "track": "Best Use of Meteora DBC",
+        "amount_usd": 5000,
+        "reason": "No winners published at retrieval."
+      },
+      {
+        "track": "Best use of Pyth market data",
+        "amount_usd": null,
+        "reason": "Non-cash Pyth Pro access; no winner published at retrieval."
+      }
+    ],
+    "verification": {
+      "videos_viewed": 0,
+      "programs_executed": 0,
+      "payouts_verified": 0,
+      "notion_access": "none",
+      "source": "hackathons.solana.com public pages retrieved 2026-10-23"
+    }
+  }
+}

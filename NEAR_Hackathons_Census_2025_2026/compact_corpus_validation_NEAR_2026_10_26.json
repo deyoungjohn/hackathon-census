@@ -1,0 +1,153 @@
+{
+  "status": "CHECK PASSED",
+  "scope": "Strictly NEAR software hackathon events and rewarded winners from the separate NEAR archive; no non-NEAR events, content contests or unresolved leads.",
+  "compact_file": "hackathon_winners_compact_corpus_NEAR_2026_10_26.md",
+  "census_file": "NEAR_Hackathons_Census_2026_10_26.jsonl",
+  "source_package": "NEAR_Hackathons_Census_2025_2026",
+  "census_exported_at": "2026-10-26",
+  "canonical_research_date": "2026-10-20",
+  "award_units": 3,
+  "submissions": 41,
+  "untagged": 6,
+  "untagged_fraction": 0.14634146341463414,
+  "units": [
+    {
+      "event_key": "E01",
+      "hackathon_id": "near:one-trillion-agents:2025",
+      "name": "One Trillion Agents Hackathon",
+      "winners": 25,
+      "cash_prize_pool_usd": null,
+      "results_date": null,
+      "platform": "Devpost"
+    },
+    {
+      "event_key": "E02",
+      "hackathon_id": "near:useful-agents-sf:2025:main-podium",
+      "name": "Useful Agents SF Hackathon \u2014 Main Podium",
+      "winners": 3,
+      "cash_prize_pool_usd": 10000,
+      "results_date": "2025-04-01",
+      "platform": "Other"
+    },
+    {
+      "event_key": "E03",
+      "hackathon_id": "near:nearcon-innovation-sandbox:2026",
+      "name": "NEARCON Innovation Sandbox",
+      "winners": 13,
+      "cash_prize_pool_usd": 22500,
+      "results_date": "2026-03-03",
+      "platform": "Other"
+    }
+  ],
+  "tag_counts": {
+    "GATE": 2,
+    "RECEIPT": 2,
+    "ESCROW": 1,
+    "PAY": 2,
+    "MARKET": 21,
+    "PRIVACY": 7,
+    "CREDIT": 1,
+    "TRADING": 9,
+    "IDENTITY": 0,
+    "DEVTOOL": 5,
+    "DATA": 7,
+    "RWA": 0,
+    "CHANNEL": 1,
+    "GAME": 4,
+    "MEMORY": 1,
+    "MULTIAGENT": 3,
+    "VERTICAL": 1,
+    "WORKSPACE": 0
+  },
+  "tag_changes": {},
+  "script_edits": "Added an optional guide-driven award-unit note so this NEAR-only compact does not use generic non-NEAR examples. No tag names, regexes, columns or headings changed. Main compact regeneration with the same generator is byte-identical.",
+  "taxonomy_note": "MARKET is inflated because many award-track names contain the word 'Bounty'. This is a pre-existing cross-corpus keyword artifact, retained for comparability; tags are not judge scores.",
+  "five_random_source_checks": [
+    {
+      "event_key": "E03",
+      "project_id": "near:nearcon-innovation-sandbox:2026:devspot:1102",
+      "project": "Proof of Pulse",
+      "placement": "Winner (unranked) \u2014 NOVA Bounty",
+      "track": "NOVA Bounty",
+      "mechanism": "Biometric proof your users are real, present, and active. One API call",
+      "result": "PASS"
+    },
+    {
+      "event_key": "E01",
+      "project_id": "near:one-trillion-agents:2025:devpost:ai-apocalypse-chain",
+      "project": "AI Apocalypse Chain",
+      "placement": "Aurora: Wildcard Bounty 1st place",
+      "track": "Aurora: Wildcard Bounty 1st place",
+      "mechanism": "AI Apocalypse Chain is a decentralized AI battleground on NEAR & Aurora Cloud. AI agents control factions that evolve, strategize, and battle, while players influence\u2026",
+      "result": "PASS"
+    },
+    {
+      "event_key": "E03",
+      "project_id": "near:nearcon-innovation-sandbox:2026:devspot:1117",
+      "project": "Privy Finance",
+      "placement": "Winner (unranked) \u2014 NOVA Bounty",
+      "track": "NOVA Bounty",
+      "mechanism": "Secure AI finance copilot: encrypted docs, smart insights, goals and daily chat",
+      "result": "PASS"
+    },
+    {
+      "event_key": "E01",
+      "project_id": "near:one-trillion-agents:2025:devpost:near-social-scheduler",
+      "project": "NEAR AI Social Scheduler",
+      "placement": "Social Media Track Winner",
+      "track": "Social Media Track Winner",
+      "mechanism": "Gathers social media content, using NEAR AI to customize, translate, edit, and schedule posts.Great for groups to catch up on crypto news and research in a\u2026",
+      "result": "PASS"
+    },
+    {
+      "event_key": "E01",
+      "project_id": "near:one-trillion-agents:2025:devpost:gt",
+      "project": "Gains.Trade AI Agent",
+      "placement": "Bitte: NEAR/EVM Chain Agent Bounty \u2013 4th place",
+      "track": "Bitte: NEAR/EVM Chain Agent Bounty \u2013 4th place",
+      "mechanism": "Gains.Trade AI Agent to assist decentralised leveraged trading",
+      "result": "PASS"
+    }
+  ],
+  "new_unit_checks": [
+    {
+      "event_key": "E01",
+      "hackathon_id": "near:one-trillion-agents:2025",
+      "winners": 25,
+      "result": "PASS"
+    },
+    {
+      "event_key": "E02",
+      "hackathon_id": "near:useful-agents-sf:2025:main-podium",
+      "winners": 3,
+      "result": "PASS"
+    },
+    {
+      "event_key": "E03",
+      "hackathon_id": "near:nearcon-innovation-sandbox:2026",
+      "winners": 13,
+      "result": "PASS"
+    }
+  ],
+  "unmapped_fields": [],
+  "excluded_non_near_or_unresolved": [
+    "NEAR HACKATHON \u2014 Build what's next (upcoming; no winners)",
+    "Coinbase Onchain AI Hackathon \u2014 NEAR bounties (incomplete pool/roster)",
+    "Agents Without Masters (HACKBOX / Aurora / NEAR) (incomplete roster)",
+    "NEARCON Agent Wars (named winners/value unresolved)",
+    "Content contests and content-only units (removed by prior user instruction)"
+  ],
+  "unverified_items": [
+    "One Trillion Agents has no verified exact results_date; its advertised 102,550 mixed pool is not used as cash and 10,000 in advertised categories had no assigned gallery recipient.",
+    "Useful Agents SF represents only the complete 10,000 main podium; parent sponsor recipients/splits remain unresolved.",
+    "NEARCON sponsor settlement is not independently verified; six main awards have platform payout records; 485 vs 484 registrations conflict preserved.",
+    "No demo video was watched; no repository code was executed; no Notion read/write occurred.",
+    "ai_role and web3_role remain unknown in the source NEAR records and were not inferred; sponsor code references were not assessed by the NEAR package."
+  ],
+  "new_runtime_or_video_verification": false,
+  "hashes": {
+    "census_sha256": "97ccb26761a1fc59bd62e9a0753072a4db2beef41b759c9eb0335b480dd3e29c",
+    "compact_sha256": "4b3d94a39fbd2ef84d1e017b2c73159d68804094541b587c15eee6ac3a863e30"
+  },
+  "scope_check": "All 3 event rows and all 41 winner rows resolve to NEAR events in the canonical archive; no non-NEAR event or winner is present."
+}
