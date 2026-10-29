@@ -1,5 +1,5 @@
 {
-  "status": "PASS (canonical/graph/schema/CSV/nested/compact); workbook not regenerated",
+  "status": "PASS (canonical/graph/schema/CSV/nested/compact/workbook/ZIP members)",
   "hackathons": 84,
   "projects": 460,
   "canonical_fields": [
@@ -9,9 +9,9 @@
   "graph": "PASS",
   "schema_types_and_order": "PASS",
   "all_csv_cells": "PASS",
-  "all_workbook_canonical_cells": "NOT REGENERATED 2026-10-29 (workbook runtime unavailable)",
+  "all_workbook_canonical_cells": "PASS 2026-10-29 (build_review_workbook.py; cell-by-cell compare, float repr only)",
   "nested_values": "PASS",
-  "formula_errors": null,
+  "formula_errors": 0,
   "verified_pre_start_flags": 45,
   "prior_events_preserved": 82,
   "prior_projects_preserved": 445,
@@ -26,7 +26,7 @@
   "stocklana_units": 2,
   "stocklana_winner_records": 6,
   "stocklana_deferred_bounties": 4,
-  "workbook_regenerated": false,
+  "workbook_regenerated": true,
   "new_records_lacking_deep_review_dossiers": 15,
   "census_filename": "2026_Hackathons_Census_2026_10_29.jsonl",
   "compact_filename": "hackathon_winners_compact_corpus_2026_10_29.md",
@@ -35,5 +35,26 @@
   "nimiq_winner_records": 15,
   "nimiq_cycle3_status": "deferred; no results",
   "prior_records_lacking_deep_review_dossiers": 6,
-  "cumulative_records_lacking_deep_review_dossiers": 21
+  "cumulative_records_lacking_deep_review_dossiers": 21,
+  "workbook_rows": [
+    84,
+    460
+  ],
+  "package": "2026_Hackathons_Census_2026_10_29.zip",
+  "package_complete": true,
+  "package_base_zip": "2026_Hackathons_Census_2026_10_22.zip",
+  "package_members_overridden_from_current_dir": 49,
+  "package_members_added_from_current_dir": [
+    "2026_Hackathons_Census_2026_10_29.jsonl",
+    "Research_Strategy_2026_10_29.md",
+    "add_nimiq.py",
+    "build_review_workbook.py",
+    "compact_corpus_validation_2026_10_23.json",
+    "compact_corpus_validation_2026_10_29.json",
+    "discovery_candidates_2026_10_23.jsonl",
+    "discovery_candidates_2026_10_29.jsonl",
+    "hackathon_winners_compact_corpus_2026_10_29.md",
+    "nimiq_mini_apps_competition_winners.jsonl"
+  ],
+  "packaged_at": "2026-10-29"
 }

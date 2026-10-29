@@ -10,3 +10,7 @@ venv/
 node_modules/
 *.tmp
 *.log
+# Undated nested census written by build_chatbot_census.py into the repository root
+/2026_Hackathons_Census.jsonl
+# Workbook preview intermediates
+previews/*.pdf

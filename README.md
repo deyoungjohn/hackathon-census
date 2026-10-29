@@ -1,10 +1,30 @@
-# Hackathon research release — updated 29 October 2026
+# 2026 Hackathon Winner Census
 
-This download contains two 22 October corpus packages plus the 23 October Stocklana bundle and the 29 October Nimiq update:
+Current main census (29 October 2026): **84 award units / 460 rewarded submissions**, 49 hackathon fields / 30 project fields, 45 verified pre-start commit flags.
 
-- Colosseum_All_Published_Results_2026_10_22.zip:7native units/185public records;6complete cash-award rosters/184submissions plus1Eternal recognition whose monetary details are unknown. Includes a separate appendix of19previously recorded Frontier-related tracks/74awards.
-- 2026_Hackathons_Census_2026_10_22.zip:80award units/439submissions. Added the qualifying Colosseum AI Agent Hackathon/four official awards after extended review; all prior79/435record values preserved.
+**Agents: read [`AGENTS.md`](AGENTS.md) before changing anything.** Every commit must carry a registered agent identifier, and work is claimed in [`CLAIMS.md`](CLAIMS.md) first.
 
-Both contain canonical JSONL/CSV, schema/mappings, workbook, reports, evidence ledgers, validation and member hashes. Main also contains the regenerated compact corpus and updated complete strategy. Copies of the compact Markdown, main nested JSONL and standalone strategy are provided here for convenience. Crypto World's Fair remains judging; Eternal monetary/private-disclosure gaps remain explicit. No Notion reads or writes occurred. No full video/runtime or payout verification was performed.
+## Where things are
 
-The 29 October update is `2026_Hackathons_Census_2026_10_29.zip` (also expanded in `2026_10_29_nimiq_update/`). It adds Nimiq Mini Apps Competition Cycle 1 (5 winners) and Cycle 2 (10 winners), including eight $100 Community Council special mentions attached to their cycles, bringing the main corpus to 84 award units / 460 rewarded submissions and 45 positive pre-start flags. Nimiq Cycle 3 has no results and remains deferred. The loose root files are dated 2026-10-29: `2026_Hackathons_Census_2026_10_29.jsonl`, `hackathon_winners_compact_corpus_2026_10_29.md` and `Research_Strategy_2026_10_29.md`. The 22 October ZIP/workbook and the 23 October Stocklana bundle remain historical snapshots. No Notion access, video review, runtime execution or payout verification was performed; the workbook and deep-review sidecars were not regenerated.
+| Path | What it is |
+|---|---|
+| `release.json` | Pointer to the current release: date, package directory, ZIP, strategy, census, compact corpus and expected counts. |
+| `2026_10_29_nimiq_update/` | Current working package. Its `hackathons.jsonl` and `projects.jsonl` are the canonical source of truth. |
+| `2026_Hackathons_Census_2026_10_29.zip` | Complete portable main package (210 members) with canonical files, exports, workbook, reports, evidence ledgers and scripts. Rebuilt 29 October as a complete package. |
+| `Research_Strategy_2026_10_29.md` | Full operating specification. Read §0 first. |
+| `RESEARCH_PROTOCOL.md` | Short policy summary. |
+| `2026_Hackathons_Census_2026_10_29.jsonl` | Nested export for chatbot reading. |
+| `hackathon_winners_compact_corpus_2026_10_29.md` | Compact corpus for ideation agents. |
+| `AGENTS.md`, `CLAUDE.md`, `AGENT_REGISTRY.md`, `CLAIMS.md` | Multi-agent rules, identities and work claims. |
+| `tools/` | `preflight.py` (repository checks) and `agent_attribution.py` (commit identifier rules). |
+| `.githooks/commit-msg` | Rejects commits without a registered agent identifier. Enable with `git config core.hooksPath .githooks`. |
+| `NEAR_Hackathons_Census_2025_2026/` | Separate NEAR software archive (3 allocations / 41 submissions). Not part of the main census. |
+| `Colosseum_All_Published_Results_2026_10_22.zip`, `Colosseum_Results_Corpus_2026_10_22.jsonl` | Separate Colosseum archive (7 native units / 185 records). |
+| `2026_Hackathons_Census_2026_10_22.zip`, `2026_10_23_stocklana_update/` | Historical releases (80/439 and 82/445). |
+
+## Known limits
+
+- The 21 Stocklana and Nimiq records have no deep-review dossier yet.
+- Notion reads and writes have been paused since 22 October; Notion was last confirmed at 77/419.
+- No full video viewing, program execution or payout verification was performed.
+- Commits before 29 October carry no agent identifier.

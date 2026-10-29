@@ -1,8 +1,8 @@
 # Hackathon Winner Census — Research Strategy and Agent Operating Specification
 
-## 0. Verified handoff state — 22 October 2026, Colosseum research release
+## 0. Verified handoff state — 29 October 2026, Nimiq update and repository housekeeping
 
-Current main corpus is84award units/460rewarded submissions,49/30fields,45positive pre-start flags. Added Nimiq Mini Apps Competition Cycles1–2 (2units/15awards) after the29October results update; prior82/445objects are preserved. Current439dossiers remain the22October sidecar and do not include the six Stocklana or fifteen Nimiq records; no full runtime/video verification was performed. Separate reconstructed Colosseum archive has7native units/185public records, including one Eternal recognition with unresolved monetary details; related19/74side tracks are an appendix. No Notion reads/writes were performed by explicit instruction. See §§33–35 for operative scope and methods.
+Current main corpus is84award units/460rewarded submissions,49/30fields,45positive pre-start flags. Added Nimiq Mini Apps Competition Cycles1–2 (2units/15awards) after the29October results update; prior82/445objects are preserved. Current439dossiers remain the22October sidecar and do not include the six Stocklana or fifteen Nimiq records (21 records lack dossiers); no full runtime/video verification was performed. The review workbook was regenerated at84/460 with `build_review_workbook.py` on29October, and `2026_Hackathons_Census_2026_10_29.zip` was rebuilt as the complete package. The repository is now shared by several agents: read `AGENTS.md` before any change; every commit carries the author agent's identifier (§36). Separate reconstructed Colosseum archive has7native units/185public records, including one Eternal recognition with unresolved monetary details; related19/74side tracks are an appendix. No Notion reads/writes were performed by explicit instruction. See §§33–35 for operative scope and methods.
 
 This is the complete research strategy, including operating rules, exact canonical fields, file structures, platform methods, event-specific exceptions, historical research receipts and the current continuation instructions. Read this section first, then §§1–17 and the later platform/event methods. Historical batch totals are dated snapshots, not current counts. Historical48/30 references describe the pre-October17 event schema; the current main contract is49 hackathon fields and30 project fields. Do not run a historical importer or schema migration merely because its old instructions say to do so.
 
@@ -61,6 +61,8 @@ Authority order:
 3. `RESEARCH_PROTOCOL.md`.
 4. Canonical JSONL data and generated schemas.
 5. CSV, workbook, Notion, reports, and other derived artifacts.
+
+`AGENTS.md` governs repository, Git, commit-attribution and multi-agent coordination rules. It does not set research policy; where it restates a research rule, this file controls. The repository's dated strategy file (currently `Research_Strategy_2026_10_29.md`) is this document.
 
 If two sources conflict, do not preserve both rules. Apply the newest approved rule, remove the obsolete rule from this file and other active documentation, migrate affected data or schema, and record the change in this file's change log.
 
@@ -594,7 +596,7 @@ Requirements:
 | `build_exports.mjs` | Reads canonical JSONL and regenerates CSV, JSON Schemas, and `field_map.json`. | Run after any canonical record or field change. |
 | `validate_corpus.mjs` | Validates stable-ID uniqueness, completed status, prize band, extended-review note, sources, relationships, schema/map parity, booleans, and banned fields. | Run after exports and before publishing. A failure blocks delivery. |
 | `notion_payload.mjs` | Converts canonical values to Notion property payloads, including date expansion, checkbox values, select strings, and joined arrays. | Use for creates/updates; add relations separately using resolved Notion page IDs. |
-| `build_review_workbook.mjs` | Generates the Summary, Hackathons, and Winners sheets, formats dates and columns, scans errors, and renders previews. | Run after canonical/export validation; inspect its previews. |
+| `build_review_workbook.py` | Maintained openpyxl port of `build_review_workbook.mjs`: generates the Summary, Hackathons, and Winners sheets, formats dates and columns, verifies counts/headers/no formulas/no error values, and renders previews with `--previews`. The `.mjs` original needs an unavailable runtime and is retained for provenance. | Run after canonical/export validation; inspect its previews. |
 | `build_recheck_queue.mjs` | Merges every platform/period audit with both exclusion and deferral registries; preserves source filenames, status history, and recheck triggers. | Run after every audit change; never manually replace the original audits with this generated queue. |
 | `append_taikai_hackquest_hackerearth.mjs` | Idempotently appends the 2026 TAIKAI qualifying events and all three-platform audit decisions. | Historical batch script; review award evidence and canonical records before any rerun. |
 | `append_unstop_hackerrank_gitcoin_allo.mjs` | Upserts one complete Unstop event and three projects, writes the 22-candidate audit and merges deferral/exclusion ledgers. | Rebuild exports and queue after a targeted correction. |
@@ -745,13 +747,15 @@ Delivery is blocked until every applicable check passes.
 
 An agent resuming this project must first read, in order:
 
-1. `Research_Strategy.md`;
-2. `RESEARCH_PROTOCOL.md`;
-3. `README.md`;
-4. both canonical JSONL files;
-5. current period discovery audit and `deferred_candidates.jsonl`;
-6. schemas, `field_map.json`, and `relationship_map.json`;
-7. supporting scripts relevant to the next batch.
+1. `AGENTS.md` (repository hard rules, claims and commit attribution);
+2. `Research_Strategy.md` (the current dated file);
+3. `RESEARCH_PROTOCOL.md`;
+4. `README.md`;
+5. both canonical JSONL files;
+6. current period discovery audit and `deferred_candidates.jsonl`;
+7. schemas, `field_map.json`, and `relationship_map.json`;
+8. supporting scripts relevant to the next batch;
+9. `CLAIMS.md`, to see which work another agent already holds.
 
 Then run `node validate_corpus.mjs`. Do not begin new discovery until existing canonical integrity passes or any failure has been understood and corrected.
 
@@ -1041,8 +1045,8 @@ Files: Zama_Mainnet_Seasons_2026_10_19.md summarizes4admitted units/28new record
 | build_recheck_queue.mjs | original discovery/exclusion/deferred ledgers plus dated overlays | node build_recheck_queue.mjs; generates recheck_queue.jsonl and counts. Keep original decisions/history.|
 | notion_payload.mjs | canonical JSONL matching requested kind | node notion_payload.mjs hackathons or node notion_payload.mjs projects emits an array of property payloads to stdout. Optional positional names filter rows; NOTION_HACKATHON_IDS is a pipe-separated exact canonical-ID filter. H winner IDs are deliberately omitted until native P-page IDs resolve. Native P Hackathon relation must be supplied separately.|
 | build_chatbot_census.py | canonical JSONLs and chatbot_export_guide.json | python3 build_chatbot_census.py; writes2026_Hackathons_Census.jsonl in package root AND its parent directory. It recalculates counts/source hashes in the exported guide, validates all nested values and preserves49/30 attributes. Choose the parent directory intentionally.|
-| build_review_workbook.mjs | canonical JSONLs | node build_review_workbook.mjs using a runtime with @oai/artifact-tool; writes january_september_2026_review.xlsx and three PNG previews. Recalculates, inspects key values, scans formula errors and renders. Existing script imports the generating environment's absolute artifact-tool path; adapt only dependency resolution if unavailable, preserving layout and types. Do not claim success from a missing dependency.|
-| package_main_census.py | portable top-level files including current workbook and exports | python3 package_main_census.py; writes2026_Hackathons_Census.zip in the package root's parent. Excludes raw evidence directories, separate packages, nested ZIPs and selected obsolete artifacts; verifies actual CSV/JSONL values, IDs, workbook rows and member hashes. package_validation.json and SHA256SUMS.txt are generated INSIDE the ZIP, not necessarily as loose files. Review the inclusion set before delivery.|
+| build_review_workbook.py | canonical JSONLs | python3 -I build_review_workbook.py [--previews]; writes january_september_2026_review.xlsx (and page PNGs under previews/ with --previews, via LibreOffice and pdftoppm). Same layout and types as the historical build_review_workbook.mjs, which needs the unavailable @oai/artifact-tool runtime. Summary counts are values computed from the rows and re-verified against the sheets; the workbook contains no formulas. Inspect the previews. Do not claim success from a missing dependency.|
+| package_main_census.py | the previous complete main ZIP plus the current working package's portable files | python3 -I package_main_census.py; writes the dated complete ZIP (currently 2026_Hackathons_Census_2026_10_29.zip) in the package root's parent. Current-directory files supersede same-named members of the previous ZIP; superseded undated or older-dated strategy/compact/README members are dropped. Excludes raw evidence directories, separate packages, nested ZIPs and selected obsolete artifacts; verifies actual CSV/JSONL values, IDs, workbook rows and member hashes. package_validation.json and SHA256SUMS.txt are generated INSIDE the ZIP, not necessarily as loose files. Review the inclusion set before delivery.|
 | apply_zama_additions_2026_10_19.py | reviewed zama_additions_2026_10_19.json | Offline idempotent stable-ID upsert of4 units/28 projects; no new research. Rerunning it overwrites its targeted IDs with that dated payload, so do not use after later enrichment without reconciling the payload.|
 | add_0g_apac_2026_10_17.py and apply_* / append_* scripts | their dated reviewed payloads | Historical targeted imports/migrations. Read every file before replay; preserve current schema and later edits. They are not generic crawlers or automatic evidence authority.|
 
@@ -1068,7 +1072,9 @@ After the next user task, reconcile this document's current-state section, rules
 
 2026-10-19 — Released complete portable research-strategy handoff with verified77/419 main counts,49/30 schemas,701-label queue,separate Akindo scope,Zama pending roster,current tooling/export contracts and explicit historical schema labels — Research_Strategy.md and current main ZIP — field-order tables,counts,ID graph,Notion routing and packaged strategy bytes reconciled.
 
-### 29.6 Main package member inventory
+### 29.6 Main package member inventory (19 October handoff — historical)
+
+This list describes the 19 October release only. The current member list is the `SHA256SUMS.txt` inside the current dated ZIP; never rely on this historical list for current contents.
 
 - `0G_APAC_Inclusion_2026_10_17.md`
 - `0g_apac_additions_2026_10_17.json`
@@ -1225,7 +1231,7 @@ After the next user task, reconcile this document's current-state section, rules
 - `zama_validation_2026_10_19.json`
 
 
-## 29. NEAR software archive and recovery addendum — 20 October2026
+## 29B. NEAR software archive and recovery addendum — 20 October2026
 
 The latest verified NEAR archive contains3allocations,41software submissions and46award labels. All30content submissions and2content-only units remain removed by user instruction. Historical2025records remain separate; only qualified2026events overlap main. Main includes NEARCON Sandbox13distinct projects/14awards/USD22500, using March3administrative result timestamp with earlier-announcement uncertainty. Preserve the registrations485report versus484live conflict. The original latest standalone strategy and NEAR ZIP were unavailable in this workspace snapshot; this addendum records verified continuity without claiming their complete byte-for-byte recovery. Never overwrite a newer inaccessible artifact with an older snapshot. Restore missing records only from a verified mirror with field mappings, stable IDs, reciprocal relations, null-handling notes and preservation checks; retain an audit. This main release restored only NEAR1/13from Notion before adding BOS1/3.
 
@@ -1306,3 +1312,18 @@ The supplied `nimiq_mini_apps_competition_winners.jsonl` was reconciled against 
 - **Current totals:**84award units/460rewarded submissions; compact `hackathon_winners_compact_corpus_2026_10_29.md` at84/460, CHECK PASSED,64untagged14%; recheck queue706.
 
 2026-10-29 — Added Nimiq Mini Apps Competition Cycles1–2 with15complete rewarded records, attached eight special mentions to their cycles, deferred Cycle3, regenerated canonical/CSV/schemas/nested census/compact/report/queue/README and hashes, and bumped dated filenames — Main census/compact/strategy, `2026_10_29_nimiq_update/`, guide, report, queue, audit, validation and package ZIP —84/460;45pre-start flags; compact CHECK PASSED;5random and15new-record checks recorded; workbook/deep-review sidecars not regenerated.
+
+
+## 36. Multi-agent repository operation and housekeeping — 29 October 2026
+
+User instruction: several agents will work on this research together; each agent MUST add its identifier to every commit so the origin of every change is known. The repository is now the shared working copy (GitHub `deyoungjohn/hackathon-census`).
+
+1. `AGENTS.md` holds the hard repository rules for every agent: authority, identifier format, commit attribution, claims, branches, data and safety rules, the post-change regeneration order and release ownership. `CLAUDE.md` points Claude agents to it. Research policy remains in this strategy.
+2. Every commit subject starts with `[<agent-id>] ` and its final trailer block contains exactly one `Agent-Id: <agent-id>` naming the same identifier, which MUST be listed as active in `AGENT_REGISTRY.md`. `.githooks/commit-msg` (enabled with `git config core.hooksPath .githooks`) rejects violating commits; `tools/preflight.py` re-checks every commit not yet on `origin/main`. Both use `tools/agent_attribution.py`. Commits made before 29 October carry no identifier and are not retroactively rewritten.
+3. Agents claim work in `CLAIMS.md` before starting and work on `agent/<agent-id>/<topic>` branches; `main` receives changes through reviewed merges only. Derived files are never hand-merged; they are regenerated.
+4. `release.json` names the current release date, package directory, ZIP, strategy, nested census and compact corpus, the expected counts and the root files that MUST be byte-identical to their package copies. Whoever cuts a release updates it in the same commit.
+5. Housekeeping in this pass: restored a current `RESEARCH_PROTOCOL.md` at the root and in the package directory; renamed the duplicate second §29 to §29B; marked the §29.6 inventory as historical; replaced the unavailable-runtime workbook generator with `build_review_workbook.py` and regenerated the workbook at84/460; rebuilt `2026_Hackathons_Census_2026_10_29.zip` as the complete package (previous complete ZIP plus current files) with `package_main_census.py`; added a current package README. No canonical record, field, filter or decision changed.
+
+Open housekeeping items: the 21 Stocklana/Nimiq records still lack deep-review dossiers; Notion remains paused and behind (77/419). Nine canonical derived-metric values are stored unrounded although §10 specifies rounding (two `submission_to_registration_ratio`, three `prize_per_submission_usd`, four `average_prize_per_winner_usd`); this needs a reviewed correction, not a silent rewrite.
+
+2026-10-29 — Added multi-agent repository rules, enforced commit attribution, claims, registry and release pointer; restored current protocol, fixed strategy numbering, regenerated workbook and complete main ZIP — AGENTS.md, CLAUDE.md, AGENT_REGISTRY.md, CLAIMS.md, release.json, .githooks/commit-msg, tools/, RESEARCH_PROTOCOL.md, strategy, workbook generator, packaging script, package README, main ZIP and hashes — validator PASS 84/460/45; workbook cell-by-cell compare; ZIP member hashes; hook accept/reject tests; preflight PASSED.
