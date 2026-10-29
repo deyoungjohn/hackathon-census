@@ -1,7 +1,7 @@
 {
   "status": "PASS (canonical/graph/schema/CSV/nested/compact/workbook/ZIP members)",
-  "hackathons": 85,
-  "projects": 465,
+  "hackathons": 87,
+  "projects": 480,
   "canonical_fields": [
     49,
     30
@@ -12,14 +12,14 @@
   "all_workbook_canonical_cells": "PASS 2026-10-29 (build_review_workbook.py; cell-by-cell compare, float repr only)",
   "nested_values": "PASS",
   "formula_errors": 0,
-  "verified_pre_start_flags": 46,
+  "verified_pre_start_flags": 47,
   "prior_events_preserved": 82,
   "prior_projects_preserved": 445,
   "added_award_units": 2,
   "added_submissions": 15,
   "comparison_dossiers": 439,
   "evidence_gap_records": 439,
-  "recheck_labels": 709,
+  "recheck_labels": 708,
   "notion_access": "none; user prohibited",
   "compact": "CHECK PASSED",
   "retrieved_at": "2026-10-29",
@@ -37,31 +37,37 @@
   "prior_records_lacking_deep_review_dossiers": 6,
   "cumulative_records_lacking_deep_review_dossiers": 21,
   "workbook_rows": [
-    85,
-    465
+    87,
+    480
   ],
   "package": "2026_Hackathons_Census_2026_10_29.zip",
   "package_complete": true,
   "package_base_zip": "2026_Hackathons_Census_2026_10_22.zip",
-  "package_members_overridden_from_current_dir": 49,
+  "package_members_overridden_from_current_dir": 48,
   "package_members_added_from_current_dir": [
     "2026_Hackathons_Census_2026_10_29.jsonl",
+    "2026_census_review.xlsx",
     "Research_Strategy_2026_10_29.md",
     "add_nimiq.py",
+    "apply_bnb_tokenized_stocks_2026_10_29.py",
     "apply_hedera_scaffold_2026_10_29.py",
     "apply_solana_network_2026_10_29.py",
+    "apply_superteam_rtc_mvp_2026_10_29.py",
+    "bnb_tokenized_stocks_additions_2026_10_29.json",
     "build_review_workbook.py",
     "compact_corpus_validation_2026_10_23.json",
     "compact_corpus_validation_2026_10_29.json",
     "discovery_candidates_2026_10_23.jsonl",
     "discovery_candidates_2026_10_29.jsonl",
     "discovery_candidates_2026_10_29_moonpay_hedera.jsonl",
+    "discovery_recheck_2026_10_29.jsonl",
     "hackathon_winners_compact_corpus_2026_10_29.md",
     "hedera_scaffold_additions_2026_10_29.json",
     "metric_rounding_2026_10_29.json",
     "nimiq_mini_apps_competition_winners.jsonl",
     "solana_network_backfill_2026_10_29.json",
-    "solana_network_evidence_2026_10_29.json"
+    "solana_network_evidence_2026_10_29.json",
+    "superteam_rtc_mvp_additions_2026_10_29.json"
   ],
   "packaged_at": "2026-10-29"
 }

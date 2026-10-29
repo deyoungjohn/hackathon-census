@@ -24,7 +24,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUTPUT = os.path.join(HERE, "january_september_2026_review.xlsx")
+OUTPUT = os.path.join(HERE, "2026_census_review.xlsx")
 FONT = "Arial"
 NAVY, BLUE, WHITE, GREY = "17365D", "4472C4", "FFFFFF", "666666"
 DATE_KEYS_SUFFIX = ("_date", "_deadline")
@@ -123,7 +123,7 @@ def build():
         ("Rewarded submissions", p_n),
         ("Prize band", "$1,000–$50,000 standard; $51,000–$100,000 extended review"),
         ("Pre-start commit findings", sum(1 for p in projects if p["commits_before_hackathon_start"] is True)),
-        ("Coverage", "January–September + requested October additions"),
+        ("Coverage", "Continuous from January 2026 (results announced from 2026-01-01 onward)"),
     ]
     for i, (a, b) in enumerate(metrics, 3):
         summary.cell(i, 1, a).font = base
@@ -195,7 +195,7 @@ def previews():
     os.makedirs(out, exist_ok=True)
     subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", out, OUTPUT],
                    check=True, capture_output=True)
-    pdf = os.path.join(out, "january_september_2026_review.pdf")
+    pdf = os.path.join(out, "2026_census_review.pdf")
     subprocess.run(["pdftoppm", "-png", "-r", "80", "-f", "1", "-l", "3", pdf, os.path.join(out, "page")], check=True)
     print(out)
 

@@ -4,7 +4,7 @@ This file is the durable operating policy for future census and deep-research pa
 
 ## Current state — 29 October 2026
 
-Main census: **85 award units / 465 rewarded submissions**, 49/30 canonical fields, 46 verified pre-start commit flags. The current working package is `2026_10_29_nimiq_update/`; the complete portable release is `2026_Hackathons_Census_2026_10_29.zip`. Detailed operating rules, file contracts and dated methods are in `Research_Strategy_2026_10_29.md`. How agents share the repository (commits to `main`, agent identifiers, claims) is described in `AGENTS.md`. Dated sections below remain history: their counts were correct on their own dates only. Always recompute counts from the canonical JSONL files.
+Main census: **87 award units / 480 rewarded submissions**, 49/30 canonical fields, 47 verified pre-start commit flags. The census is continuous from January 2026 with no closing month. The current working package is `2026_10_29_nimiq_update/`; the complete portable release is `2026_Hackathons_Census_2026_10_29.zip`. Detailed operating rules, file contracts and dated methods are in `Research_Strategy_2026_10_29.md`. How agents share the repository (commits to `main`, agent identifiers, claims) is described in `AGENTS.md`. Dated sections below remain history: their counts were correct on their own dates only. Always recompute counts from the canonical JSONL files.
 
 Notion reads and writes have been paused since 22 October 2026 by user instruction. The Notion databases were last confirmed at 77/419 and are therefore behind the canonical files. Do not read or write Notion until the user explicitly re-authorizes it; the Notion alignment rule above applies again from that point.
 
@@ -120,3 +120,7 @@ User instruction: every agent pulling data for Solana hackathons must specify wh
 
 ## Solana backfill, Hedera bounty and MoonPay — 29 October 2026
 All 124 existing Solana winner records now carry the network line. Verify networks from public RPC reads, linked transactions, repository configuration and app-specific site references, in that order of strength; label configuration-only evidence `(configured)` and say whether the network applied at submission or later. The Hedera Scaffold-HBAR Template Bounty was admitted by explicit user instruction (one unit, five $2,000 awards). MoonPay's PayBox Hackathon is deferred until its grand-prize results are published. See Research_Strategy §38.
+
+
+## Continuous census — 29 October 2026
+The census covers every qualifying competition with official results announced from 1 January 2026 onward and has no closing month. Month and platform windows only organize research passes; never exclude or defer a 2026-or-later event because of its results month. Results before 2026 remain outside the main census. See Research_Strategy §3.4 and §39.

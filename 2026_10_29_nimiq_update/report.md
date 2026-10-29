@@ -1,3 +1,12 @@
+# Continuous census, BNB Hack and window rechecks — 29 October 2026
+
+Current main census: **87 award units / 480 rewarded submissions**, 49/30 fields, **47 positive pre-start flags**. The census is now continuous from January 2026 with no closing month.
+
+- **BNB Hack: Tokenized Stocks Edition with Binance Web3 Wallet** (results 2026-10-29, $20,000): Moi (1st, $6,000), 4lpha (2nd $4,000 + Agentic Wallet prize $2,000), Redeye (3rd, $3,000), TARE (4th, $2,000), Firstshare (5th $1,000 + BNB Agent Studio prize $2,000). Four winners have project contracts with code on BSC mainnet; Firstshare uses existing contracts only. 4lpha is a pre-existing product.
+- **Road to Colosseum Hackathon: Build your MVP** (Superteam Germany, 8,000 USDG, results 2026-10-12): ten winners added after the window gate was removed; each carries a Solana network line (mainnet 5 including configured/builder-stated, devnet 2, unknown 3).
+- Still deferred for lack of published winners: BNB Chain Build the Era, Building with IBM Bob (AngelHack), Arduino UNO Q / App Lab.
+- Workbook renamed `2026_census_review.xlsx`. Deep-review dossiers still cover 439 records; 41 newer records lack one. No Notion access, video viewing, code execution, wallet connection or payout verification occurred.
+
 # Solana network backfill, Hedera bounty and MoonPay check — 29 October 2026
 
 Current main census: **85 award units / 465 rewarded submissions**, 49/30 fields, **46 positive pre-start flags**.

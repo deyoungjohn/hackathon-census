@@ -3,7 +3,7 @@
   "title": "2026_Hackathons_Census",
   "exported_at": "2026-10-29",
   "last_research_update": "2026-10-29",
-  "scope": "Main2026prize-filtered corpus plus authorized October exceptions; one Colosseum AI Agent unit/four awards admitted22October after extended review. Separate all-year native Colosseum archive is not merged wholesale; Stocklana main-track and Clawpump bounty units added 23 October after results publication, with other Stocklana bounty tracks deferred; Nimiq Mini Apps Competition Cycles 1 and 2 added 29 October with complete main rosters plus Community Council special mentions; Cycle 3 remains deferred. Hedera Scaffold-HBAR Template Bounty (five $2,000 awards, results 2026-10-19) added 29 October by explicit user instruction.",
+  "scope": "Continuous main census of qualifying Web3, AI and AI × Web3 project-building competitions whose official results were announced from 1 January 2026 onward, with no closing month. Separate studies (Akindo, Colosseum archive, NEAR archive, serial-builder study) are not merged.",
   "counts": {
     "competitions_or_independently_judged_award_units": 84,
     "rewarded_submission_records": 460,
@@ -39,7 +39,8 @@
     "latest_policy_recheck": "On 2026-10-14, 17 prior team-size exclusions were reviewed: 11 reopened as deferred for independent evidence gaps, four prize-band exclusions and two other exclusions; zero new canonical additions.",
     "demo_evidence": "Unviewed is not inaccessible. Video viewing requires direct audiovisual inspection and timestamped observations. Failed URL retrieval is not by itself a failed playback attempt. Live website inspection, metadata, thumbnail and transcript review are separate evidence types.",
     "0g_apac_exception": "Explicit user instruction October 17: admit all 23 0G APAC winners regardless of price filter; assigned prize_review_band $51k–$100k is a user review category, not a cash estimate. Published total stays 150000 mixed USDT/credits; cash remains null. Other event filters unchanged.",
-    "solana_network": "Solana winner records begin evidence_notes with \"Solana network: <mainnet|devnet|testnet|localnet_only|no_onchain_component|unknown> — <evidence>\", stating whether it applied at submission or later (Research_Strategy §37). \"(configured)\" means repository or site configuration only, not a verified deployment."
+    "solana_network": "Solana winner records begin evidence_notes with \"Solana network: <mainnet|devnet|testnet|localnet_only|no_onchain_component|unknown> — <evidence>\", stating whether it applied at submission or later (Research_Strategy §37). \"(configured)\" means repository or site configuration only, not a verified deployment.",
+    "census_period": "Continuous from 2026-01-01; any completed qualifying event with 2026-or-later results is in scope regardless of month. Month or platform windows only organize research passes."
   },
   "key_field_meanings": {
     "hackathon.winner_count": "Distinct rewarded submission records in this competition unit, matching the projects array; not number of people, award categories or globally unique products.",
@@ -327,5 +328,20 @@
       "MoonPay PayBox Hackathon: 13 finalists named and paid, grand-prize placements not yet announced"
     ],
     "limits": "No code executed, no wallets connected, no videos viewed, no payouts verified; on-chain checks used public RPC and mirror-node reads only."
+  },
+  "continuous_census_and_bnb_2026_10_29": {
+    "added_award_units": 2,
+    "added_rewarded_submissions": 15,
+    "units": [
+      "bnb:tokenized-stocks-2026",
+      "superteam:listing:fc4526b4-8b27-4cee-92c7-ae0d9c662a0d"
+    ],
+    "rechecked_window_held_candidates": 4,
+    "still_deferred": [
+      "BNB Chain Build the Era",
+      "Building with IBM Bob AngelHack",
+      "Invent the Future with Arduino UNO Q and App Lab"
+    ],
+    "workbook": "2026_census_review.xlsx (renamed from january_september_2026_review.xlsx)"
   }
 }

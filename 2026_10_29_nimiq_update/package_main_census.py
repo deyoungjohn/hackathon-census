@@ -29,7 +29,7 @@ out = root.parent / f"2026_Hackathons_Census_{DATE}.zip"
 
 PORTABLE = {".jsonl", ".json", ".csv", ".md", ".mjs", ".py", ".xlsx"}
 EXCLUDED_ALWAYS = {
-    "april_september_2026_review.xlsx", "july_september_2026_review.xlsx", "september_2026_review.xlsx",
+    "april_september_2026_review.xlsx", "january_september_2026_review.xlsx", "july_september_2026_review.xlsx", "september_2026_review.xlsx",
     "Grok_X_ETHGlobal_Extraction_Instructions.md", "Hackathon_Competition_Thesis_2026-09-22.md",
     "SHA256SUMS.txt", "package_validation.json",
 }
@@ -97,7 +97,7 @@ assert files[f"Research_Strategy_{DATE}.md"] and files["RESEARCH_PROTOCOL.md"] a
 
 ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 import xml.etree.ElementTree as ET
-with zipfile.ZipFile(io.BytesIO(files["january_september_2026_review.xlsx"])) as z:
+with zipfile.ZipFile(io.BytesIO(files["2026_census_review.xlsx"])) as z:
     wb_rows = [len(ET.fromstring(z.read(f"xl/worksheets/sheet{i}.xml")).findall("m:sheetData/m:row", ns)) - 1 for i in (2, 3)]
 assert wb_rows == [len(h), len(p)], wb_rows
 
