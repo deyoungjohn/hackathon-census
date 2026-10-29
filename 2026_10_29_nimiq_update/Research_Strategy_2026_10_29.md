@@ -2,7 +2,7 @@
 
 ## 0. Verified handoff state — 29 October 2026, Nimiq update and repository housekeeping
 
-Current main corpus is84award units/460rewarded submissions,49/30fields,45positive pre-start flags. Added Nimiq Mini Apps Competition Cycles1–2 (2units/15awards) after the29October results update; prior82/445objects are preserved. Current439dossiers remain the22October sidecar and do not include the six Stocklana or fifteen Nimiq records (21 records lack dossiers); no full runtime/video verification was performed. The review workbook was regenerated at84/460 with `build_review_workbook.py` on29October, and `2026_Hackathons_Census_2026_10_29.zip` was rebuilt as the complete package. The repository is now shared by several agents: read `AGENTS.md` before any change; every commit carries the author agent's identifier (§36). Separate reconstructed Colosseum archive has7native units/185public records, including one Eternal recognition with unresolved monetary details; related19/74side tracks are an appendix. No Notion reads/writes were performed by explicit instruction. See §§33–35 for operative scope and methods.
+Current main corpus is84award units/460rewarded submissions,49/30fields,45positive pre-start flags. Added Nimiq Mini Apps Competition Cycles1–2 (2units/15awards) after the29October results update; prior82/445objects are preserved. Current439dossiers remain the22October sidecar and do not include the six Stocklana or fifteen Nimiq records (21 records lack dossiers); no full runtime/video verification was performed. The review workbook was regenerated at84/460 with `build_review_workbook.py` on29October, and `2026_Hackathons_Census_2026_10_29.zip` was rebuilt as the complete package. The repository is shared by several agents who commit directly to `main`; every commit carries the author agent's identifier (§36). Solana winners record their launch network (§37). Nine derived metric values were rounded to the §10 precision on 29 October. Separate reconstructed Colosseum archive has7native units/185public records, including one Eternal recognition with unresolved monetary details; related19/74side tracks are an appendix. No Notion reads/writes were performed by explicit instruction. See §§33–35 for operative scope and methods.
 
 This is the complete research strategy, including operating rules, exact canonical fields, file structures, platform methods, event-specific exceptions, historical research receipts and the current continuation instructions. Read this section first, then §§1–17 and the later platform/event methods. Historical batch totals are dated snapshots, not current counts. Historical48/30 references describe the pre-October17 event schema; the current main contract is49 hackathon fields and30 project fields. Do not run a historical importer or schema migration merely because its old instructions say to do so.
 
@@ -62,7 +62,7 @@ Authority order:
 4. Canonical JSONL data and generated schemas.
 5. CSV, workbook, Notion, reports, and other derived artifacts.
 
-`AGENTS.md` governs repository, Git, commit-attribution and multi-agent coordination rules. It does not set research policy; where it restates a research rule, this file controls. The repository's dated strategy file (currently `Research_Strategy_2026_10_29.md`) is this document.
+`AGENTS.md` describes how agents share the repository (commits to `main`, agent identifiers, claims). It does not set research policy; where it restates a research rule, this file controls. The repository's dated strategy file (currently `Research_Strategy_2026_10_29.md`) is this document.
 
 If two sources conflict, do not preserve both rules. Apply the newest approved rule, remove the obsolete rule from this file and other active documentation, migrate affected data or schema, and record the change in this file's change log.
 
@@ -472,7 +472,7 @@ All 30 fields are required as keys.
 | 24 | `infrastructure_requirements` | string | `low`, `moderate`, `high`, or `unknown`. |
 | 25 | `sponsor_technology_use` | string | `cosmetic`, `supporting`, `load_bearing`, or `unknown`; use `load_bearing` when the project materially depends on the sponsor technology. |
 | 26 | `assessment_confidence` | string | `low`, `medium`, `moderate`, or `high`, reflecting recorded evidence completeness. `medium` and `moderate` are both present in the existing corpus/Notion options; preserve them rather than silently recoding earlier assessments. |
-| 27 | `evidence_notes` | string/null | Evidence limitations, Git conclusion, missing links, or reasons for uncertainty. |
+| 27 | `evidence_notes` | string/null | Evidence limitations, Git conclusion, missing links, or reasons for uncertainty. For Solana winners it begins with the `Solana network:` line defined in §37. |
 | 28 | `research_status` | string | `discovered`, `reviewed`, or `deep_researched`. |
 | 29 | `source_urls` | string array | Consolidated evidence URLs for placement and project analysis. |
 | 30 | `retrieved_at` | ISO date string | Last verification date, `YYYY-MM-DD`. |
@@ -747,7 +747,7 @@ Delivery is blocked until every applicable check passes.
 
 An agent resuming this project must first read, in order:
 
-1. `AGENTS.md` (repository hard rules, claims and commit attribution);
+1. `AGENTS.md` (shared workflow, agent identifiers and claims);
 2. `Research_Strategy.md` (the current dated file);
 3. `RESEARCH_PROTOCOL.md`;
 4. `README.md`;
@@ -1316,14 +1316,30 @@ The supplied `nimiq_mini_apps_competition_winners.jsonl` was reconciled against 
 
 ## 36. Multi-agent repository operation and housekeeping — 29 October 2026
 
-User instruction: several agents will work on this research together; each agent MUST add its identifier to every commit so the origin of every change is known. The repository is now the shared working copy (GitHub `deyoungjohn/hackathon-census`).
+User instructions: several agents work on this research together and each agent adds its identifier to every commit so the origin of every change is known; this is a documentation repository, so agents commit directly to `main` without pull requests or blocking hooks, and a wrong change is rolled back.
 
-1. `AGENTS.md` holds the hard repository rules for every agent: authority, identifier format, commit attribution, claims, branches, data and safety rules, the post-change regeneration order and release ownership. `CLAUDE.md` points Claude agents to it. Research policy remains in this strategy.
-2. Every commit subject starts with `[<agent-id>] ` and its final trailer block contains exactly one `Agent-Id: <agent-id>` naming the same identifier, which MUST be listed as active in `AGENT_REGISTRY.md`. `.githooks/commit-msg` (enabled with `git config core.hooksPath .githooks`) rejects violating commits; `tools/preflight.py` re-checks every commit not yet on `origin/main`. Both use `tools/agent_attribution.py`. Commits made before 29 October carry no identifier and are not retroactively rewritten.
-3. Agents claim work in `CLAIMS.md` before starting and work on `agent/<agent-id>/<topic>` branches; `main` receives changes through reviewed merges only. Derived files are never hand-merged; they are regenerated.
-4. `release.json` names the current release date, package directory, ZIP, strategy, nested census and compact corpus, the expected counts and the root files that MUST be byte-identical to their package copies. Whoever cuts a release updates it in the same commit.
-5. Housekeeping in this pass: restored a current `RESEARCH_PROTOCOL.md` at the root and in the package directory; renamed the duplicate second §29 to §29B; marked the §29.6 inventory as historical; replaced the unavailable-runtime workbook generator with `build_review_workbook.py` and regenerated the workbook at84/460; rebuilt `2026_Hackathons_Census_2026_10_29.zip` as the complete package (previous complete ZIP plus current files) with `package_main_census.py`; added a current package README. No canonical record, field, filter or decision changed.
+1. `AGENTS.md` describes the shared workflow; `CLAUDE.md` points Claude agents to it. Research policy remains in this strategy.
+2. Every commit subject starts with `[<agent-id>] ` and its final trailer block contains `Agent-Id: <agent-id>`, naming an identifier listed in `AGENT_REGISTRY.md` (format `<tool>-<role>[-<n>]`; humans `human-<name>`). Nothing blocks a commit; `tools/agent_attribution.py check-range` and `tools/preflight.py` report commits that miss the convention. Corrections use `git revert`; history on `main` is not rewritten. Commits before 29 October carry no identifier.
+3. Agents note current work in `CLAIMS.md` to avoid duplicated research, and regenerate (never hand-merge) derived files after a conflicting pull.
+4. `release.json` names the current release date, package directory, ZIP, strategy, nested census and compact corpus, the expected counts and the root files that must be byte-identical to their package copies. Whoever cuts a release updates it in the same commit.
+5. Housekeeping in this pass: restored a current `RESEARCH_PROTOCOL.md` at the root and in the package directory; renamed the duplicate second §29 to §29B; marked the §29.6 inventory as historical; replaced the unavailable-runtime workbook generator with `build_review_workbook.py` and regenerated the workbook at84/460; rebuilt `2026_Hackathons_Census_2026_10_29.zip` as the complete package (previous complete ZIP plus current files) with `package_main_census.py`; added a current package README.
+6. Metric rounding, by user instruction ("Change the 9 derived metric values"): two `submission_to_registration_ratio` values rounded to four decimals and three `prize_per_submission_usd` plus four `average_prize_per_winner_usd` values rounded to two decimals, across five events (two TAIKAI, one Superteam, Metamorph, NottsHack Dash). Before/after values are in `metric_rounding_2026_10_29.json`. No input value, field or record changed otherwise.
 
-Open housekeeping items: the 21 Stocklana/Nimiq records still lack deep-review dossiers; Notion remains paused and behind (77/419). Nine canonical derived-metric values are stored unrounded although §10 specifies rounding (two `submission_to_registration_ratio`, three `prize_per_submission_usd`, four `average_prize_per_winner_usd`); this needs a reviewed correction, not a silent rewrite.
+Open housekeeping items: the 21 Stocklana/Nimiq records still lack deep-review dossiers; Notion remains paused and behind (77/419).
 
-2026-10-29 — Added multi-agent repository rules, enforced commit attribution, claims, registry and release pointer; restored current protocol, fixed strategy numbering, regenerated workbook and complete main ZIP — AGENTS.md, CLAUDE.md, AGENT_REGISTRY.md, CLAIMS.md, release.json, .githooks/commit-msg, tools/, RESEARCH_PROTOCOL.md, strategy, workbook generator, packaging script, package README, main ZIP and hashes — validator PASS 84/460/45; workbook cell-by-cell compare; ZIP member hashes; hook accept/reject tests; preflight PASSED.
+2026-10-29 — Multi-agent workflow (direct commits to `main`, agent identifier in every commit, registry, claims, release pointer); restored current protocol, fixed strategy numbering, regenerated workbook and complete main ZIP; rounded nine derived metrics to §10 precision — AGENTS.md, CLAUDE.md, AGENT_REGISTRY.md, CLAIMS.md, release.json, tools/, RESEARCH_PROTOCOL.md, strategy, hackathons.jsonl/CSV, nested census, compact, workbook, packaging script, package README, main ZIP and hashes — validator PASS 84/460/45; workbook cell-by-cell compare; ZIP member hashes; preflight PASSED.
+
+
+## 37. Solana winners: launch network — 29 October 2026
+
+User instruction: every agent pulling data for Solana hackathons must specify whether the winners launched on testnet or mainnet.
+
+1. **Scope.** Every rewarded project in an award unit whose `ecosystems` include Solana, or hosted by Colosseum, Superteam Earn, hackathons.solana.com or the Solana Foundation. It applies to every new or updated Solana winner record; existing records are backfilled only when an agent researches them.
+2. **Recording.** The project's `evidence_notes` MUST begin with one line: `Solana network: <value> — <evidence>`. This is a convention inside an existing field; no canonical field or Notion property is added. A dedicated field would need explicit user approval under §2.3.
+3. **Values.** `mainnet`, `devnet`, `testnet`, `localnet_only`, `no_onchain_component` or `unknown`. Solana's public test clusters are devnet and testnet; record the one actually used rather than collapsing both into "testnet". When more than one applies, list each with its date, for example `devnet at submission; mainnet from 2026-08-02`.
+4. **Evidence, strongest first.** (a) A program ID, account or transaction viewed on a block explorer with its cluster shown; (b) an official submission page or organizer statement; (c) the project's own documentation or README naming the cluster and address; (d) repository configuration such as `Anchor.toml` or an RPC endpoint. Configuration alone shows the configured cluster, not a deployment: label it `configured`, for example `Solana network: devnet (configured) — Anchor.toml at <commit URL>`. Record the address or source URL and the check date.
+5. **Timing.** State whether the evidence describes the network at submission/judging or later. A later mainnet launch does not mean the winner was on mainnet when judged.
+6. **No inference.** Use `unknown` when evidence is absent. Never infer the network from the event name, sponsor, track or project category. Keep `deployed_contracts` consistent: `true` requires actual deployment evidence on some cluster; `devnet` or `testnet` deployment evidence counts as deployment, and the cluster is stated in the network line.
+7. Do not connect a wallet, sign or send a transaction, or run project code to establish the network; read public explorers, pages and repositories only.
+
+2026-10-29 — Added mandatory Solana launch-network statement (mainnet/devnet/testnet/localnet_only/no_onchain_component/unknown with evidence and timing) in `evidence_notes` for Solana winner records — strategy §11 and §37, RESEARCH_PROTOCOL.md — documentation only; no existing records changed.

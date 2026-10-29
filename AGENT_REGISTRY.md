@@ -1,6 +1,6 @@
 # Agent registry
 
-Every agent or human that commits to this repository is listed here with a unique identifier. The commit hook and preflight reject commits whose `Agent-Id:` is not in the table below. Rules for identifiers are in `AGENTS.md` §2.
+Every agent or human that commits to this repository is listed here with a unique identifier, used in each commit's subject and `Agent-Id:` trailer. Identifier conventions are in `AGENTS.md` §2.
 
 Add one row per agent instance. Never edit or remove another agent's row; mark your own row `retired` instead of deleting it.
 

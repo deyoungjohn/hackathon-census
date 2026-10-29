@@ -4,13 +4,13 @@
     python3 -I tools/preflight.py [--range origin/main..HEAD]
 
 Checks:
-  1. the commit hook is enabled (core.hooksPath = .githooks);
-  2. release.json points at files that exist;
-  3. root copies are byte-identical to the current package copies;
-  4. the canonical corpus validator passes and matches release.json counts;
-  5. root SHA256SUMS.txt entries match;
-  6. every commit not yet on origin/main carries a registered agent identifier.
-Exits nonzero if any check fails.
+  1. release.json points at files that exist;
+  2. root copies are byte-identical to the current package copies;
+  3. the canonical corpus validator passes and matches release.json counts;
+  4. root SHA256SUMS.txt entries match;
+  5. reports commits not yet on origin/main that lack a registered agent identifier
+     (a warning, not a failure).
+Exits nonzero if checks 1-4 fail.
 """
 import hashlib
 import json
@@ -25,8 +25,8 @@ import agent_attribution  # noqa: E402
 results = []
 
 
-def record(name, ok, detail=""):
-    results.append((name, ok, detail))
+def record(name, ok, detail="", warn_only=False):
+    results.append((name, ok, detail, warn_only))
 
 
 def git(*args):
@@ -37,9 +37,6 @@ def main():
     rev_range = "origin/main..HEAD"
     if "--range" in sys.argv:
         rev_range = sys.argv[sys.argv.index("--range") + 1]
-
-    hooks = git("config", "core.hooksPath").stdout.strip()
-    record("commit hook enabled", hooks == ".githooks", f"core.hooksPath={hooks or '(unset)'}; run: git config core.hooksPath .githooks")
 
     release = json.loads((ROOT / "release.json").read_text(encoding="utf-8"))
     pkg = ROOT / release["package_dir"]
@@ -73,16 +70,17 @@ def main():
     if git("rev-parse", "--verify", "-q", rev_range.split("..")[0]).returncode == 0:
         r = subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "agent_attribution.py"), "check-range", rev_range],
                            capture_output=True, text=True)
-        record("commit attribution", r.returncode == 0, r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr.strip())
+        record("commit attribution", r.returncode == 0, r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr.strip(), warn_only=True)
         if r.returncode:
             print(r.stdout)
     else:
-        record("commit attribution", False, f"cannot resolve {rev_range}; run git fetch origin main")
+        record("commit attribution", False, f"cannot resolve {rev_range}; run git fetch origin main", warn_only=True)
 
-    width = max(len(n) for n, _, _ in results)
-    for name, ok, detail in results:
-        print(f"{'PASS' if ok else 'FAIL'}  {name.ljust(width)}  {detail if not ok or name in ('corpus validator', 'commit attribution') else ''}".rstrip())
-    failed = [n for n, ok, _ in results if not ok]
+    width = max(len(r[0]) for r in results)
+    for name, ok, detail, warn in results:
+        label = "PASS" if ok else ("WARN" if warn else "FAIL")
+        print(f"{label}  {name.ljust(width)}  {detail if not ok or name in ('corpus validator', 'commit attribution') else ''}".rstrip())
+    failed = [r[0] for r in results if not r[1] and not r[3]]
     print("PREFLIGHT " + ("PASSED" if not failed else f"FAILED ({len(failed)})"))
     return 1 if failed else 0
 

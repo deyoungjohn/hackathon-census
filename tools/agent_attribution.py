@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Commit-attribution rules shared by the commit-msg hook and the preflight.
+"""Commit-attribution check used by the preflight (AGENTS.md §2). Reports only; nothing is blocked.
 
 A valid commit message:
   * starts with "[<agent-id>] " (after an optional "fixup! ", "squash! " or "amend! " prefix);
@@ -70,7 +70,7 @@ def problems_for(message, ids=None):
 def check_message(path):
     probs = problems_for(Path(path).read_text(encoding="utf-8"))
     if probs:
-        sys.stderr.write("Commit rejected — agent attribution (AGENTS.md §2):\n")
+        sys.stderr.write("Missing agent attribution (AGENTS.md §2):\n")
         for p in probs:
             sys.stderr.write(f"  - {p}\n")
         sys.stderr.write("Example:\n  [claude-lead] Short summary\n\n  Details.\n\n  Agent-Id: claude-lead\n")

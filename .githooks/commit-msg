@@ -1,4 +1,0 @@
-#!/bin/sh
-# Rejects commits without a registered agent identifier. See AGENTS.md §2.
-# Enable once per clone: git config core.hooksPath .githooks
-exec python3 -I "$(git rev-parse --show-toplevel)/tools/agent_attribution.py" check-message "$1"

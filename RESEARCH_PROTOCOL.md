@@ -4,7 +4,7 @@ This file is the durable operating policy for future census and deep-research pa
 
 ## Current state — 29 October 2026
 
-Main census: **84 award units / 460 rewarded submissions**, 49/30 canonical fields, 45 verified pre-start commit flags. The current working package is `2026_10_29_nimiq_update/`; the complete portable release is `2026_Hackathons_Census_2026_10_29.zip`. Detailed operating rules, file contracts and dated methods are in `Research_Strategy_2026_10_29.md`. Repository, Git and multi-agent coordination rules are in `AGENTS.md`. Dated sections below remain history: their counts were correct on their own dates only. Always recompute counts from the canonical JSONL files.
+Main census: **84 award units / 460 rewarded submissions**, 49/30 canonical fields, 45 verified pre-start commit flags. The current working package is `2026_10_29_nimiq_update/`; the complete portable release is `2026_Hackathons_Census_2026_10_29.zip`. Detailed operating rules, file contracts and dated methods are in `Research_Strategy_2026_10_29.md`. How agents share the repository (commits to `main`, agent identifiers, claims) is described in `AGENTS.md`. Dated sections below remain history: their counts were correct on their own dates only. Always recompute counts from the canonical JSONL files.
 
 Notion reads and writes have been paused since 22 October 2026 by user instruction. The Notion databases were last confirmed at 77/419 and are therefore behind the canonical files. Do not read or write Notion until the user explicitly re-authorizes it; the Notion alignment rule above applies again from that point.
 
@@ -104,4 +104,15 @@ Nimiq Mini Apps Competition Cycles 1–2 were admitted (two units/15 awards; 84/
 
 
 ## Multi-agent work and commit attribution — 29 October 2026
-Several agents may work on this repository. Every commit MUST carry the author agent's identifier as defined in `AGENTS.md`; unattributed commits are rejected by the repository hook and the preflight check. Agents claim work in `CLAIMS.md` before starting, work on their own branches and serialize edits to the canonical JSONL files. `AGENTS.md` governs the repository and Git workflow; research policy remains in the strategy.
+Several agents work on this repository and commit directly to `main`; a wrong change is rolled back with `git revert`. Every commit carries the author agent's identifier: a `[<agent-id>] ` subject prefix and an `Agent-Id: <agent-id>` trailer, with the identifier listed in `AGENT_REGISTRY.md`. Agents note their current work in `CLAIMS.md` to avoid duplicating research. `AGENTS.md` describes the workflow; research policy remains in the strategy.
+
+
+## Solana winners: testnet or mainnet — 29 October 2026
+User instruction: every agent pulling data for Solana hackathons must specify whether the winners launched on testnet or mainnet.
+
+- **Scope:** every rewarded project in an award unit whose `ecosystems` include Solana, or that is hosted by Colosseum, Superteam Earn, hackathons.solana.com or the Solana Foundation. Apply it to every new or updated Solana winner record.
+- **Where:** the project's `evidence_notes` start with one line `Solana network: <value> — <evidence>`. No canonical field is added.
+- **Values:** `mainnet`, `devnet`, `testnet`, `localnet_only`, `no_onchain_component` or `unknown`. Solana's public test networks are devnet and testnet; record the one actually used. If several apply, list them with their dates, for example `devnet at submission; mainnet from 2026-08-02`.
+- **Evidence, strongest first:** a program ID or transaction viewed on an explorer with its cluster shown; an official submission or organizer statement; the project's own docs or README naming the cluster and address; repository configuration (for example `Anchor.toml` or an RPC URL). Configuration alone shows the configured cluster, not a deployment, so label it `configured`. Record the address or source URL and the check date.
+- **Timing:** say whether the evidence describes the network at submission or later. A later mainnet launch does not mean the winner was on mainnet when judged.
+- Use `unknown` when no evidence is found; never infer the network from the event name, the sponsor or the project's category. Keep `deployed_contracts` consistent: `true` needs actual deployment evidence on some cluster.

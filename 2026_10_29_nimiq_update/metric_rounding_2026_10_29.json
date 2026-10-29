@@ -1,0 +1,70 @@
+{
+  "applied_at": "2026-10-29",
+  "agent_id": "claude-lead",
+  "authorization": "User instruction 2026-10-29: \"Change the 9 derived metric values\"",
+  "changes": [
+    {
+      "hackathon_id": "taikai:hackanation-2026",
+      "field": "submission_to_registration_ratio",
+      "before": 0.25748502994011974,
+      "after": 0.2575,
+      "rule": "Research_Strategy §10: round to 4 decimals"
+    },
+    {
+      "hackathon_id": "taikai:hackanation-2026",
+      "field": "prize_per_submission_usd",
+      "before": 151.1627906976744,
+      "after": 151.16,
+      "rule": "Research_Strategy §10: round to 2 decimals"
+    },
+    {
+      "hackathon_id": "taikai:hackanation-2026",
+      "field": "average_prize_per_winner_usd",
+      "before": 928.5714285714286,
+      "after": 928.57,
+      "rule": "Research_Strategy §10: round to 2 decimals"
+    },
+    {
+      "hackathon_id": "taikai:ai-hacker-house-solstice-2026",
+      "field": "submission_to_registration_ratio",
+      "before": 0.5172413793103449,
+      "after": 0.5172,
+      "rule": "Research_Strategy §10: round to 4 decimals"
+    },
+    {
+      "hackathon_id": "taikai:ai-hacker-house-solstice-2026",
+      "field": "prize_per_submission_usd",
+      "before": 75.86666666666666,
+      "after": 75.87,
+      "rule": "Research_Strategy §10: round to 2 decimals"
+    },
+    {
+      "hackathon_id": "taikai:ai-hacker-house-solstice-2026",
+      "field": "average_prize_per_winner_usd",
+      "before": 379.3333333333333,
+      "after": 379.33,
+      "rule": "Research_Strategy §10: round to 2 decimals"
+    },
+    {
+      "hackathon_id": "superteam:listing:e5ba64ac-825c-4339-9642-09f3ae0ca2e1",
+      "field": "average_prize_per_winner_usd",
+      "before": 1666.6666666666667,
+      "after": 1666.67,
+      "rule": "Research_Strategy §10: round to 2 decimals"
+    },
+    {
+      "hackathon_id": "devfolio:metamorph-2:2026",
+      "field": "average_prize_per_winner_usd",
+      "before": 142.85714285714286,
+      "after": 142.86,
+      "rule": "Research_Strategy §10: round to 2 decimals"
+    },
+    {
+      "hackathon_id": "hackquest:nottshack26:dash",
+      "field": "prize_per_submission_usd",
+      "before": 122.72727272727273,
+      "after": 122.73,
+      "rule": "Research_Strategy §10: round to 2 decimals"
+    }
+  ]
+}
