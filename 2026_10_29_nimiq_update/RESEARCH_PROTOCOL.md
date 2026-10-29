@@ -124,3 +124,7 @@ All 124 existing Solana winner records now carry the network line. Verify networ
 
 ## Continuous census — 29 October 2026
 The census covers every qualifying competition with official results announced from 1 January 2026 onward and has no closing month. Month and platform windows only organize research passes; never exclude or defer a 2026-or-later event because of its results month. Results before 2026 remain outside the main census. See Research_Strategy §3.4 and §39.
+
+
+## Dossiers in every update — 29 October 2026
+Every update that adds or materially changes winners also creates or refreshes their comparative deep-review dossiers and gap items, in a new dated file that keeps all earlier objects. No separate permission is needed. See Research_Strategy §40.

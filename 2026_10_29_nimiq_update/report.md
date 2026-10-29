@@ -1,3 +1,7 @@
+# Deep-review dossiers completed — 29 October 2026
+
+All 480 records now have a comparative deep-review dossier and gap item: 41 were added (Stocklana 6, Nimiq 15, Hedera 5, BNB Tokenized Stocks 5, Superteam MVP 10) in `main_deep_review_dossiers_2026_10_29.jsonl` and `main_deep_review_gaps_2026_10_29.jsonl`. Each records the deadline-bounded default-branch commit, static sponsor-technology file matches, a demo HTTP check and remaining gaps. Dossier creation is now a standing step of every update. No default branch of a BNB Tokenized Stocks winner changed after the 2026-10-11 12:00 UTC deadline.
+
 # Continuous census, BNB Hack and window rechecks — 29 October 2026
 
 Current main census: **87 award units / 480 rewarded submissions**, 49/30 fields, **47 positive pre-start flags**. The census is now continuous from January 2026 with no closing month.

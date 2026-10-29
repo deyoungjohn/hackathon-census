@@ -15,7 +15,7 @@ Derived files (CSV, schemas, field map, nested census, compact corpus, recheck q
 
 Known limits of this release:
 
-- The deep-review dossiers and gap files cover 439 records (22 October). The 41 records added since then have no dossier yet.
+- Deep-review dossiers and gap items cover all 480 records (`main_deep_review_dossiers_2026_10_29.jsonl`); they are source-bounded, with no full video review or runtime replication.
 - Solana winner records start `evidence_notes` with a `Solana network:` line (strategy §37–38).
 - No Notion reads or writes occurred since 22 October; Notion was last confirmed at 77/419.
 - No full video viewing, program execution or payout verification was performed.

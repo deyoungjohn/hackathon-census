@@ -10,7 +10,7 @@ Current main census (29 October 2026): **87 award units / 480 rewarded submissio
 |---|---|
 | `release.json` | Pointer to the current release: date, package directory, ZIP, strategy, census, compact corpus and expected counts. |
 | `2026_10_29_nimiq_update/` | Current working package. Its `hackathons.jsonl` and `projects.jsonl` are the canonical source of truth. |
-| `2026_Hackathons_Census_2026_10_29.zip` | Complete portable main package (222 members) with canonical files, exports, workbook, reports, evidence ledgers and scripts. Rebuilt 29 October as a complete package. |
+| `2026_Hackathons_Census_2026_10_29.zip` | Complete portable main package (226 members) with canonical files, exports, workbook, reports, evidence ledgers and scripts. Rebuilt 29 October as a complete package. |
 | `Research_Strategy_2026_10_29.md` | Full operating specification. Read §0 first. |
 | `RESEARCH_PROTOCOL.md` | Short policy summary. |
 | `2026_Hackathons_Census_2026_10_29.jsonl` | Nested export for chatbot reading. |
@@ -23,7 +23,7 @@ Current main census (29 October 2026): **87 award units / 480 rewarded submissio
 
 ## Known limits
 
-- 41 records added since 22 October have no deep-review dossier yet.
+- Every winner has a source-bounded deep-review dossier (480/480); none includes full video review or runtime replication.
 - MoonPay's PayBox Hackathon is deferred until its grand-prize results are announced.
 - Notion reads and writes have been paused since 22 October; Notion was last confirmed at 77/419.
 - No full video viewing, program execution or payout verification was performed.

@@ -48,8 +48,9 @@ After changing canonical data, run from the package directory:
 3. `node build_recheck_queue.mjs` if an audit decision changed
 4. `python3 build_chatbot_census.py`, then copy the result to the dated `2026_Hackathons_Census_<date>.jsonl` in the package directory and the root
 5. `python3 -I compact_corpus.py <dated census> hackathon_winners_compact_corpus_<date>.md`, which must print `CHECK PASSED`; copy it to the root
-6. `python3 -I build_review_workbook.py --previews`
-7. `python3 -I package_main_census.py`, then refresh `release.json`, the README and the root `SHA256SUMS.txt`
+6. Create or refresh the deep-review dossier and gap item for every new or changed winner (strategy §40), in a new dated dossier/gap pair
+7. `python3 -I build_review_workbook.py --previews`
+8. `python3 -I package_main_census.py`, then refresh `release.json`, the README and the root `SHA256SUMS.txt`
 
 `python3 -I tools/preflight.py` checks the main things in one go: release pointers, root copies matching the package, the validator and hashes.
 

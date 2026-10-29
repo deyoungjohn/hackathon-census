@@ -343,5 +343,15 @@
       "Invent the Future with Arduino UNO Q and App Lab"
     ],
     "workbook": "2026_census_review.xlsx (renamed from january_september_2026_review.xlsx)"
+  },
+  "deep_review_2026_10_29": {
+    "coverage": 480,
+    "previous": 439,
+    "added": 41,
+    "dossiers": "main_deep_review_dossiers_2026_10_29.jsonl",
+    "gaps": "main_deep_review_gaps_2026_10_29.jsonl",
+    "standing_rule": "Dossiers are created for every new or changed winner in each update (strategy §40).",
+    "full_video_reviews": 0,
+    "runtime_replications": 0
   }
 }
