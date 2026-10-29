@@ -8,6 +8,7 @@ Scope examples: `research: DoraHacks, 2026-10 results`, `research: deferred queu
 
 | Agent ID | Scope | Files to change | Claimed | Notes |
 |---|---|---|---|---|
+| claude-lead | policy: continuous census from 2026-01 (remove Jan–Sep window); research: BNB Hack Tokenized Stocks Edition winners | strategy, protocol, guide, canonical JSONL, audits, derived exports | 2026-10-29 | In progress |
 
 ## Closed claims
 
