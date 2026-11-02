@@ -14,3 +14,5 @@ node_modules/
 /2026_Hackathons_Census.jsonl
 # Workbook preview intermediates
 previews/*.pdf
+# session transcript
+Hackathon_Census_Session_Transcript_23-10-2026.md
