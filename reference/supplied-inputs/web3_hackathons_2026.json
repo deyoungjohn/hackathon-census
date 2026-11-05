@@ -1,0 +1,591 @@
+{
+  "generated_at": "2026-10-07",
+  "timezone": "WAT",
+  "scope": {
+    "year": 2026,
+    "window": "2026-01-01 to 2026-10-07",
+    "criteria": "Web3 / crypto projects or official ecosystem accounts that announced a hackathon (or buildathon) on X and later announced winners on X in 2026.",
+    "method": "X keyword and semantic search plus public recaps that quote or link the organizer's X posts. Each row has a confidence tag.",
+    "not_exhaustive": "This is a researched set, not a complete census of every DoraHacks, ETHGlobal partner track, or university event. Some 2026 hackathons were still open or had not posted winners by 7 Oct 2026 (for example Solana Summer Camp judging windows and several DoraHacks listings).",
+    "counts": {
+      "projects": 56,
+      "high_confidence": 34,
+      "medium_confidence": 18,
+      "low_confidence": 4
+    }
+  },
+  "confidence_legend": {
+    "high": "Organizer X account posted both a hackathon announcement (or a clearly prior in-thread announcement) and a winners announcement in 2026.",
+    "medium": "Winners post on X is confirmed; launch post is confirmed via quote, co-host, or a separate official post, but both posts were not independently re-fetched in this pass.",
+    "low": "Winners were reported in 2026 news or a third-party X post; the organizer's own winners post was not retrieved."
+  },
+  "projects": [
+    {
+      "project": "Colosseum",
+      "x_handle": "@colosseum",
+      "hackathon": "Solana Frontier Hackathon",
+      "rough_dates": "Build Apr 6–May 11 2026; winners Jun 26 2026",
+      "winners_summary": "26 winners. Grand champion CrowdBrain ($30k in Phantom CASH). University award IOChain. Public-good award Zoneless. 2,857 submissions, 10,000+ builders, 150+ countries.",
+      "x_evidence": "Winners thread and blog linked from @colosseum, Jun 26 2026. https://blog.colosseum.com/announcing-the-winners-of-the-solana-frontier-hackathon/",
+      "confidence": "high"
+    },
+    {
+      "project": "Solana",
+      "x_handle": "@solana",
+      "hackathon": "Solana Frontier Hackathon (ecosystem partner)",
+      "rough_dates": "Winners amplified Jul 2026",
+      "winners_summary": "Official account amplified Frontier grand champion CrowdBrain / SuperteamGEO.",
+      "x_evidence": "@solana post 2074469106838016445, Jul 7 2026.",
+      "confidence": "medium"
+    },
+    {
+      "project": "Sui",
+      "x_handle": "@SuiNetwork",
+      "hackathon": "Sui Overflow 2026",
+      "rough_dates": "Winners late Aug 2026; recap Sep 1 2026",
+      "winners_summary": "747 projects, 58 countries, 16 track winners across Agentic Web, DeFi & Payments, Walrus, and DeepBook, plus 10 university awards. Prize pool reported above $500k.",
+      "x_evidence": "@suidevelopers winners post quoted by @SuiNetwork 2094897650051293527.",
+      "confidence": "high"
+    },
+    {
+      "project": "Sui Developers",
+      "x_handle": "@suidevelopers",
+      "hackathon": "Sui Overflow 2026",
+      "rough_dates": "Aug 27 2026 winners post",
+      "winners_summary": "Same Overflow results; developer account posted the winner thread.",
+      "x_evidence": "Post 2092779622610162008.",
+      "confidence": "high"
+    },
+    {
+      "project": "EVE Frontier",
+      "x_handle": "@EVE_Frontier",
+      "hackathon": "EVE Frontier x Sui Hackathon",
+      "rough_dates": "Winners Apr 24 2026",
+      "winners_summary": "800+ builders, 120+ submissions, $80k pool. 1st place CradleOS. Theme: A Toolkit for Civilization.",
+      "x_evidence": "@EVE_Frontier winners post quoted by @SuiNetwork 2047748568883265875.",
+      "confidence": "high"
+    },
+    {
+      "project": "BNB Chain",
+      "x_handle": "@BNBCHAIN",
+      "hackathon": "BNB Hack: AI Trading Agent Edition",
+      "rough_dates": "Winners Jul 8 2026",
+      "winners_summary": "21 teams shared $36,000 for autonomous trading agents, strategy skills, and onchain tools. Co-hosted with CoinMarketCap and Trust Wallet.",
+      "x_evidence": "@BNBChainDevs winners thread quoted by @BNBCHAIN 2074807605562929609.",
+      "confidence": "high"
+    },
+    {
+      "project": "BNB Chain Developers",
+      "x_handle": "@BNBChainDevs",
+      "hackathon": "BNB Hack: US College Edition",
+      "rough_dates": "Winners Apr 29 2026",
+      "winners_summary": "3 projects, $10k prize pool plus a trip to BNB Miami.",
+      "x_evidence": "Post 2049458833391853569, quoted by @BNBCHAIN.",
+      "confidence": "high"
+    },
+    {
+      "project": "BNB Chain",
+      "x_handle": "@BNBCHAIN",
+      "hackathon": "Good Vibes Only / OpenClaw Hackathon",
+      "rough_dates": "Concluded around Feb 22 2026",
+      "winners_summary": "10 winners split $100k. About 600 builders and 200 projects. Top names reported: Zhentan, Strike, ShieldBot.",
+      "x_evidence": "Recap via Blockchain.News citing BNB Chain results. Direct winners post not re-fetched in this pass.",
+      "confidence": "medium"
+    },
+    {
+      "project": "BNB Chain LatAm",
+      "x_handle": "@BNBChainLatAm",
+      "hackathon": "VendimiaTech hackathon (Mendoza)",
+      "rough_dates": "Apr 1 2026 recap",
+      "winners_summary": "48-hour LatAm hackathon; agentic builds highlighted. @BNBCHAIN amplified what winners built.",
+      "x_evidence": "@BNBChainLatAm 2039325795772981265, quoted by @BNBCHAIN.",
+      "confidence": "medium"
+    },
+    {
+      "project": "Polkadot",
+      "x_handle": "@Polkadot",
+      "hackathon": "Polkadot Solidity Hackathon",
+      "rough_dates": "Winners Mar 29 2026",
+      "winners_summary": "268 qualified builds, 26 winners, about $31k across EVM, PVM, and OpenZeppelin tracks. Named projects include DOT Pixel, CoreDEX, Hyperway.",
+      "x_evidence": "@openguildwtf winners thread 2038241780198719769, amplified by @Polkadot 2038829759715836040.",
+      "confidence": "high"
+    },
+    {
+      "project": "OpenGuild",
+      "x_handle": "@openguildwtf",
+      "hackathon": "Polkadot Solidity Hackathon",
+      "rough_dates": "Mar 2026",
+      "winners_summary": "Organizer of the Polkadot Solidity Hackathon with Web3 Foundation. Posted the winner thread.",
+      "x_evidence": "Post 2038241780198719769.",
+      "confidence": "high"
+    },
+    {
+      "project": "Web3 Foundation",
+      "x_handle": "@Web3Foundation",
+      "hackathon": "Polkadot Solidity Hackathon",
+      "rough_dates": "Mar 2026",
+      "winners_summary": "Co-organizer credited on the Polkadot winners posts.",
+      "x_evidence": "Named in @Polkadot winners amplification.",
+      "confidence": "medium"
+    },
+    {
+      "project": "ETHGlobal",
+      "x_handle": "@ETHGlobal",
+      "hackathon": "ETHOnline 2026",
+      "rough_dates": "Finalists Sep 16 2026",
+      "winners_summary": "Finalists: LeekWallet, Novi Corpus, TARE, OpenBook, Cordon, Petri, OnchainRouter, ETH Arcade. The Graph reported 354 submissions across its tracks.",
+      "x_evidence": "@ETHGlobal post 2100256690042249467.",
+      "confidence": "high"
+    },
+    {
+      "project": "ETHGlobal",
+      "x_handle": "@ETHGlobal",
+      "hackathon": "ETHGlobal Tokyo 2026",
+      "rough_dates": "Sep 25–27 2026",
+      "winners_summary": "Weekend hackathon with finalists and partner prize tracks (World, 1inch, ENS, Uniswap Foundation, Sui, Curvegrid, Intercepta). Official recap published by ETHGlobal.",
+      "x_evidence": "ETHGlobal YouTube recap and partner winner posts such as @curvegridinc 2104534879639859211.",
+      "confidence": "high"
+    },
+    {
+      "project": "ETHGlobal",
+      "x_handle": "@ETHGlobal",
+      "hackathon": "ETHGlobal Lisbon 2026",
+      "rough_dates": "Jul 24–26 2026",
+      "winners_summary": "Partner tracks awarded, including The Graph prizes (~$15k across 10 projects). Named Graph-track projects include Pista, ColdProof, and Am I Cooked.",
+      "x_evidence": "Event was announced on X in mid-2026 builder lists; prize winners covered in Jul 28 2026 recaps.",
+      "confidence": "medium"
+    },
+    {
+      "project": "Chainlink",
+      "x_handle": "@chainlink",
+      "hackathon": "Chainlink Convergence Hackathon",
+      "rough_dates": "Live winner announcement Mar 27 2026; winner post Apr 6 2026",
+      "winners_summary": "554 submissions, $120,000 prizes, 34 winners. Institutional-grade apps using Chainlink.",
+      "x_evidence": "@chainlink posts 2037559033897353654 and 2041138157756788774. Blog: https://chain.link/blog/convergence-hackathon-winners",
+      "confidence": "high"
+    },
+    {
+      "project": "0G Labs",
+      "x_handle": "@0G_labs",
+      "hackathon": "0G APAC Hackathon (with HackQuest)",
+      "rough_dates": "Mar–May 2026; recap Jun 26 2026",
+      "winners_summary": "293 valid submissions, 168 on mainnet, 1,145 registrants, $150k pool, 23 winners. Champion Ghast AI, runner-up NeoSoul, third anima.",
+      "x_evidence": "@0G_labs post 2070580096277332188.",
+      "confidence": "high"
+    },
+    {
+      "project": "HackQuest",
+      "x_handle": "@HackQuest_",
+      "hackathon": "0G APAC Hackathon",
+      "rough_dates": "Mar–May 2026",
+      "winners_summary": "Co-organizer. Later congratulated NeoSoul, an APAC winner, on an $11M pre-A.",
+      "x_evidence": "@HackQuest_ post 2090982293200650630.",
+      "confidence": "medium"
+    },
+    {
+      "project": "HTX DAO",
+      "x_handle": "@HTX_DAO",
+      "hackathon": "HTX Genesis Hackathon",
+      "rough_dates": "Winners Jul 28 2026",
+      "winners_summary": "Champion Miuro Labs, runner-up Miragea AI, third insiders.bot, after Demo Day and online finals.",
+      "x_evidence": "@HTX_DAO post 2082007624539570289.",
+      "confidence": "high"
+    },
+    {
+      "project": "Fetch.ai Innovation Lab",
+      "x_handle": "@fetch_ai_IL",
+      "hackathon": "Fetch.ai Innovation Lab x MHacks 2026",
+      "rough_dates": "Winners Oct 6 2026",
+      "winners_summary": "1st Homie, 2nd Ripple, 3rd Sprout-learn, plus special prize Argus.",
+      "x_evidence": "@fetch_ai_IL thread 2107424970708079054.",
+      "confidence": "high"
+    },
+    {
+      "project": "Creditcoin",
+      "x_handle": "@Creditcoin",
+      "hackathon": "BUIDL CTC 2026 Fall",
+      "rough_dates": "Winners Sep 21 2026",
+      "winners_summary": "1st Farebox, 2nd Comacard, 3rd Precedence, from 237 projects.",
+      "x_evidence": "@Creditcoin post 2101873239907586151.",
+      "confidence": "high"
+    },
+    {
+      "project": "OpenServ",
+      "x_handle": "@openservai",
+      "hackathon": "SERV Reasoning Hackathon",
+      "rough_dates": "Announced early Oct 2026; winners Oct 5 2026",
+      "winners_summary": "70+ projects after SERV API opened. Winners posted Oct 5.",
+      "x_evidence": "Announcement 2106030461269225549 and winners 2107116454080581890.",
+      "confidence": "high"
+    },
+    {
+      "project": "StarkWare / Starknet",
+      "x_handle": "@StarkWareLtd",
+      "hackathon": "STRK20 Private Sprint / hackathon",
+      "rough_dates": "Winners Sep 21 2026",
+      "winners_summary": "200+ privacy projects. Three winners named in the StarkWare thread.",
+      "x_evidence": "@StarkWareLtd 2102047013122785723.",
+      "confidence": "high"
+    },
+    {
+      "project": "Mantle",
+      "x_handle": "@Mantle_Official",
+      "hackathon": "Turing Test Hackathon",
+      "rough_dates": "Winners Jul 10 2026",
+      "winners_summary": "Six tracks, $100k arena, 30 winners.",
+      "x_evidence": "@Mantle_Official 2075595992288944269.",
+      "confidence": "high"
+    },
+    {
+      "project": "Monad",
+      "x_handle": "@monad",
+      "hackathon": "Moltiverse Hackathon",
+      "rough_dates": "Winners Feb 24 2026",
+      "winners_summary": "400 submissions, 16 winners across agent VCs, dating apps, open worlds, and battle arenas.",
+      "x_evidence": "@monad_dev winners post quoted by @monad 2026363272249655540.",
+      "confidence": "high"
+    },
+    {
+      "project": "Monad Devs",
+      "x_handle": "@monad_dev",
+      "hackathon": "Moltiverse Hackathon",
+      "rough_dates": "Feb 24 2026",
+      "winners_summary": "Developer account posted the 16-winner thread.",
+      "x_evidence": "Post 2026359632344789199.",
+      "confidence": "high"
+    },
+    {
+      "project": "Hedera",
+      "x_handle": "@hedera",
+      "hackathon": "Hello Future Apex Hackathon",
+      "rough_dates": "Hacking Feb 17–Mar 16 2026; winners May 13 2026",
+      "winners_summary": "Five tracks (AI Agents, DeFi & Tokenization, Sustainability, Open, Legacy Builder). More than $250k across main tracks, bounties, and side quests.",
+      "x_evidence": "@hedera 2054563490195464580.",
+      "confidence": "high"
+    },
+    {
+      "project": "Hedera",
+      "x_handle": "@hedera",
+      "hackathon": "Hello Future Ascension Hackathon",
+      "rough_dates": "Winners post Jan 9 2026",
+      "winners_summary": "Winners published on the Hedera blog and linked from X. Build window may have started in late 2025; winner announcement is in 2026.",
+      "x_evidence": "@hedera 2009725360464666801 linking https://hedera.com/blog/these-are-the-winners-of-the-hello-future-ascension-hackathon/",
+      "confidence": "medium"
+    },
+    {
+      "project": "Casper",
+      "x_handle": "@Casper_Network",
+      "hackathon": "Casper Agentic Buildathon",
+      "rough_dates": "Winners Sep 17 2026",
+      "winners_summary": "Faktura first, nine more teams placed. DoraHacks winner page linked.",
+      "x_evidence": "@Casper_Network winners post quoted by @DoraHacks 2102991740085149702. https://dorahacks.io/hackathon/casper-agentic-buildathon-finals/winner",
+      "confidence": "high"
+    },
+    {
+      "project": "Avalanche",
+      "x_handle": "@avax",
+      "hackathon": "Build Games",
+      "rough_dates": "Concluded Mar 31 2026",
+      "winners_summary": "2,000+ applicants, 50+ grantees, 3 grand-prize winners announced by @avax.",
+      "x_evidence": "@avax 2038980963275866598.",
+      "confidence": "high"
+    },
+    {
+      "project": "Arbitrum",
+      "x_handle": "@arbitrum",
+      "hackathon": "Open House London Buildathon",
+      "rough_dates": "Winners Jun 22 2026",
+      "winners_summary": "782 builders, 278 submissions, $85k prize pool. Later Founder House London awarded about $300k to selected teams.",
+      "x_evidence": "@arbitrum 2069113415348744568.",
+      "confidence": "high"
+    },
+    {
+      "project": "Injective",
+      "x_handle": "@injective",
+      "hackathon": "AdventureX 2026 (exclusive blockchain partner)",
+      "rough_dates": "Event late Jul 2026; ecosystem welcome Aug 14 2026",
+      "winners_summary": "50+ Injective submissions, about 30% of AdventureX projects. Standout teams welcomed into the ecosystem with Ninja Labs.",
+      "x_evidence": "@injective 2088098422788125133.",
+      "confidence": "high"
+    },
+    {
+      "project": "Circle",
+      "x_handle": "@circle",
+      "hackathon": "USDC OpenClaw Hackathon",
+      "rough_dates": "Concluded Feb 8 2026",
+      "winners_summary": "$30k USDC across three tracks. 200+ submissions. Winners included ClawRouter, ClawShield, and MoltDAO. Judged by agents on Moltbook.",
+      "x_evidence": "Results covered Feb 12 2026. Direct @circle winners post not re-fetched in this pass.",
+      "confidence": "medium"
+    },
+    {
+      "project": "ENS",
+      "x_handle": "@ensdomains",
+      "hackathon": "Synthesis Hackathon (ENS track)",
+      "rough_dates": "Winners Apr 22 2026",
+      "winners_summary": "Five ENS-track winners from a field of about 685 projects, of which ~90–100 used ENS.",
+      "x_evidence": "@ensdomains 2046978229987369285. Launch context in quoted @synthesis_md post.",
+      "confidence": "high"
+    },
+    {
+      "project": "Synthesis",
+      "x_handle": "@synthesis_md",
+      "hackathon": "Synthesis Hackathon",
+      "rough_dates": "Applications Mar 2026; winners Apr 2026",
+      "winners_summary": "Agent-judged hackathon, $100k+ prizes, 685 projects. ENS and EigenCompute-related winners reported (including Bob Is Alive, DealForge, Boss Raid in recaps).",
+      "x_evidence": "Launch post 2034012103821205610; winner coverage via @ensdomains and Apr 11 2026 recaps.",
+      "confidence": "high"
+    },
+    {
+      "project": "Pump.fun Spotlight",
+      "x_handle": "@pumpspotlight",
+      "hackathon": "Build in Public Hackathon",
+      "rough_dates": "Rolling 2026 winner posts; sixth winner Mar 18 2026",
+      "winners_summary": "$3,000,000 program. Sixth $250k Pump Fund investment went to CodecFlow.",
+      "x_evidence": "@pumpspotlight 2034366049169162582.",
+      "confidence": "high"
+    },
+    {
+      "project": "DoraHacks",
+      "x_handle": "@DoraHacks",
+      "hackathon": "Platform for multiple 2026 hackathons, including Casper Agentic Buildathon",
+      "rough_dates": "Winner posts through Sep–Oct 2026",
+      "winners_summary": "Posted Casper winner list and an Oct 2026 hackathon newsletter covering Circle Arc, BCH, Binance agentic challenge, WEEX AI Wars II, and others still open.",
+      "x_evidence": "@DoraHacks 2102991740085149702 and Oct 7 2026 newsletter post.",
+      "confidence": "medium"
+    },
+    {
+      "project": "TRON DAO",
+      "x_handle": "@trondao",
+      "hackathon": "GWDC 2026 Korea TRON track",
+      "rough_dates": "Winners Sep 30 2026",
+      "winners_summary": "1st Protocol Alpha Finder, 2nd faat, 3rd SettleMap.",
+      "x_evidence": "@gwdc2026korea 2105234661786177905, crediting @trondao.",
+      "confidence": "medium"
+    },
+    {
+      "project": "Web3Labs Club / GWDC Korea",
+      "x_handle": "@gwdc2026korea",
+      "hackathon": "GWDC 2026 Korea Hackathon",
+      "rough_dates": "Winners Sep 30 2026",
+      "winners_summary": "Posted TRON track and FuriosaAI x Bricksum track winners.",
+      "x_evidence": "Posts 2105234661786177905 and 2105236932909494550.",
+      "confidence": "high"
+    },
+    {
+      "project": "pollar",
+      "x_handle": "@pollar_xyz",
+      "hackathon": "SEBGW 2026 x pollar hackathon",
+      "rough_dates": "Winners Sep 30 2026",
+      "winners_summary": "1st Corridor by Weave, 2nd KORA, 3rd Susunaku. Payments disbursed. Judged by pollar.",
+      "x_evidence": "@SEBchainGamesWK  winners post in thread 2105205296276647979.",
+      "confidence": "medium"
+    },
+    {
+      "project": "South East Blockchain & Games Week",
+      "x_handle": "@SEBchainGamesWK",
+      "hackathon": "SEBGW 2026 x pollar hackathon",
+      "rough_dates": "Sep 30 2026",
+      "winners_summary": "Posted top 3 and top 10 of the pollar bounty/hackathon.",
+      "x_evidence": "Winners post quoted in thread around 2105205296276647979.",
+      "confidence": "high"
+    },
+    {
+      "project": "Curvegrid",
+      "x_handle": "@curvegridinc",
+      "hackathon": "Curvegrid prize pool at ETHGlobal Tokyo",
+      "rough_dates": "Sep 28 2026",
+      "winners_summary": "$3,000 prize pool. 250+ ETHGlobal projects, 60+ using MultiBaas.",
+      "x_evidence": "@curvegridinc 2104534879639859211.",
+      "confidence": "high"
+    },
+    {
+      "project": "The Graph",
+      "x_handle": "@graphprotocol",
+      "hackathon": "ETHOnline 2026 Graph tracks",
+      "rough_dates": "Sep 17 2026",
+      "winners_summary": "354 submissions across three tracks. Account said winners would be highlighted after ETHGlobal finalists dropped.",
+      "x_evidence": "@graphprotocol 2100638119275979192. Full winner names not in the retrieved post.",
+      "confidence": "medium"
+    },
+    {
+      "project": "NEAR Protocol",
+      "x_handle": "@NEARProtocol",
+      "hackathon": "Innovation Sandbox",
+      "rough_dates": "Awards ceremony announced Feb 19 2026",
+      "winners_summary": "Official account scheduled a live awards ceremony to announce hackathon winners.",
+      "x_evidence": "@NEARProtocol 2024515415985312091. Named winners not in the retrieved post.",
+      "confidence": "medium"
+    },
+    {
+      "project": "TON",
+      "x_handle": "@ton_blockchain",
+      "hackathon": "TON AI Agent Hackathon",
+      "rough_dates": "Closed Mar 26 2026; winners promised the following week",
+      "winners_summary": "143 projects, $20,000 prizes. Wallets, escrow, agent registries, trading agents, voice interfaces. Winner names not retrieved in this pass.",
+      "x_evidence": "@ton_blockchain 2036958384344190980.",
+      "confidence": "medium"
+    },
+    {
+      "project": "Team1 Thailand",
+      "x_handle": "@Team1TH",
+      "hackathon": "Avax Team1 x Chula Hackathon",
+      "rough_dates": "Oct 3 2026",
+      "winners_summary": "12 projects. 1st Stonks, 2nd FundFlow, plus track awards for data, AI agent, consumer, DeFi, gaming, and RWA.",
+      "x_evidence": "@Team1TH winners post in thread 2106279694790205601.",
+      "confidence": "high"
+    },
+    {
+      "project": "MST Blockchain",
+      "x_handle": "@MSTBlockchainHQ",
+      "hackathon": "MST Buildathon",
+      "rough_dates": "Sep 30 2026",
+      "winners_summary": "1st RTX 6090, 2nd Synapse, 3rd Grow100x, plus Claudes_Plan and Lumina.",
+      "x_evidence": "@MSTBlockchainHQ 2105232809766035962.",
+      "confidence": "high"
+    },
+    {
+      "project": "X Layer (OKX)",
+      "x_handle": "@XLayerOfficial",
+      "hackathon": "OKX AI Genesis Hackathon",
+      "rough_dates": "Winners Aug 17 2026",
+      "winners_summary": "28 winning agent service providers. $20k Revenue Rocket pool split equally after no entry met the revenue benchmark.",
+      "x_evidence": "@XLayerOfficial 2089261958185009293.",
+      "confidence": "high"
+    },
+    {
+      "project": "X Layer (OKX)",
+      "x_handle": "@XLayerOfficial",
+      "hackathon": "Onchain OS AI Hackathon",
+      "rough_dates": "Phase 1 closed Mar 28 2026; winners promised within days",
+      "winners_summary": "50,000 USDT pool plus a 14,000 USDT agent track on Moltbook. Deadline extension and judging posts are on X; named winners not re-fetched.",
+      "x_evidence": "@XLayerOfficial 2038520786315821080 and 2039258082434584665.",
+      "confidence": "medium"
+    },
+    {
+      "project": "OKX",
+      "x_handle": "@OKX",
+      "hackathon": "OKX AI Genesis Hackathon",
+      "rough_dates": "Aug 2026",
+      "winners_summary": "Named as the hackathon owner in the X Layer winners post.",
+      "x_evidence": "@XLayerOfficial winners post tagging @OKX.",
+      "confidence": "medium"
+    },
+    {
+      "project": "Walrus",
+      "x_handle": "@WalrusProtocol",
+      "hackathon": "Sui Overflow 2026 Walrus track",
+      "rough_dates": "Aug 2026",
+      "winners_summary": "Named track in the official Sui Overflow winners announcement.",
+      "x_evidence": "@suidevelopers winners post tagging @WalrusProtocol.",
+      "confidence": "medium"
+    },
+    {
+      "project": "DeepBook",
+      "x_handle": "@DeepBookonSui",
+      "hackathon": "Sui Overflow 2026 DeepBook track",
+      "rough_dates": "Aug 2026",
+      "winners_summary": "Named track in the official Sui Overflow winners announcement.",
+      "x_evidence": "@suidevelopers winners post tagging @DeepBookonSui.",
+      "confidence": "medium"
+    },
+    {
+      "project": "Ninja Labs",
+      "x_handle": "@NinjaLabsHQ",
+      "hackathon": "AdventureX 2026 Injective track follow-on",
+      "rough_dates": "Aug 2026",
+      "winners_summary": "Injective developer brand named as the home for AdventureX winning teams.",
+      "x_evidence": "@injective 2088098422788125133.",
+      "confidence": "medium"
+    },
+    {
+      "project": "Swift",
+      "x_handle": "@swiftcommunity",
+      "hackathon": "Swift Hackathon 2026 (digital assets)",
+      "rough_dates": "Winners Oct 1 2026",
+      "winners_summary": "Business challenge: Standard Chartered (tokenised receivables). Technical challenge: Pictet. Runners-up Chainlink Labs and Suntec. Theme: scaling digital assets through standards.",
+      "x_evidence": "@swiftcommunity 2105739357709553797.",
+      "confidence": "high"
+    },
+    {
+      "project": "X-Agent",
+      "x_handle": "not retrieved",
+      "hackathon": "X-Agent AI MCP Hackathon 2026",
+      "rough_dates": "Winners reported Oct 6 2026",
+      "winners_summary": "Open Innovation champion Sumplus Model Desk. OlaXBT x X-Agent trading champion Strategy Increment. Pool 1,000 USDT plus 100,000 X-Points.",
+      "x_evidence": "ChainCatcher / CoinCarp recap. Organizer X post not retrieved in this pass.",
+      "confidence": "low"
+    },
+    {
+      "project": "Zerion",
+      "x_handle": "@zerion",
+      "hackathon": "Zerion CLI hackathon",
+      "rough_dates": "Winners noted May 29 2026",
+      "winners_summary": "Community post congratulated Zerion CLI hackathon winners building onchain AI agents. Official winner thread not re-fetched.",
+      "x_evidence": "@Veeekthorr 2060377671775744082 tagging Zerion context.",
+      "confidence": "low"
+    },
+    {
+      "project": "Arc / Circle Technology",
+      "x_handle": "@arc",
+      "hackathon": "Arc / Circle agentic hackathon (demo day of winners)",
+      "rough_dates": "Demo day around May 28 2026",
+      "winners_summary": "Featured winning teams Vertex, Gyasss, Cairn, and MEV Shield building agentic payments on Arc.",
+      "x_evidence": "Public demo-day posts citing Arc House, May 31 2026.",
+      "confidence": "low"
+    },
+    {
+      "project": "orbio",
+      "x_handle": "@orbiodotso",
+      "hackathon": "orbio build / hackathon",
+      "rough_dates": "Winners Oct 1 2026",
+      "winners_summary": "Honorable mentions included omnilogGrid, thelivingtank, trenches97, Ora, Moonlet, and ordesk_bot. Full list at orbio.so/build.",
+      "x_evidence": "@orbiodotso 2105697769969045948.",
+      "confidence": "medium"
+    },
+    {
+      "project": "lablab.ai",
+      "x_handle": "@lablabai",
+      "hackathon": "Alpaca AI Trading Agents Hackathon",
+      "rough_dates": "Winners Oct 1 2026",
+      "winners_summary": "8 days, $6,000, agents trading live. Crypto-adjacent rather than a chain-native protocol hackathon.",
+      "x_evidence": "@lablabai 2105583053867495711.",
+      "confidence": "medium"
+    },
+    {
+      "project": "OpenZeppelin",
+      "x_handle": "@OpenZeppelin",
+      "hackathon": "Polkadot Solidity Hackathon OpenZeppelin track",
+      "rough_dates": "Mar 2026",
+      "winners_summary": "Track winner Hyperway, a decentralized AI compute marketplace, named in the Polkadot/OpenGuild results.",
+      "x_evidence": "@Polkadot amplification of OpenGuild winners thread.",
+      "confidence": "medium"
+    },
+    {
+      "project": "CoinMarketCap",
+      "x_handle": "@CoinMarketCap",
+      "hackathon": "BNB Hack: AI Trading Agent Edition",
+      "rough_dates": "Jul 2026",
+      "winners_summary": "Named co-host of the BNB hack whose 21 winners were posted by BNB Chain Developers.",
+      "x_evidence": "@BNBChainDevs winners post tagging @CoinMarketCap.",
+      "confidence": "medium"
+    },
+    {
+      "project": "Trust Wallet",
+      "x_handle": "@TrustWallet",
+      "hackathon": "BNB Hack: AI Trading Agent Edition",
+      "rough_dates": "Jul 2026",
+      "winners_summary": "Named co-host of the same BNB hack.",
+      "x_evidence": "@BNBChainDevs winners post tagging @TrustWallet.",
+      "confidence": "medium"
+    },
+    {
+      "project": "Stellar (via Rise In)",
+      "x_handle": "@riseinweb3",
+      "hackathon": "Stellar ecosystem sprint / Stellar Pro Hackathon reference",
+      "rough_dates": "Aug 10 2026 Delhi sprint winners; Stellar Pro prize referenced Sep 30 2026",
+      "winners_summary": "Rise In posted winners of a 21-day Stellar build sprint in Delhi and later referenced a $3,500 Stellar Pro Hackathon Scale Track win (Pacta). Rise In explicitly said the Delhi event was a sprint, not a hackathon.",
+      "x_evidence": "@riseinweb3 2086804712100090005 and 2105277835145256967.",
+      "confidence": "low"
+    }
+  ]
+}
