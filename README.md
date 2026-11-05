@@ -17,8 +17,7 @@ Current main census (29 October 2026): **87 award units / 480 rewarded submissio
 | `hackathon_winners_compact_corpus_2026_10_29.md` | Compact corpus for ideation agents. |
 | `AGENTS.md`, `CLAUDE.md`, `AGENT_REGISTRY.md`, `CLAIMS.md` | How agents share the repository, their identifiers and work claims. |
 | `tools/` | `preflight.py` (release, copy, validator and hash checks) and `agent_attribution.py` (lists commits missing an agent identifier). |
-| `NEAR_Hackathons_Census_2025_2026/` | Separate NEAR software archive (3 allocations / 41 submissions). Not part of the main census. |
-| `Colosseum_All_Published_Results_2026_10_22.zip`, `Colosseum_Results_Corpus_2026_10_22.jsonl` | Separate Colosseum archive (7 native units / 185 records). |
+| `special-events/` | Reference material for single events, one folder per event named `<event>-<MM>-<YYYY>` (deadline month): the Algorand x402 study, the BNB Tokenized Stocks field study, the separate Colosseum and NEAR archives and the Nimiq input. See its README. |
 | `2026_Hackathons_Census_2026_10_22.zip`, `2026_10_23_stocklana_update/` | Historical releases (80/439 and 82/445). |
 
 ## Known limits

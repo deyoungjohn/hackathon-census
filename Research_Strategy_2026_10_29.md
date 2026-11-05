@@ -1382,3 +1382,12 @@ Method for new dossiers (source-bounded, as in §31): the unit's published crite
 29 October result: 41 dossiers added (Stocklana6, Nimiq15, Hedera5, BNB Tokenized Stocks5, Superteam MVP10); coverage480/480. Commit-time note: for BNB Tokenized Stocks no default branch received commits after the 2026-10-11 12:00 UTC deadline; later commits exist only on unmerged automated dependency branches (4lpha, Redeye) and a staging branch (Firstshare). Commit timestamps are client-set and are not a verified freeze.
 
 2026-10-29 — Made dossier creation a standing update step and built41 dossiers/gaps to reach480/480 coverage — strategy §0/§40, protocol, AGENTS.md, dossier/gap/evidence files, builder script, READMEs, ZIP — coverage assertion passed; validator unchanged at87/480/47.
+
+
+## 41. Special-events folder — 5 November 2026
+
+User instruction: keep files about a particular hackathon in `special-events/`, one folder per event named by the event and its deadline month (`<event-name>-<MM>-<YYYY>`, for example `stocklana-09-2026`). Archives that cover several editions of one ecosystem use the month they were compiled. `special-events/README.md` indexes the folders.
+
+Moved on 5 November: the Algorand Global x402 Challenge findings (`algorand-global-x402-challenge-10-2026/`), the separate Colosseum archive ZIP and JSONL (`colosseum-all-published-results-10-2026/`), the whole former `NEAR_Hackathons_Census_2025_2026/` package (`near-hackathons-census-10-2026/`, its internal hashes unchanged) and the root copy of the supplied Nimiq winners list (`nimiq-mini-apps-competition-09-2026/`). The BNB Tokenized Stocks execution-vs-ideation field study and its per-repository metrics were added to `bnb-hack-tokenized-stocks-10-2026/`. Earlier sections that name the old root paths describe where those files were at the time. Material in `special-events/` is reference only and is not part of the canonical census unless an update imports it. Whole-census releases (dated ZIPs, update packages) stay at the root because the packaging script reads the previous complete ZIP from there.
+
+2026-11-05 — Created `special-events/` and moved event-specific files there — README, strategy, root hashes — NEAR internal hashes and validator unchanged.
