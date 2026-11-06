@@ -6,3 +6,5 @@
 *.mjs text eol=lf
 *.zip binary
 *.xlsx binary
+reference/supplied-inputs/** -text
+special-events/*/original_input/** -text

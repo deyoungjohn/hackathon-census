@@ -1,0 +1,50 @@
+{
+  "accounts_searched": [
+    {
+      "account": "@XLayerOfficial",
+      "searched_intervals": ["2026-01-01 to 2026-10-12"],
+      "queries": ["from:XLayerOfficial (hackathon OR buildathon OR winners OR \"AI Genesis\" OR \"Best Product\" OR \"Revenue Rocket\" OR ASP) since:2026-01-01 until:2026-10-12"],
+      "inspected_threads": ["https://x.com/XLayerOfficial/status/2089261958185009293", "https://x.com/XLayerOfficial/status/2087795294364946680", "https://x.com/XLayerOfficial/status/2086708885931598302", "https://x.com/XLayerOfficial/status/2085530621720617159", "https://x.com/XLayerOfficial/status/2087434415379194250", "https://x.com/XLayerOfficial/status/2087072026934833301"],
+      "articles_browsed": ["https://www.hackquest.io/en/hackathons/OKXAI-Genesis-Hackathon", "https://web3.okx.com/xlayer/build-x-series"],
+      "access_failures": ["X.com browse_page disabled; used x tools instead. Full graphics OCR not performed."],
+      "remaining_gaps": ["Complete list of all 28 ASPs; Social Buzz, Most Creative, Lifestyle, Art full names; any multi-category winners."]
+    },
+    {
+      "account": "@BNBChainDevs / @BNBCHAIN",
+      "searched_intervals": ["2026-01-01 to 2026-10-12"],
+      "queries": ["from:BNBChainDevs (hackathon OR winners OR \"AI Trading Agent\") since:2026-01-01 until:2026-10-12"],
+      "inspected_threads": ["https://x.com/BNBChainDevs/status/2074807285424263242"],
+      "articles_browsed": ["https://www.bnbchain.org/en/blog/meet-the-winners-of-bnb-hack-ai-trading-agent-edition", "https://dorahacks.io/hackathon/bnbhack-twt-cmc", "https://dorahacks.io/buidl/45765", "https://dorahacks.io/buidl/45758"],
+      "access_failures": [],
+      "remaining_gaps": ["Exact identities/submission pages for 10 CMC handles; individual split for SOLVENT/Helm."]
+    },
+    {
+      "account": "@orbiodotso",
+      "searched_intervals": ["2026-01-01 to 2026-10-12"],
+      "queries": ["from:orbiodotso (hackathon OR buildathon OR winners OR Build Week) since:2026-01-01 until:2026-10-12"],
+      "inspected_threads": ["https://x.com/orbiodotso/status/2095152973425103085", "https://x.com/orbiodotso/status/2105697758749552870"],
+      "articles_browsed": ["https://www.orbio.so/build"],
+      "access_failures": [],
+      "remaining_gaps": ["Demo/repo links for all 10; exact token allocations and valuation; precise build window."]
+    },
+    {
+      "account": "@Casper_Network",
+      "searched_intervals": ["2026-01-01 to 2026-10-12"],
+      "queries": ["from:Casper_Network (hackathon OR buildathon OR winners OR Faktura OR results) since:2026-01-01 until:2026-10-12"],
+      "inspected_threads": ["https://x.com/Casper_Network/status/2100550668687671298", "https://x.com/Casper_Network/status/2092523441828073896"],
+      "articles_browsed": ["https://dorahacks.io/hackathon/casper-agentic-buildathon-finals/winner", "https://forward.casper.network/"],
+      "access_failures": ["DoraHacks winner page returned insufficient content via browse_page; no extractable full list."],
+      "remaining_gaps": ["Full 10-winner roster with placements/prizes; earlier announcement date if any; demos for non-Faktura."]
+    },
+    {
+      "account": "additional requested (@commonsmade, @sibyl_labs, @clawpumptech, @orion_agents, @telegraphprotoc, @midnightntwrk, @convex, @nimiq, @openservai)",
+      "searched_intervals": ["2026-01-01 to 2026-10-12"],
+      "queries": ["from:commonsmade OR from:sibyl_labs OR from:clawpumptech OR from:orion_agents OR from:telegraphprotoc OR from:midnightntwrk OR from:convex OR from:nimiq (hackathon OR buildathon OR winners) since:2026-01-01 until:2026-10-01", "from:openservai (winners OR SERV) since:2026-09-01 until:2026-10-12"],
+      "inspected_threads": [],
+      "articles_browsed": [],
+      "access_failures": [],
+      "remaining_gaps": ["No concluded judged events with full winner announcements meeting criteria in window; OpenServ results post-Oct 5 outside primary period."]
+    }
+  ],
+  "overall_notes": "Searches covered Jan-Sep 2026 events and recaps through Oct 12. Prior decisions preserved: Casper has ten rewarded projects per prior import (this pass incomplete); BNB live-PnL excluded; Solana Frontier retained for recheck (not re-output here as not primary repair target); Orbio outside period. No fabrication of missing links or amounts."
+}
