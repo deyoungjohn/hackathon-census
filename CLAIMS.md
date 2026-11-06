@@ -8,6 +8,7 @@ Scope examples: `research: DoraHacks, 2026-10 results`, `research: deferred queu
 
 | Agent ID | Scope | Files to change | Claimed | Notes |
 |---|---|---|---|---|
+| claude-lead | wire in stocklana_study; Stocklana bounty units; deferred-queue rechecks; remove 2026_10_23_stocklana_update | `special-events/stocklana-09-2026/`, `2026_10_29_nimiq_update/` canonical and derived files, docs | 2026-11-06 | Release date stays 2026_10_29 package; new overlay discovery_recheck_2026_11_06.jsonl |
 
 ## Closed claims
 
