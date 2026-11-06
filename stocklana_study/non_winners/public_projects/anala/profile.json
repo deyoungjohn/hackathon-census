@@ -1,0 +1,63 @@
+{
+  "id": "fb6eb685-2a5e-4945-90ae-3c3ee95c8424",
+  "project_name": "Anala",
+  "slug": "anala",
+  "status": "submitted",
+  "is_public": true,
+  "winner": {
+    "place": null,
+    "prize_usdc": null,
+    "bounty_track": null
+  },
+  "builder": {
+    "username": "chiagozie",
+    "name_hidden": false,
+    "wallet": "25oa57PRrVVt4ZxKAggrpBQh77ax3ejf7GhyoeVFooRY",
+    "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocJUAF5axiQ9t7lc4U8k1uv_Ry0HDHXVz0cZrD5lGSmAq43O0c0=s96-c"
+  },
+  "team_members": [],
+  "submitted_at": "2026-09-22T14:43:33.201Z",
+  "created_at": "2026-09-22T14:43:33.219Z",
+  "short_description": "Anala turns PreStocks into productive on-chain assets. It is a Solana lending platform where holders can use tokenized pre-IPO stocks as collateral to access USDC liquidity, with AI-driven risk analysis determining how much they can safely borrow.\n",
+  "long_description": "# Anala\n\nPreStocks gives users access to tokenized exposure to private companies before they reach the public markets. Anala explores what happens next: **what if those assets could also be used to access liquidity?**\n\nAnala is a Solana-based lending platform built around that idea. Instead of requiring a holder to sell a PreStock position when they need liquidity, Anala allows the position to serve as collateral for a USDC loan.\n\nWhat makes Anala different is that the lending decision is not based solely on a fixed collateral ratio.\n\nAnala has an AI research and risk layer that evaluates the asset and its underlying company. It considers available company information, market conditions, price and supply data, news, catalysts, sentiment, and the quality and freshness of the available data. These signals are combined into a risk assessment that informs the collateral's LTV and the resulting borrowing capacity.\n\nThe application therefore connects three layers:\n\n**PreStocks → Intelligence → DeFi**\n\nThe PreStocks layer provides the underlying tokenized pre-IPO asset.\nThe intelligence layer turns changing company and market information into a risk assessment.\nThe Solana lending layer handles collateral, borrowing, repayment, and withdrawal.\n\nA typical user flow is:\n\n**Hold a PreStock → evaluate the asset → deposit it as collateral → receive borrowing capacity → borrow USDC → repay → reclaim the collateral.**\n\nThis creates a new utility for PreStocks beyond simply holding or trading the underlying asset: **tokenized pre-IPO exposure can become collateral for on-chain liquidity.**\n\nAnala is currently being developed and tested on Solana Devnet, with the lending program implemented using Anchor and the application integrating PreStocks data with its AI-powered research and risk system.\n\n",
+  "links": {
+    "platform": "https://hackathons.solana.com/hackathons/stocklana/projects/fb6eb685-2a5e-4945-90ae-3c3ee95c8424",
+    "github": "https://github.com/Agozie180/Anala",
+    "demo": "https://anala-mu.vercel.app/",
+    "pitch_video": null,
+    "technical_video": null
+  },
+  "bounty_ids": [
+    "c0ba28e9-3ee1-497a-9d1d-91db95a8c475"
+  ],
+  "bounties": [
+    "Best Use of PreStocks"
+  ],
+  "bounty_winner_confirmed": [],
+  "page_links": [
+    {
+      "text": "@chiagozie",
+      "href": "/u/chiagozie"
+    },
+    {
+      "text": "Stocklana",
+      "href": "/hackathons/stocklana"
+    },
+    {
+      "text": "GitHub",
+      "href": "https://github.com/Agozie180/Anala"
+    },
+    {
+      "text": "Demo",
+      "href": "https://anala-mu.vercel.app/"
+    }
+  ],
+  "submission_page": "/home/dell/Projects/tests/stocklana/stocklana_study/non_winners/public_projects/anala/submission_page.md",
+  "demo_liveness": {
+    "url": "https://anala-mu.vercel.app/",
+    "http_status": "200",
+    "final_url": "https://anala-mu.vercel.app/",
+    "bytes": "20559",
+    "title": "Anala — PreStocks AI Research"
+  }
+}

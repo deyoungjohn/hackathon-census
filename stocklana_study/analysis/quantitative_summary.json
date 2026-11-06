@@ -1,0 +1,268 @@
+{
+  "generated_at": "2026-10-23",
+  "hackathon": {
+    "name": "Stocklana",
+    "platform": "hackathons.solana.com",
+    "id": "616af39d-7d61-49bb-be57-216f134fd953",
+    "url": "https://hackathons.solana.com/hackathons/stocklana",
+    "registered": 1182,
+    "submissions": 604,
+    "prize_pool_usdc": 126000,
+    "start": "2026-09-11",
+    "deadline": "2026-09-25T20:00:00Z",
+    "results": "2026-10-22"
+  },
+  "visibility": {
+    "submissions": 604,
+    "platform_public": 13,
+    "platform_public_nonwinners": 7,
+    "private": 591,
+    "recovered_explicit_likely": 209,
+    "recovered_possible": 94,
+    "recovered_total_osint": 303,
+    "recovered_share": 0.349,
+    "unique_osint_builders": 283
+  },
+  "winners": [
+    {
+      "project": "Afterhours",
+      "award": "Stocknized Agent on Clawpump \u2014 $5,000",
+      "prize_usdc": null,
+      "repo": "https://github.com/wanesurf/afterhours-agentic-dao",
+      "commits": 10,
+      "during": 8,
+      "before_start": 0,
+      "after_deadline": 2,
+      "additions": 22559,
+      "deletions": 322,
+      "branches": 3,
+      "ai_coauthored": 0,
+      "ai_share": 0.0,
+      "custom_program": "none (Realms + Token-2022)",
+      "cluster": "mainnet DAO/token",
+      "demo_status": "200"
+    },
+    {
+      "project": "Draw",
+      "award": "2nd Place \u2014 $20,000",
+      "prize_usdc": 20000.0,
+      "repo": "https://github.com/Nnadijoshuac/draw",
+      "commits": 72,
+      "during": 72,
+      "before_start": 0,
+      "after_deadline": 0,
+      "additions": 27756,
+      "deletions": 3699,
+      "branches": 3,
+      "ai_coauthored": 0,
+      "ai_share": 0.0,
+      "custom_program": "none",
+      "cluster": "mainnet fork",
+      "demo_status": "200"
+    },
+    {
+      "project": "Xorr Finance",
+      "award": "3rd Place (joint) \u2014 $15,000",
+      "prize_usdc": 15000.0,
+      "repo": "https://github.com/nickthelegend/xorr-solana",
+      "commits": 870,
+      "during": 571,
+      "before_start": 277,
+      "after_deadline": 22,
+      "additions": 902021,
+      "deletions": 40974,
+      "branches": 135,
+      "ai_coauthored": 762,
+      "ai_share": 0.876,
+      "custom_program": "none (SPL delegate)",
+      "cluster": "mainnet integration",
+      "demo_status": "200"
+    },
+    {
+      "project": "Neo",
+      "award": "3rd Place (joint) \u2014 $15,000",
+      "prize_usdc": 15000.0,
+      "repo": null,
+      "commits": null,
+      "during": null,
+      "before_start": null,
+      "after_deadline": null,
+      "additions": null,
+      "deletions": null,
+      "branches": 0,
+      "ai_coauthored": null,
+      "ai_share": null,
+      "custom_program": "none published",
+      "cluster": "unknown",
+      "demo_status": "200"
+    },
+    {
+      "project": "Roster Finance",
+      "award": "1st Place \u2014 $35,000",
+      "prize_usdc": 35000.0,
+      "repo": "https://github.com/Adityaakr/roster-stock-options",
+      "commits": 140,
+      "during": 121,
+      "before_start": 0,
+      "after_deadline": 19,
+      "additions": 71357,
+      "deletions": 6399,
+      "branches": 3,
+      "ai_coauthored": 139,
+      "ai_share": 0.993,
+      "custom_program": "Anchor FJUds\u2026 (devnet)",
+      "cluster": "devnet",
+      "demo_status": "200"
+    },
+    {
+      "project": "CRESCO",
+      "award": "3rd Place (joint) \u2014 $15,000",
+      "prize_usdc": 15000.0,
+      "repo": "https://github.com/Faadil1/cresco",
+      "commits": 1078,
+      "during": 778,
+      "before_start": 0,
+      "after_deadline": 300,
+      "additions": 860709,
+      "deletions": 772694,
+      "branches": 69,
+      "ai_coauthored": 37,
+      "ai_share": 0.034,
+      "custom_program": "Anchor ABjE\u2026, 7pgP\u2026 (devnet)",
+      "cluster": "devnet",
+      "demo_status": "200"
+    }
+  ],
+  "median_winner_commits": 140,
+  "winner_ai_coauthored_repos": 3,
+  "nonwinners_explicit_likely": {
+    "total": 209,
+    "unique_builders": 200,
+    "demo_live": 166,
+    "demo_dead": 20,
+    "no_demo": 15,
+    "mainnet_tx": 24,
+    "devnet_tx": 23,
+    "explorer_any": 46,
+    "anchor": 91,
+    "video": 24,
+    "worlds_fair": 18,
+    "post_deadline_push": 85,
+    "zero_stars": 186
+  },
+  "nonwinners_possible": {
+    "total": 94,
+    "unique_builders": 90,
+    "demo_live": 72,
+    "demo_dead": 7,
+    "no_demo": 12,
+    "mainnet_tx": 0,
+    "devnet_tx": 0,
+    "explorer_any": 0,
+    "anchor": 25,
+    "video": 10,
+    "worlds_fair": 8,
+    "post_deadline_push": 51,
+    "zero_stars": 90
+  },
+  "themes": {
+    "Infrastructure / Other": 83,
+    "Pre-IPO / Private Markets": 37,
+    "Trading / Brokerage / Execution": 22,
+    "Baskets / Index": 19,
+    "Risk / Compliance / Data": 13,
+    "Meteora DBC / Launchpad": 8,
+    "Dividends / Corporate Actions": 7,
+    "Payments / Spend": 7,
+    "Lending / Credit / Margin": 6,
+    "Social / Gaming / Prediction": 4,
+    "AI Agent": 3
+  },
+  "tracks": {
+    "PreStocks": 105,
+    "Tessera": 37,
+    "Meteora DBC": 67,
+    "Pyth": 115,
+    "Clawpump": 16,
+    "Main track": 31
+  },
+  "bounties": [
+    {
+      "track": "Best Use of Meteora DBC",
+      "amount_usdc": 5000.0,
+      "claim_status": "unclaimed",
+      "winner_submission_id": null,
+      "escrow_status": "deposited",
+      "disbursement_tx": null
+    },
+    {
+      "track": "Best Use of Tessera, Pre-IPO stocks",
+      "amount_usdc": 6000.0,
+      "claim_status": "unclaimed",
+      "winner_submission_id": null,
+      "escrow_status": "deposited",
+      "disbursement_tx": null
+    },
+    {
+      "track": "Best Use of PreStocks",
+      "amount_usdc": 10000.0,
+      "claim_status": "unclaimed",
+      "winner_submission_id": null,
+      "escrow_status": "deposited",
+      "disbursement_tx": null
+    },
+    {
+      "track": "Best use of Pyth market data",
+      "amount_usdc": 0.0,
+      "claim_status": "unclaimed",
+      "winner_submission_id": null,
+      "escrow_status": "deposited",
+      "disbursement_tx": null
+    },
+    {
+      "track": "Stocknized Agent on Clawpump",
+      "amount_usdc": 5000.0,
+      "claim_status": "claimed",
+      "winner_submission_id": "ebdcf694-5588-4b54-a52f-fb23426db85a",
+      "escrow_status": "disbursed",
+      "disbursement_tx": "397TQAuNHzgA2ony8vbCCSsVzB322ReGLJRdy9B2i5KobTihFQJgBgBhn9ST9d7y4UP3nbWwUNfSFcfqD22KfpoC"
+    }
+  ],
+  "main_track_payouts": [
+    {
+      "project": "Roster Finance",
+      "place": 1,
+      "prize_usdc": 35000.0,
+      "invoice_status": "pending",
+      "paid_at": null
+    },
+    {
+      "project": "Draw",
+      "place": 2,
+      "prize_usdc": 20000.0,
+      "invoice_status": "pending",
+      "paid_at": null
+    },
+    {
+      "project": "Neo",
+      "place": 3,
+      "prize_usdc": 15000.0,
+      "invoice_status": "pending",
+      "paid_at": null
+    },
+    {
+      "project": "CRESCO",
+      "place": 4,
+      "prize_usdc": 15000.0,
+      "invoice_status": "pending",
+      "paid_at": null
+    },
+    {
+      "project": "Xorr Finance",
+      "place": 5,
+      "prize_usdc": 15000.0,
+      "invoice_status": "pending",
+      "paid_at": null
+    }
+  ]
+}

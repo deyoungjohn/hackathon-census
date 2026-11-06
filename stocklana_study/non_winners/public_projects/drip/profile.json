@@ -1,0 +1,71 @@
+{
+  "id": "f54145f8-124d-4d64-9398-bfd5bebb261d",
+  "project_name": "drip",
+  "slug": "drip",
+  "status": "submitted",
+  "is_public": true,
+  "winner": {
+    "place": null,
+    "prize_usdc": null,
+    "bounty_track": null
+  },
+  "builder": {
+    "username": null,
+    "name_hidden": false,
+    "wallet": "Dry53Uxw7WEo9cuNv3RSMpSDF7HaD7zUF3vaqazn4cjK",
+    "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocINKhx3ilEcraIZVc9ESqevlcubF4oC9M_Rs1vCMSyt9bizjA=s96-c"
+  },
+  "team_members": [],
+  "submitted_at": "2026-09-25T16:28:19.111Z",
+  "created_at": "2026-09-25T16:28:19.129Z",
+  "short_description": "Set-and-forget DCA into tokenized stocks with a guard that knows the two\nmoments you should never buy: dividend flips and price spikes.",
+  "long_description": "## Problem\nScheduled buying is blind. When Apple paid its dividend, every share\nchanged value overnight, so buys before the flip paid the old price. On\nquiet weekends, app prices drift from real prices; quotes five times above\nfair value have been measured live. Tokenized volume did $35B this year\nwith 200K holders on Solana, and 62% of holders simply hold. The passive\nmajority is buying blind on repeat.\n\n## Solution\nDrip checks the real-world price before every buy and pauses around\ndividend flips. Wrong price: the buy waits. Every fill carries a receipt,\nraw shares times scaled, anyone can check. Deterministic by design: same\ninputs, same verdict, the model never touches money.\n\n## Who it's for\nThe passive holder majority, and people locked out of US brokerages\nentirely. Founder is a Nigerian developer building for that second group\nfirst: NGX equities via xNG next, plus an NGX price oracle nobody has built.\n\n## Why Solana\nThe assets only exist here: xStocks, PreStocks, and T-Tokens are Solana\ntokens; Solana does 82% of global tokenized-equity volume. Weekly $25 buys\nneed sub-cent fees, Jupiter liquidity, and Token-2022 scaled amounts in one\nplace. Anywhere else, there is nothing to buy.",
+  "links": {
+    "platform": "https://hackathons.solana.com/hackathons/stocklana/projects/f54145f8-124d-4d64-9398-bfd5bebb261d",
+    "github": "https://github.com/BANKOLEDO/drip",
+    "demo": "https://drip-stocklana.vercel.app/",
+    "pitch_video": "https://youtu.be/IPazaSEfNsM",
+    "technical_video": null
+  },
+  "bounty_ids": [
+    "c0ba28e9-3ee1-497a-9d1d-91db95a8c475",
+    "dab2d4a7-15dc-48c1-914e-062bb380f813",
+    "86b5cbeb-2e42-44d0-8c6c-b3137b831498"
+  ],
+  "bounties": [
+    "Best Use of PreStocks",
+    "Best Use of Tessera, Pre-IPO stocks",
+    "Best use of Pyth market data"
+  ],
+  "bounty_winner_confirmed": [],
+  "page_links": [
+    {
+      "text": "Dry5...4cjK",
+      "href": "/u/Dry53Uxw7WEo9cuNv3RSMpSDF7HaD7zUF3vaqazn4cjK"
+    },
+    {
+      "text": "Stocklana",
+      "href": "/hackathons/stocklana"
+    },
+    {
+      "text": "GitHub",
+      "href": "https://github.com/BANKOLEDO/drip"
+    },
+    {
+      "text": "Demo",
+      "href": "https://drip-stocklana.vercel.app/"
+    },
+    {
+      "text": "Pitch Video",
+      "href": "https://youtu.be/IPazaSEfNsM"
+    }
+  ],
+  "submission_page": "/home/dell/Projects/tests/stocklana/stocklana_study/non_winners/public_projects/drip/submission_page.md",
+  "demo_liveness": {
+    "url": "https://drip-stocklana.vercel.app/",
+    "http_status": "200",
+    "final_url": "https://drip-stocklana.vercel.app/",
+    "bytes": "107049",
+    "title": "Drip | Auto-invest in US stocks. Dividends handled."
+  }
+}

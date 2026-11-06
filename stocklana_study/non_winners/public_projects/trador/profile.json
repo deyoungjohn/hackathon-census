@@ -1,0 +1,75 @@
+{
+  "id": "c06c1643-f440-488b-b8d1-7371ed2cf35f",
+  "project_name": "Trador",
+  "slug": "trador",
+  "status": "submitted",
+  "is_public": true,
+  "winner": {
+    "place": null,
+    "prize_usdc": null,
+    "bounty_track": null
+  },
+  "builder": {
+    "username": "hawa",
+    "name_hidden": false,
+    "wallet": "31emUdoGtD98AFcFcebTqmx3fsMWjwqPxprKqH62y33P",
+    "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocJJZFLfYVx3iXZ7L09ilvYF07f1hGFREflOVEgg1hO78YuW7oQ=s96-c"
+  },
+  "team_members": [],
+  "submitted_at": "2026-09-25T19:22:03.532Z",
+  "created_at": "2026-09-25T19:22:03.545Z",
+  "short_description": "stonks and stocks. same app. the trading terminal for coins priced in tokenized stocks on Solana. https://www.trador.one/",
+  "long_description": "Two launchpads now let you launch a coin priced in a real stock instead\nof SOL. StonkFun, which runs on Raydium LaunchLab, and pump.fun Custom\nPairs. So a coin can be denominated in NVDAx, and a StonkFun reward\nlaunch pays holders back in stock. Nobody had built a place to trade any\nof it. So we did.\n\nWHAT IT DOES\n\nTrador is where you find and trade stonks — launchpad coins priced\nagainst a real tokenized stock — and the stocks themselves, in one app.\nTap either one and you get a chart, a live trade tape, comments, and\nbuy/sell. Your holdings live in a Stonkfolio, split between stocks and\nstonks, and you can rebalance from there. There's news on the companies\nbehind the stocks people are trading against.\n\nHOW IT WORKS\n\nThe chain decides what exists. The store keeps it. Providers only\ndecorate it.\n\nA coin is in Trador if a launchpad we recognise launched it, and either\nit's priced against a verified stock, or it's priced in SOL or a\nstablecoin and pays holders in stock. We work that out by reading the\nlaunchpad's own accounts on chain — a StonkFun launch is identifiable\nbecause its LaunchLab pool records StonkFun's config. Never from a\ntoken's name or a listing site.\n\nThe stock list is the part that matters most. It decides which mints a\ncoin is allowed to claim a pairing against, so a wrong entry is a\nlaundering route — mint a token called OPENAI, pair a coin to it, and\nthe coin borrows a real asset's credibility. So we don't assert the\nlist, we derive it. We census every StonkFun pool, read each candidate's\nmint account, and group by mint authority. Only families whose authority\nwe recognise get in.\n\nTwo things from that census are why we test the authority and not the\nname. xSOL is quoted against by 3,441 launches and would pass any rule\naimed at xStocks — but it's a leveraged SOL derivative, not a stock. And\ntOpenAI sits right next to PreStocks' OPENAI under a different\nauthority. Two tokens offering OpenAI exposure from two different\nissuers. Names can't tell them apart. Authorities can, instantly.\n\n100 mints verified across four issuers: 24 Backed xStocks, 9 PreStocks,\n3 Tessera, 64 Backpack Securities.\n\nTrades go through Jupiter in one signature. Market caps are price times\nsupply, read off chain, never guessed. Charts are oriented by mint so\nthey never come out inverted. An always-on indexer watches the chain and\nkeeps the universe growing.\n\nCreate builds a launch from live chain state — the program, the config\nbehind it, the quote mint, the rent and fees — then signs it. It works\nfor both StonkFun and pump.fun Custom Pairs. pump.fun isn't on devnet,\nso that path can only be run on mainnet with real SOL. That's where we\ntested it.\n\nBUILT WITH\n\nNext.js on Vercel, Privy for login and signing, Jupiter for quotes and\nswaps, Supabase for the store, Helius for the indexer, and an always-on\nworker on Railway.\n\nSTATUS\n\nLive at trador.one since 20 September. 36 users at launch, 62 by the\n24th. One coin launched through Create on mainnet — DICKBUTT, priced in\nSPCXx, on the 22nd.\n\nhttps://www.trador.one/\n\nhttps://x.com/Tradorone",
+  "links": {
+    "platform": "https://hackathons.solana.com/hackathons/stocklana/projects/c06c1643-f440-488b-b8d1-7371ed2cf35f",
+    "github": "https://github.com/hawabuilds/trador",
+    "demo": "https://drive.google.com/file/d/18102Z50FK5TG7iKm71bQefEmbvnbAz8v/view?usp=sharing",
+    "pitch_video": "https://youtu.be/Xe4WDS4D5uo",
+    "technical_video": null
+  },
+  "bounty_ids": [
+    "dab2d4a7-15dc-48c1-914e-062bb380f813"
+  ],
+  "bounties": [
+    "Best Use of Tessera, Pre-IPO stocks"
+  ],
+  "bounty_winner_confirmed": [],
+  "page_links": [
+    {
+      "text": "@hawa",
+      "href": "/u/hawa"
+    },
+    {
+      "text": "Stocklana",
+      "href": "/hackathons/stocklana"
+    },
+    {
+      "text": "GitHub",
+      "href": "https://github.com/hawabuilds/trador"
+    },
+    {
+      "text": "Demo",
+      "href": "https://drive.google.com/file/d/18102Z50FK5TG7iKm71bQefEmbvnbAz8v/view?usp=sharing"
+    },
+    {
+      "text": "Pitch Video",
+      "href": "https://youtu.be/Xe4WDS4D5uo"
+    },
+    {
+      "text": "https://www.trador.one/",
+      "href": "https://www.trador.one/"
+    },
+    {
+      "text": "https://x.com/Tradorone",
+      "href": "https://x.com/Tradorone"
+    }
+  ],
+  "submission_page": "/home/dell/Projects/tests/stocklana/stocklana_study/non_winners/public_projects/trador/submission_page.md",
+  "demo_liveness": {
+    "url": "https://drive.google.com/file/d/18102Z50FK5TG7iKm71bQefEmbvnbAz8v/view?usp=sharing",
+    "http_status": "200",
+    "final_url": "https://drive.google.com/file/d/18102Z50FK5TG7iKm71bQefEmbvnbAz8v/view?usp=sharing",
+    "bytes": "136749",
+    "title": "Demo Stocklana Pitch.pdf - Google Drive"
+  }
+}

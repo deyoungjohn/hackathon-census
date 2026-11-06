@@ -1,0 +1,55 @@
+{
+  "id": "2def747e-8743-4dc3-8b2c-e365f2882031",
+  "project_name": "Unsell",
+  "slug": "unsell",
+  "status": "submitted",
+  "is_public": true,
+  "winner": {
+    "place": null,
+    "prize_usdc": null,
+    "bounty_track": null
+  },
+  "builder": {
+    "username": "bprime",
+    "name_hidden": false,
+    "wallet": "EVvm1vXSd11waUMyEN8EV7u5oUDPip9szuhZQwTq6K5z",
+    "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocLltRiuEH1PHoWC1GBQ8HAcjrLgO34ODbQgKijLTWzytaCLD_gctw=s96-c"
+  },
+  "team_members": [],
+  "submitted_at": "2026-09-25T19:35:52.470Z",
+  "created_at": "2026-09-25T17:55:51.187Z",
+  "short_description": "Borrow against your tokenized stocks instead of selling them — and stop overpaying. Unsell reads every stock-backed loan on Solana, re-prices it from the lenders' own accounts, and moves it to the cheapest safe lender in one transaction you sign.",
+  "long_description": "$39",
+  "links": {
+    "platform": "https://hackathons.solana.com/hackathons/stocklana/projects/2def747e-8743-4dc3-8b2c-e365f2882031",
+    "github": "https://gitlab.com/Bprime/unsell",
+    "demo": null,
+    "pitch_video": null,
+    "technical_video": null
+  },
+  "bounty_ids": [
+    "c0ba28e9-3ee1-497a-9d1d-91db95a8c475",
+    "86b5cbeb-2e42-44d0-8c6c-b3137b831498"
+  ],
+  "bounties": [
+    "Best Use of PreStocks",
+    "Best use of Pyth market data"
+  ],
+  "bounty_winner_confirmed": [],
+  "page_links": [
+    {
+      "text": "@bprime",
+      "href": "/u/bprime"
+    },
+    {
+      "text": "Stocklana",
+      "href": "/hackathons/stocklana"
+    },
+    {
+      "text": "GitHub",
+      "href": "https://gitlab.com/Bprime/unsell"
+    }
+  ],
+  "submission_page": "/home/dell/Projects/tests/stocklana/stocklana_study/non_winners/public_projects/unsell/submission_page.md",
+  "demo_liveness": null
+}

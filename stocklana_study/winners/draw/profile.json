@@ -1,0 +1,1585 @@
+{
+  "id": "c77711e0-36b5-4f29-8927-683e06c91f53",
+  "project_name": "Draw",
+  "slug": "draw",
+  "status": "winner",
+  "is_public": false,
+  "winner": {
+    "place": 2,
+    "prize_usdc": 20000.0,
+    "bounty_track": null
+  },
+  "builder": {
+    "username": "joshua",
+    "name_hidden": false,
+    "wallet": "GyNkrTbYSDZmDfGoAF3xBBGcqqf18KDYD7k8LQHPJKjG",
+    "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocKOvNCEmBIi9pZnqD4NKxdutMjKKLN_wEdOYCRX4kC4IIcQct4=s96-c"
+  },
+  "team_members": [],
+  "submitted_at": "2026-09-25T07:22:45.407Z",
+  "created_at": "2026-09-16T07:56:47.351Z",
+  "short_description": "Spend your tokenized shares without selling them.",
+  "long_description": "## The problem\n\nWealthy people rarely sell shares just because they need cash. They borrow against them. It's an ordinary product called securities-backed lending, but in practice it means a private bank, a high minimum, and days of waiting.\n\nMost people don't have that option. So they sell.\n\nTokenization made selling faster. It didn't change the tradeoff: once you sell, you don't own it. And without access to traditional credit, there's usually no other way to turn something you own into cash without giving it up.\n\n## What Draw does\n\nDraw is a payment button. The customer clicks it and sees:\n\n> **Borrowing $40 against your NVDAx — you keep all 0.54 shares.**\n\nThey confirm with a PIN. Behind that, Draw builds a single Solana transaction that deposits the collateral into Kamino, borrows USDC against it, and pays the merchant.\n\nNo credit check, no application, no bureau. The collateral backs the loan, and it works on a Sunday.\n\nIt doesn't have to go to a shop. You can draw to your own wallet, send it to any Solana address, and repay whenever you want the shares released.\n\n## How it works\n\n```\nPay with Draw\n  → quote     collateral, liquidation price, peg check\n  → build     server assembles it, payee resolved from the origin\n  → sign      Privy embedded wallet, in the browser\n  → submit    fee payer co-signs, simulates, sends, notifies the merchant\n```\n\n16–17 instructions in one transaction: compute budget, first-time account setup, deposit, obligation refresh, borrow, transfer. Either all of it lands or none does. There's never a moment where the user owes money and the merchant hasn't been paid.\n\n**Draw is not a lending protocol.** Kamino does that, and does it well. Draw turns a borrow into a checkout.\n\n## Verified on chain\n\nRun against a fork of mainnet with real Kamino reserves, real xStocks mints, real oracles.\n\n| What | Signature |\n|---|---|\n| Deposit, borrow and pay, atomically | `3zDc3Pnc…9AFPq` — 17 ix, 1,036/1,232 bytes |\n| Repayment releasing collateral | `gkzJiTzE…nSMmB` — $40.00 → $0.00 |\n| Drawing to the user's own wallet | `4gD7K5EX…LxJdyM` — 15 ix, 946 bytes |\n\nA wallet holding **zero SOL** can make its first payment. Draw's fee payer covers the fee and the rent, because Kamino charges rent to the user.\n\nThe merchant is told server to server with a signed webhook. The demo shop waits for its own server before confirming an order, never the browser.\n\n## Why Solana\n\n**Atomic.** Deposit, borrow and payment settle together or not at all.\n**24/7.** Tokenized equities trade when the stock market is shut.\n**No approval step.** Nobody underwrites the customer. The collateral decides.\n\n## Risk is a product decision\n\nKamino permits 55% loan-to-value on NVDAx and liquidates at 65%. Draw lends **35%**.\n\nTokenized stocks trade around the clock; the market underneath them doesn't. A position opened on Saturday can gap at Monday's open with nobody able to react. That gap is the user's margin. **29 tests** cover that one file, because it's where a rounding error becomes somebody's liquidation. Every money value is a Decimal, never a float.\n\n**And a second risk, using Pyth.** Everything above assumes an NVDAx *is* an Nvidia share. It's a claim on one, and claims drift. The obvious check — comparing the token feed against the equity feed — fails exactly when it matters, because the equity feed freezes when the market shuts, which is the weekend, which is the risk. So Draw reads `Crypto.NVDAX/NVDA.RR`, Pyth's redemption rate: the token priced in the share, updated around the clock. Past 2% drift, Draw refuses to lend. Read from Pyth's on-chain account over the same RPC as everything else — no API key, no subscription.\n\nBorrowed funds can't be redeposited. This is a spending product, not leverage.\n\n## Integration\n\n```html\n<script src=\"https://js.draw.fi/v1\"></script>\n<button onclick=\"Draw.checkout({ amount: 4000 })\">Pay with Draw</button>\n```\n\nThat's the whole client integration. The merchant never touches wallets, collateral or liquidation.\n\nAnd it isn't a cheaper way to process a sale they were already making. The customer wasn't going to liquidate part of their portfolio to buy a $40 chair. It's a sale that wasn't happening.\n\n## What's real, and what isn't\n\n**Real:** the chain layer, the risk engine, the atomic transaction, the payment API, the embed, signed webhooks, address validation that rejects token accounts and program addresses, the peg guard, repayment.\n\n**Not finished:** webhook retries are in-process and last about two seconds. The peg guard has only been tested against synthetic drift, because the live rate is healthy. Demos run on a **mainnet fork**, not mainnet - pointing at live mainnet is an environment variable, not a rewrite, but it hasn't been done.\n\nThe README also documents something easy to leave out: xStocks issuers keep freeze and permanent-delegate authority over collateral Draw holds. That's an inherited risk of the asset, documented rather than hidden.",
+  "links": {
+    "platform": "https://hackathons.solana.com/hackathons/stocklana/projects/c77711e0-36b5-4f29-8927-683e06c91f53",
+    "github": "https://github.com/Nnadijoshuac/draw",
+    "demo": "https://draw-fin.vercel.app/",
+    "pitch_video": "https://youtu.be/Gjp529PUYIo",
+    "technical_video": "https://youtu.be/F6_dbqS7Bbc"
+  },
+  "bounty_ids": [
+    "86b5cbeb-2e42-44d0-8c6c-b3137b831498"
+  ],
+  "bounties": [
+    "Best use of Pyth market data"
+  ],
+  "bounty_winner_confirmed": [],
+  "page_links": [
+    {
+      "text": "@joshua",
+      "href": "/u/joshua"
+    },
+    {
+      "text": "Stocklana",
+      "href": "/hackathons/stocklana"
+    },
+    {
+      "text": "GitHub",
+      "href": "https://github.com/Nnadijoshuac/draw"
+    },
+    {
+      "text": "Demo",
+      "href": "https://draw-fin.vercel.app/"
+    },
+    {
+      "text": "Pitch Video",
+      "href": "https://youtu.be/Gjp529PUYIo"
+    },
+    {
+      "text": "Technical Video",
+      "href": "https://youtu.be/F6_dbqS7Bbc"
+    }
+  ],
+  "submission_page": "/home/dell/Projects/tests/stocklana/stocklana_study/winners/draw/submission_page.md",
+  "videos": {
+    "pitch": {
+      "video_id": "Gjp529PUYIo",
+      "url": "https://youtu.be/Gjp529PUYIo",
+      "meta": {
+        "title": "Draw Pitch Video",
+        "author": "Serenity",
+        "upload_date": "2026-09-16T01:34:20-07:00",
+        "duration_seconds": 174,
+        "description": "This is the Idea behind Draw, Me solving my own personal problem. And how well I solved it."
+      },
+      "segments": [
+        {
+          "start": 0.0,
+          "duration": 3.08,
+          "text": "Wealthy investors don't usually sell"
+        },
+        {
+          "start": 1.76,
+          "duration": 3.32,
+          "text": "their shares when they need cash."
+        },
+        {
+          "start": 3.08,
+          "duration": 4.16,
+          "text": "Instead, they don't borrow against them."
+        },
+        {
+          "start": 5.08,
+          "duration": 4.36,
+          "text": "This is not some crazy financial trick."
+        },
+        {
+          "start": 7.24,
+          "duration": 4.04,
+          "text": "It's a simple product called security"
+        },
+        {
+          "start": 9.44,
+          "duration": 3.76,
+          "text": "backed lending. But usually, you're"
+        },
+        {
+          "start": 11.28,
+          "duration": 4.0,
+          "text": "dealing with a private bank, a pretty"
+        },
+        {
+          "start": 13.2,
+          "duration": 4.16,
+          "text": "high minimum, and a process that can"
+        },
+        {
+          "start": 15.28,
+          "duration": 3.84,
+          "text": "take days. Most people don't have this"
+        },
+        {
+          "start": 17.36,
+          "duration": 3.8,
+          "text": "option, so they just sell their shares."
+        },
+        {
+          "start": 19.12,
+          "duration": 3.6,
+          "text": "And I've done it. Sold my shares."
+        },
+        {
+          "start": 21.16,
+          "duration": 4.04,
+          "text": "Whenever I needed money quickly, I had"
+        },
+        {
+          "start": 22.72,
+          "duration": 4.4,
+          "text": "two choices. Take the money now, or keep"
+        },
+        {
+          "start": 25.2,
+          "duration": 3.76,
+          "text": "the investment I've been building. I"
+        },
+        {
+          "start": 27.12,
+          "duration": 3.92,
+          "text": "took the money. I sold shares in a"
+        },
+        {
+          "start": 28.96,
+          "duration": 4.12,
+          "text": "company I believed in. And the annoying"
+        },
+        {
+          "start": 31.04,
+          "duration": 3.8,
+          "text": "part is I was right about the company. I"
+        },
+        {
+          "start": 33.08,
+          "duration": 4.16,
+          "text": "just couldn't afford to wait. I was"
+        },
+        {
+          "start": 34.84,
+          "duration": 4.28,
+          "text": "right, but I sold anyway. Now, this same"
+        },
+        {
+          "start": 37.24,
+          "duration": 3.8,
+          "text": "kind of shares exists on chain. For"
+        },
+        {
+          "start": 39.12,
+          "duration": 3.76,
+          "text": "example, in XSTOCK, which makes it"
+        },
+        {
+          "start": 41.04,
+          "duration": 3.24,
+          "text": "possible for me to now sell in a couple"
+        },
+        {
+          "start": 42.88,
+          "duration": 3.6,
+          "text": "of seconds. But that's not really the"
+        },
+        {
+          "start": 44.28,
+          "duration": 3.76,
+          "text": "problem I had. It just makes the selling"
+        },
+        {
+          "start": 46.48,
+          "duration": 3.0,
+          "text": "part faster. It's not really making it"
+        },
+        {
+          "start": 48.04,
+          "duration": 3.56,
+          "text": "easier for me to sell something I want"
+        },
+        {
+          "start": 49.48,
+          "duration": 4.32,
+          "text": "to keep. I want to be able to use what I"
+        },
+        {
+          "start": 51.6,
+          "duration": 3.4,
+          "text": "own without having to get rid of it. And"
+        },
+        {
+          "start": 53.8,
+          "duration": 3.2,
+          "text": "that means needing it in a brokerage"
+        },
+        {
+          "start": 55.0,
+          "duration": 3.84,
+          "text": "account. For someone without one, it's"
+        },
+        {
+          "start": 57.0,
+          "duration": 4.0,
+          "text": "worse. If you don't have access to a"
+        },
+        {
+          "start": 58.84,
+          "duration": 4.0,
+          "text": "normal credit, owning something valuable"
+        },
+        {
+          "start": 61.0,
+          "duration": 3.4,
+          "text": "doesn't necessarily help you when you"
+        },
+        {
+          "start": 62.84,
+          "duration": 2.84,
+          "text": "need cash."
+        },
+        {
+          "start": 64.4,
+          "duration": 2.88,
+          "text": "You can have assets sitting there, but"
+        },
+        {
+          "start": 65.68,
+          "duration": 3.1,
+          "text": "the only way you get the money out is by"
+        },
+        {
+          "start": 67.28,
+          "duration": 3.24,
+          "text": "selling it, which means you don't own"
+        },
+        {
+          "start": 68.78,
+          "duration": 3.31,
+          "text": "[music] it anymore. And that's what"
+        },
+        {
+          "start": 70.52,
+          "duration": 2.8,
+          "text": "Dropp is for. You got to pay for"
+        },
+        {
+          "start": 72.08,
+          "duration": 3.4,
+          "text": "something. Instead of selling your"
+        },
+        {
+          "start": 73.32,
+          "duration": 4.0,
+          "text": "shares, Dropp borrows against them. The"
+        },
+        {
+          "start": 75.48,
+          "duration": 3.2,
+          "text": "shares are the collaterals. The nice"
+        },
+        {
+          "start": 77.32,
+          "duration": 2.88,
+          "text": "thing about doing this with tokenized"
+        },
+        {
+          "start": 78.68,
+          "duration": 3.44,
+          "text": "assets is that the collateral is already"
+        },
+        {
+          "start": 80.2,
+          "duration": 4.24,
+          "text": "on chain. The lending infrastructure is"
+        },
+        {
+          "start": 82.12,
+          "duration": 4.36,
+          "text": "already there, too. Camino, for example,"
+        },
+        {
+          "start": 84.44,
+          "duration": 3.32,
+          "text": "lends against supported assets. But no"
+        },
+        {
+          "start": 86.48,
+          "duration": 3.84,
+          "text": "one wants to think about their health"
+        },
+        {
+          "start": 87.76,
+          "duration": 4.44,
+          "text": "factor, collateral ratio, that's where"
+        },
+        {
+          "start": 90.32,
+          "duration": 3.84,
+          "text": "their position is getting close to the"
+        },
+        {
+          "start": 92.2,
+          "duration": 4.56,
+          "text": "liquidation just because they want to"
+        },
+        {
+          "start": 94.16,
+          "duration": 4.28,
+          "text": "buy something of $40. That's not a great"
+        },
+        {
+          "start": 96.76,
+          "duration": 4.28,
+          "text": "payment experience, so Dropp takes that"
+        },
+        {
+          "start": 98.44,
+          "duration": 4.88,
+          "text": "part away. Here's a normal shop. One"
+        },
+        {
+          "start": 101.04,
+          "duration": 4.64,
+          "text": "button. I put up half a share of Nvidia"
+        },
+        {
+          "start": 103.32,
+          "duration": 4.16,
+          "text": "as collateral. Before I confirm, I can"
+        },
+        {
+          "start": 105.68,
+          "duration": 3.64,
+          "text": "see how much I'm borrowing, what I'm"
+        },
+        {
+          "start": 107.48,
+          "duration": 3.84,
+          "text": "paying, and the price Nvidia would have"
+        },
+        {
+          "start": 109.32,
+          "duration": 5.36,
+          "text": "to fall to before my position is at"
+        },
+        {
+          "start": 111.32,
+          "duration": 5.08,
+          "text": "risk. I enter my PIN. And that's it. $40"
+        },
+        {
+          "start": 114.68,
+          "duration": 3.6,
+          "text": "goes to the shop, and I still own my"
+        },
+        {
+          "start": 116.4,
+          "duration": 4.08,
+          "text": "shares. The whole thing happens as one"
+        },
+        {
+          "start": 118.28,
+          "duration": 4.44,
+          "text": "transaction. I put up the collateral,"
+        },
+        {
+          "start": 120.48,
+          "duration": 3.72,
+          "text": "borrow the money, and pay the merchants."
+        },
+        {
+          "start": 122.72,
+          "duration": 3.08,
+          "text": "If any of these doesn't go through, the"
+        },
+        {
+          "start": 124.2,
+          "duration": 3.0,
+          "text": "transaction doesn't happen. And this"
+        },
+        {
+          "start": 125.8,
+          "duration": 3.4,
+          "text": "doesn't have to be a shop. I could draw"
+        },
+        {
+          "start": 127.2,
+          "duration": 3.52,
+          "text": "the money straight to my own wallet. I"
+        },
+        {
+          "start": 129.2,
+          "duration": 2.96,
+          "text": "could sell it to somebody else. And when"
+        },
+        {
+          "start": 130.72,
+          "duration": 3.12,
+          "text": "I have the money, I pay back the loan"
+        },
+        {
+          "start": 132.16,
+          "duration": 3.48,
+          "text": "and get my shares back. And this is"
+        },
+        {
+          "start": 133.84,
+          "duration": 3.96,
+          "text": "where Solana makes sense. Tokenized"
+        },
+        {
+          "start": 135.64,
+          "duration": 3.76,
+          "text": "stocks can be traded around the clock."
+        },
+        {
+          "start": 137.8,
+          "duration": 3.84,
+          "text": "So, a payment on Saturday night doesn't"
+        },
+        {
+          "start": 139.4,
+          "duration": 4.44,
+          "text": "become weird because the lending and the"
+        },
+        {
+          "start": 141.64,
+          "duration": 3.56,
+          "text": "payment can happen on chain. And because"
+        },
+        {
+          "start": 143.84,
+          "duration": 3.16,
+          "text": "the transaction is atomic, you don't end"
+        },
+        {
+          "start": 145.2,
+          "duration": 3.08,
+          "text": "up in an awkward middle state where"
+        },
+        {
+          "start": 147.0,
+          "duration": 3.08,
+          "text": "you've borrowed the money, but the"
+        },
+        {
+          "start": 148.28,
+          "duration": 3.76,
+          "text": "transaction has not gone through."
+        },
+        {
+          "start": 150.08,
+          "duration": 3.28,
+          "text": "This is also very easy, as merchants can"
+        },
+        {
+          "start": 152.04,
+          "duration": 3.32,
+          "text": "integrate this into their website with"
+        },
+        {
+          "start": 153.36,
+          "duration": 3.36,
+          "text": "just a few lines of JavaScript. And that"
+        },
+        {
+          "start": 155.36,
+          "duration": 2.6,
+          "text": "is it. They don't need to know if the"
+        },
+        {
+          "start": 156.72,
+          "duration": 2.72,
+          "text": "customer has a wallet. They don't need"
+        },
+        {
+          "start": 157.96,
+          "duration": 3.4,
+          "text": "to know what the collateral is. They"
+        },
+        {
+          "start": 159.44,
+          "duration": 3.88,
+          "text": "just get paid. I'm not a lending expert."
+        },
+        {
+          "start": 161.36,
+          "duration": 4.04,
+          "text": "I'm just the one who had to sell what I"
+        },
+        {
+          "start": 163.32,
+          "duration": 4.32,
+          "text": "really wanted because I needed the money"
+        },
+        {
+          "start": 165.4,
+          "duration": 4.0,
+          "text": "most at that time. Now, the protocol"
+        },
+        {
+          "start": 167.64,
+          "duration": 4.12,
+          "text": "exists to do something different."
+        },
+        {
+          "start": 169.4,
+          "duration": 5.76,
+          "text": "So, I built Drop. Take the money, keep"
+        },
+        {
+          "start": 171.76,
+          "duration": 3.4,
+          "text": "the share. That's Drop."
+        }
+      ]
+    },
+    "technical": {
+      "video_id": "F6_dbqS7Bbc",
+      "url": "https://youtu.be/F6_dbqS7Bbc",
+      "meta": {
+        "title": "Draw technical Video",
+        "author": "Serenity",
+        "upload_date": "2026-09-25T00:46:00-07:00",
+        "duration_seconds": 495,
+        "description": "This is a technical think through video of why and how I built Draw || Solana"
+      },
+      "segments": [
+        {
+          "start": 0.0,
+          "duration": 3.32,
+          "text": "Quickly, before I go into the code,"
+        },
+        {
+          "start": 1.68,
+          "duration": 3.28,
+          "text": "there's one thing I need to explain"
+        },
+        {
+          "start": 3.32,
+          "duration": 3.24,
+          "text": "because you wouldn't really see it from"
+        },
+        {
+          "start": 4.96,
+          "duration": 3.28,
+          "text": "just reading the repo. Basically,"
+        },
+        {
+          "start": 6.56,
+          "duration": 4.4,
+          "text": "everything in here treats a tokenized"
+        },
+        {
+          "start": 8.24,
+          "duration": 5.44,
+          "text": "Nvidia share as it is a big Nvidia"
+        },
+        {
+          "start": 10.96,
+          "duration": 4.88,
+          "text": "share, and it's not really it. It's a"
+        },
+        {
+          "start": 13.68,
+          "duration": 4.48,
+          "text": "token backed by one, which usually"
+        },
+        {
+          "start": 15.84,
+          "duration": 4.24,
+          "text": "tracks fine, but it doesn't always. And"
+        },
+        {
+          "start": 18.16,
+          "duration": 4.4,
+          "text": "if it drifts, then the collateral value"
+        },
+        {
+          "start": 20.08,
+          "duration": 4.56,
+          "text": "I'm working with is wrong. And so is the"
+        },
+        {
+          "start": 22.56,
+          "duration": 3.8,
+          "text": "liquidation price I'm showing people,"
+        },
+        {
+          "start": 24.64,
+          "duration": 2.8,
+          "text": "which is a bad one because it's the"
+        },
+        {
+          "start": 26.36,
+          "duration": 3.64,
+          "text": "number they're actually making a"
+        },
+        {
+          "start": 27.44,
+          "duration": 4.96,
+          "text": "decision on. So, my initial idea was to"
+        },
+        {
+          "start": 30.0,
+          "duration": 3.76,
+          "text": "just compare two prices. Pyth has a feed"
+        },
+        {
+          "start": 32.4,
+          "duration": 3.88,
+          "text": "for the token and a feed for the real"
+        },
+        {
+          "start": 33.76,
+          "duration": 5.04,
+          "text": "stock. Subtract one from the other and"
+        },
+        {
+          "start": 36.28,
+          "duration": 3.8,
+          "text": "done. Well, that doesn't work through."
+        },
+        {
+          "start": 38.8,
+          "duration": 3.16,
+          "text": "And it took me a while to figure out"
+        },
+        {
+          "start": 40.08,
+          "duration": 3.68,
+          "text": "why. The stock feed stopped uploading"
+        },
+        {
+          "start": 41.96,
+          "duration": 3.48,
+          "text": "when the market closes. So, on the"
+        },
+        {
+          "start": 43.76,
+          "duration": 3.52,
+          "text": "weekend, they're comparing a live price"
+        },
+        {
+          "start": 45.44,
+          "duration": 3.56,
+          "text": "against a frozen one. And the weekend is"
+        },
+        {
+          "start": 47.28,
+          "duration": 3.72,
+          "text": "exactly when I care because that's the"
+        },
+        {
+          "start": 49.0,
+          "duration": 4.4,
+          "text": "whole reason my LTV, that is"
+        },
+        {
+          "start": 51.0,
+          "duration": 4.24,
+          "text": "loan-to-value for Draw, is low to begin"
+        },
+        {
+          "start": 53.4,
+          "duration": 3.84,
+          "text": "with. So, instead, I use a feed Pyth"
+        },
+        {
+          "start": 55.24,
+          "duration": 3.72,
+          "text": "publishes just the ratio, the token"
+        },
+        {
+          "start": 57.24,
+          "duration": 3.76,
+          "text": "priced in the share. It runs all the"
+        },
+        {
+          "start": 58.96,
+          "duration": 4.32,
+          "text": "time, weekends included. If it goes more"
+        },
+        {
+          "start": 61.0,
+          "duration": 4.08,
+          "text": "than 2% off, then Draw won't lend"
+        },
+        {
+          "start": 63.28,
+          "duration": 4.2,
+          "text": "against it. And it is just an account"
+        },
+        {
+          "start": 65.08,
+          "duration": 4.04,
+          "text": "read on Solana, the same RPC I'm already"
+        },
+        {
+          "start": 67.48,
+          "duration": 3.6,
+          "text": "using. Actually, their hosted API needs"
+        },
+        {
+          "start": 69.12,
+          "duration": 4.72,
+          "text": "a Pyth feed now, but the chain stuff"
+        },
+        {
+          "start": 71.08,
+          "duration": 4.92,
+          "text": "doesn't. Anyway, let's look at the code."
+        },
+        {
+          "start": 73.84,
+          "duration": 4.08,
+          "text": "The user sends a payment, but under the"
+        },
+        {
+          "start": 76.0,
+          "duration": 4.24,
+          "text": "hood of this one transaction, it"
+        },
+        {
+          "start": 77.92,
+          "duration": 5.0,
+          "text": "deposits tokenized stocks into Camino,"
+        },
+        {
+          "start": 80.24,
+          "duration": 4.96,
+          "text": "then borrows USDC against it, and then"
+        },
+        {
+          "start": 82.92,
+          "duration": 3.44,
+          "text": "pays a shop or transfers to a wallet"
+        },
+        {
+          "start": 85.2,
+          "duration": 3.24,
+          "text": "address."
+        },
+        {
+          "start": 86.36,
+          "duration": 4.56,
+          "text": "All these have to be complete in this"
+        },
+        {
+          "start": 88.44,
+          "duration": 4.6,
+          "text": "one transaction because if you split it,"
+        },
+        {
+          "start": 90.92,
+          "duration": 4.64,
+          "text": "you might get to a moment where somebody"
+        },
+        {
+          "start": 93.04,
+          "duration": 5.96,
+          "text": "owes money, but the funds has not yet"
+        },
+        {
+          "start": 95.56,
+          "duration": 5.08,
+          "text": "reached the shop or a designated wallet."
+        },
+        {
+          "start": 99.0,
+          "duration": 5.04,
+          "text": "And with this, you'll then have to start"
+        },
+        {
+          "start": 100.64,
+          "duration": 6.52,
+          "text": "writing, um, reconciliation code for the"
+        },
+        {
+          "start": 104.04,
+          "duration": 4.44,
+          "text": "payment product, which is a a bad place"
+        },
+        {
+          "start": 107.16,
+          "duration": 3.48,
+          "text": "to end up."
+        },
+        {
+          "start": 108.48,
+          "duration": 5.16,
+          "text": "So, the rule in Draw was simple. It's"
+        },
+        {
+          "start": 110.64,
+          "duration": 5.48,
+          "text": "either it fits in one transaction or it"
+        },
+        {
+          "start": 113.64,
+          "duration": 4.64,
+          "text": "doesn't ship at all. So, the transaction"
+        },
+        {
+          "start": 116.12,
+          "duration": 3.8,
+          "text": "Each transaction is atomic and almost"
+        },
+        {
+          "start": 118.28,
+          "duration": 5.04,
+          "text": "everything interesting during my build"
+        },
+        {
+          "start": 119.92,
+          "duration": 6.68,
+          "text": "time came from this. Solana caps a"
+        },
+        {
+          "start": 123.32,
+          "duration": 5.88,
+          "text": "transaction at 1232 bytes, but in making"
+        },
+        {
+          "start": 126.6,
+          "duration": 5.24,
+          "text": "my transactions atomic, it came out as"
+        },
+        {
+          "start": 129.2,
+          "duration": 5.52,
+          "text": "1512 bytes. And this is because Camino"
+        },
+        {
+          "start": 131.84,
+          "duration": 6.64,
+          "text": "deposits and borrows such a long list of"
+        },
+        {
+          "start": 134.72,
+          "duration": 5.44,
+          "text": "account reserve, oracles, farm, votes."
+        },
+        {
+          "start": 138.48,
+          "duration": 5.16,
+          "text": "And yeah, the fix for that is a lookup"
+        },
+        {
+          "start": 140.16,
+          "duration": 6.2,
+          "text": "table or an address lookup table, ALT."
+        },
+        {
+          "start": 143.64,
+          "duration": 4.88,
+          "text": "And yeah, Camino makes one for each user"
+        },
+        {
+          "start": 146.36,
+          "duration": 4.92,
+          "text": "during setup. But the issue is on the"
+        },
+        {
+          "start": 148.52,
+          "duration": 4.8,
+          "text": "first draw, the ALT is being created"
+        },
+        {
+          "start": 151.28,
+          "duration": 4.32,
+          "text": "inside the same transaction, so the"
+        },
+        {
+          "start": 153.32,
+          "duration": 4.6,
+          "text": "table is still empty and it compresses"
+        },
+        {
+          "start": 155.6,
+          "duration": 4.92,
+          "text": "nothing at exactly the same moment that"
+        },
+        {
+          "start": 157.92,
+          "duration": 4.64,
+          "text": "the transaction actually needs it. So,"
+        },
+        {
+          "start": 160.52,
+          "duration": 4.36,
+          "text": "um to solve this, Draw has its own"
+        },
+        {
+          "start": 162.56,
+          "duration": 5.2,
+          "text": "table. And yeah, the way it gets built"
+        },
+        {
+          "start": 164.88,
+          "duration": 5.28,
+          "text": "is the part I'm most happy with."
+        },
+        {
+          "start": 167.76,
+          "duration": 4.76,
+          "text": "It builds the whole Draw twice for two"
+        },
+        {
+          "start": 170.16,
+          "duration": 4.12,
+          "text": "random generated users, and it takes"
+        },
+        {
+          "start": 172.52,
+          "duration": 4.76,
+          "text": "every account that both transaction"
+        },
+        {
+          "start": 174.28,
+          "duration": 5.2,
+          "text": "touches and keep only the overlaps. So,"
+        },
+        {
+          "start": 177.28,
+          "duration": 3.92,
+          "text": "this way anything specific to a person"
+        },
+        {
+          "start": 179.48,
+          "duration": 4.32,
+          "text": "drops out on its own. That is their"
+        },
+        {
+          "start": 181.2,
+          "duration": 4.88,
+          "text": "wallet, their token account, their"
+        },
+        {
+          "start": 183.8,
+          "duration": 5.08,
+          "text": "obligations. Now, what's left is what"
+        },
+        {
+          "start": 186.08,
+          "duration": 5.72,
+          "text": "every Draw has in common. So, that's the"
+        },
+        {
+          "start": 188.88,
+          "duration": 6.08,
+          "text": "program, the market, the reserve,"
+        },
+        {
+          "start": 191.8,
+          "duration": 5.04,
+          "text": "oracles, and um the mint. Because they"
+        },
+        {
+          "start": 194.96,
+          "duration": 5.56,
+          "text": "are worked out rather than being typed"
+        },
+        {
+          "start": 196.84,
+          "duration": 6.64,
+          "text": "by hand, the table works for people that"
+        },
+        {
+          "start": 200.52,
+          "duration": 5.6,
+          "text": "or accounts that didn't exist when the"
+        },
+        {
+          "start": 203.48,
+          "duration": 5.04,
+          "text": "ALT was created. Yeah, so 16"
+        },
+        {
+          "start": 206.12,
+          "duration": 5.0,
+          "text": "instructions against the limit of 1026"
+        },
+        {
+          "start": 208.52,
+          "duration": 5.0,
+          "text": "by 1232 bytes. That includes the"
+        },
+        {
+          "start": 211.12,
+          "duration": 4.08,
+          "text": "one-time transaction setup riding along"
+        },
+        {
+          "start": 213.52,
+          "duration": 4.48,
+          "text": "inside the same transaction as the"
+        },
+        {
+          "start": 215.2,
+          "duration": 6.08,
+          "text": "payment. And this last line is the shop"
+        },
+        {
+          "start": 218.0,
+          "duration": 6.08,
+          "text": "own server confirming that it got paid."
+        },
+        {
+          "start": 221.28,
+          "duration": 5.4,
+          "text": "Um the promise here to make the flow of"
+        },
+        {
+          "start": 224.08,
+          "duration": 4.76,
+          "text": "Draw very easy is that even a wallet"
+        },
+        {
+          "start": 226.68,
+          "duration": 5.08,
+          "text": "that's never had SOL can pay for"
+        },
+        {
+          "start": 228.84,
+          "duration": 5.56,
+          "text": "something. So, no No fee, no seed"
+        },
+        {
+          "start": 231.76,
+          "duration": 4.44,
+          "text": "phrase, nothing to top up. But then this"
+        },
+        {
+          "start": 234.4,
+          "duration": 4.88,
+          "text": "is a challenge because the first draw"
+        },
+        {
+          "start": 236.2,
+          "duration": 7.96,
+          "text": "transaction would fail at insufficient"
+        },
+        {
+          "start": 239.28,
+          "duration": 7.32,
+          "text": "lamp zero, needs 1280640."
+        },
+        {
+          "start": 244.16,
+          "duration": 4.52,
+          "text": "Camino charges the users rent for their"
+        },
+        {
+          "start": 246.6,
+          "duration": 5.56,
+          "text": "own obligation and their own lookup"
+        },
+        {
+          "start": 248.68,
+          "duration": 6.16,
+          "text": "table, not the fee paid the user. And"
+        },
+        {
+          "start": 252.16,
+          "duration": 5.52,
+          "text": "the aim is for the wallet to not"
+        },
+        {
+          "start": 254.84,
+          "duration": 6.44,
+          "text": "necessarily need so. So how we solve"
+        },
+        {
+          "start": 257.68,
+          "duration": 5.92,
+          "text": "this is draw pays into the user's wallet"
+        },
+        {
+          "start": 261.28,
+          "duration": 4.36,
+          "text": "and the user then pays the rent. And"
+        },
+        {
+          "start": 263.6,
+          "duration": 4.48,
+          "text": "this setup writes inside the same"
+        },
+        {
+          "start": 265.64,
+          "duration": 5.08,
+          "text": "transaction as the payment. And this is"
+        },
+        {
+          "start": 268.08,
+          "duration": 5.12,
+          "text": "now possible because the lookup table"
+        },
+        {
+          "start": 270.72,
+          "duration": 4.72,
+          "text": "made room for this. So what the user"
+        },
+        {
+          "start": 273.2,
+          "duration": 4.4,
+          "text": "gets to see is the payment. They don't"
+        },
+        {
+          "start": 275.44,
+          "duration": 5.76,
+          "text": "see the setup behind it. Camino will"
+        },
+        {
+          "start": 277.6,
+          "duration": 5.96,
+          "text": "lend 55% of collateral value on Nvidia"
+        },
+        {
+          "start": 281.2,
+          "duration": 4.92,
+          "text": "stock token and it's and it's will"
+        },
+        {
+          "start": 283.56,
+          "duration": 6.76,
+          "text": "liquidate at 65%."
+        },
+        {
+          "start": 286.12,
+          "duration": 7.2,
+          "text": "But then draw lends at low 35% arm. So"
+        },
+        {
+          "start": 290.32,
+          "duration": 6.32,
+          "text": "this is a product decision that I made"
+        },
+        {
+          "start": 293.32,
+          "duration": 5.6,
+          "text": "and is specific to this asset because a"
+        },
+        {
+          "start": 296.64,
+          "duration": 5.48,
+          "text": "tokenized stock trades around the clock,"
+        },
+        {
+          "start": 298.92,
+          "duration": 5.88,
+          "text": "but the stock market that backs them"
+        },
+        {
+          "start": 302.12,
+          "duration": 6.56,
+          "text": "doesn't trade around the clock. So you"
+        },
+        {
+          "start": 304.8,
+          "duration": 6.92,
+          "text": "can open a position on Saturday and"
+        },
+        {
+          "start": 308.68,
+          "duration": 6.64,
+          "text": "Nvidia can then gap at Monday's opening."
+        },
+        {
+          "start": 311.72,
+          "duration": 6.36,
+          "text": "And that gap can cost the user's margin."
+        },
+        {
+          "start": 315.32,
+          "duration": 4.6,
+          "text": "29th covers this one file because this"
+        },
+        {
+          "start": 318.08,
+          "duration": 4.96,
+          "text": "is where a round error turns into"
+        },
+        {
+          "start": 319.92,
+          "duration": 7.8,
+          "text": "someone's liquidation. Every money value"
+        },
+        {
+          "start": 323.04,
+          "duration": 7.12,
+          "text": "in draw is a decimal, not a float point."
+        },
+        {
+          "start": 327.72,
+          "duration": 5.92,
+          "text": "What the user sees is not a health"
+        },
+        {
+          "start": 330.16,
+          "duration": 6.08,
+          "text": "factor, is the actual price. Seeing"
+        },
+        {
+          "start": 333.64,
+          "duration": 4.64,
+          "text": "seeing health factor 1.86"
+        },
+        {
+          "start": 336.24,
+          "duration": 4.64,
+          "text": "actually means nothing to somebody"
+        },
+        {
+          "start": 338.28,
+          "duration": 5.72,
+          "text": "buying a chair, but seeing some of your"
+        },
+        {
+          "start": 340.88,
+          "duration": 5.08,
+          "text": "shares may be sold if Nvidia falls below"
+        },
+        {
+          "start": 344.0,
+          "duration": 4.76,
+          "text": "$122,"
+        },
+        {
+          "start": 345.96,
+          "duration": 5.08,
+          "text": "it's something they can act on. So, the"
+        },
+        {
+          "start": 348.76,
+          "duration": 4.24,
+          "text": "pay never comes from the request. The"
+        },
+        {
+          "start": 351.04,
+          "duration": 3.64,
+          "text": "server works it out from the origin the"
+        },
+        {
+          "start": 353.0,
+          "duration": 4.52,
+          "text": "checkout was opened on. Otherwise,"
+        },
+        {
+          "start": 354.68,
+          "duration": 5.16,
+          "text": "anybody can open a checkout, pointed at"
+        },
+        {
+          "start": 357.52,
+          "duration": 4.84,
+          "text": "their wallet, and loan against someone"
+        },
+        {
+          "start": 359.84,
+          "duration": 4.4,
+          "text": "else's collateral. So, the quote gets"
+        },
+        {
+          "start": 362.36,
+          "duration": 4.84,
+          "text": "recalculated when the transaction is"
+        },
+        {
+          "start": 364.24,
+          "duration": 6.48,
+          "text": "built. So, whatever the client thinks it"
+        },
+        {
+          "start": 367.2,
+          "duration": 5.48,
+          "text": "can afford is merely just a suggestion."
+        },
+        {
+          "start": 370.72,
+          "duration": 4.36,
+          "text": "But then, there's a little exception. A"
+        },
+        {
+          "start": 372.68,
+          "duration": 5.24,
+          "text": "future intro allows a user to send money"
+        },
+        {
+          "start": 375.08,
+          "duration": 4.52,
+          "text": "to their own wallet or any other Solana"
+        },
+        {
+          "start": 377.92,
+          "duration": 4.08,
+          "text": "wallets. And in this case, the"
+        },
+        {
+          "start": 379.6,
+          "duration": 4.88,
+          "text": "designation can come from the request by"
+        },
+        {
+          "start": 382.0,
+          "duration": 4.88,
+          "text": "allowing the user to type in the Solana"
+        },
+        {
+          "start": 384.48,
+          "duration": 4.96,
+          "text": "address. But then came another issue."
+        },
+        {
+          "start": 386.88,
+          "duration": 6.84,
+          "text": "The Solana address is 32-bytes of base"
+        },
+        {
+          "start": 389.44,
+          "duration": 7.44,
+          "text": "58 and nothing more. So, every string of"
+        },
+        {
+          "start": 393.72,
+          "duration": 5.76,
+          "text": "the right shape decodes cleanly and is"
+        },
+        {
+          "start": 396.88,
+          "duration": 5.04,
+          "text": "this valid tells you almost nothing. And"
+        },
+        {
+          "start": 399.48,
+          "duration": 5.04,
+          "text": "the transfer made on chain is final. So,"
+        },
+        {
+          "start": 401.92,
+          "duration": 5.52,
+          "text": "I had to find a way to ask the chain"
+        },
+        {
+          "start": 404.52,
+          "duration": 5.56,
+          "text": "what the account actually is to confirm"
+        },
+        {
+          "start": 407.44,
+          "duration": 5.6,
+          "text": "that it's actually a wallet. So, a token"
+        },
+        {
+          "start": 410.08,
+          "duration": 4.92,
+          "text": "account gets rejected and this one is"
+        },
+        {
+          "start": 413.04,
+          "duration": 3.64,
+          "text": "the one that will cost people real money"
+        },
+        {
+          "start": 415.0,
+          "duration": 5.52,
+          "text": "because a token account and a wallet are"
+        },
+        {
+          "start": 416.68,
+          "duration": 6.24,
+          "text": "both 44 characters and wallets display"
+        },
+        {
+          "start": 420.52,
+          "duration": 4.68,
+          "text": "their own right next to a balance. A"
+        },
+        {
+          "start": 422.92,
+          "duration": 4.56,
+          "text": "program address gets refused, too. But"
+        },
+        {
+          "start": 425.2,
+          "duration": 4.6,
+          "text": "then, a wallet with no history is also"
+        },
+        {
+          "start": 427.48,
+          "duration": 5.36,
+          "text": "allowed, but it's flagged because from"
+        },
+        {
+          "start": 429.8,
+          "duration": 7.04,
+          "text": "here a brand new wallet and a typo looks"
+        },
+        {
+          "start": 432.84,
+          "duration": 7.0,
+          "text": "identical. And only the person typing it"
+        },
+        {
+          "start": 436.84,
+          "duration": 6.76,
+          "text": "can differentiate between these two. So,"
+        },
+        {
+          "start": 439.84,
+          "duration": 6.72,
+          "text": "we simulate before anyone signs. So, if"
+        },
+        {
+          "start": 443.6,
+          "duration": 5.72,
+          "text": "it's going to fail, it will fail while"
+        },
+        {
+          "start": 446.56,
+          "duration": 4.8,
+          "text": "costing nobody any money and it's easier"
+        },
+        {
+          "start": 449.32,
+          "duration": 4.96,
+          "text": "to explain why it failed. So, this"
+        },
+        {
+          "start": 451.36,
+          "duration": 6.6,
+          "text": "currently running on a forked mainnet"
+        },
+        {
+          "start": 454.28,
+          "duration": 6.6,
+          "text": "using soft pool and real Camino reserve,"
+        },
+        {
+          "start": 457.96,
+          "duration": 6.16,
+          "text": "real extra mint, real oracle account"
+        },
+        {
+          "start": 460.88,
+          "duration": 7.12,
+          "text": "cloned from mainnet rather than mocked."
+        },
+        {
+          "start": 464.12,
+          "duration": 7.52,
+          "text": "So, I'm pointing it at the live mainnet"
+        },
+        {
+          "start": 468.0,
+          "duration": 5.16,
+          "text": "at my environment variables, no code"
+        },
+        {
+          "start": 471.64,
+          "duration": 5.28,
+          "text": "changes."
+        },
+        {
+          "start": 473.16,
+          "duration": 6.48,
+          "text": "So, isn't a lending protocol. Camino is"
+        },
+        {
+          "start": 476.92,
+          "duration": 7.36,
+          "text": "and Camino is very good at it. Draw is"
+        },
+        {
+          "start": 479.64,
+          "duration": 7.28,
+          "text": "then a payment layer on top turning a"
+        },
+        {
+          "start": 484.28,
+          "duration": 5.36,
+          "text": "borrow into a checkout that a shop can"
+        },
+        {
+          "start": 486.92,
+          "duration": 6.44,
+          "text": "add into their workflow and also making"
+        },
+        {
+          "start": 489.64,
+          "duration": 7.16,
+          "text": "it very easy for people to lend against"
+        },
+        {
+          "start": 493.36,
+          "duration": 3.44,
+          "text": "their tokenized stock."
+        }
+      ]
+    }
+  },
+  "github": {
+    "url": "https://github.com/Nnadijoshuac/draw",
+    "full_name": "Nnadijoshuac/draw",
+    "created_at": "2026-09-14T00:52:38Z",
+    "pushed_at": "2026-09-21T18:34:48Z",
+    "stars": 0,
+    "forks": 0,
+    "languages": {
+      "TypeScript": 287516,
+      "CSS": 4815,
+      "Shell": 2330,
+      "JavaScript": 1362
+    }
+  },
+  "git": {
+    "total_commits": 72,
+    "first_commit": "2026-09-14T01:55:11+01:00",
+    "last_commit": "2026-09-21T19:34:43+01:00",
+    "before_start": 0,
+    "during": 72,
+    "after_deadline": 0,
+    "authors": {
+      "Nnadi": 72
+    },
+    "additions": 27756,
+    "deletions": 3699,
+    "branches": [
+      "* main",
+      "remotes/origin/HEAD -> origin/main",
+      "remotes/origin/main"
+    ],
+    "tags": [],
+    "pre_start_files": [],
+    "file_changes": 334,
+    "pre_start_commit_count": 0,
+    "last_pre_start_commit": null,
+    "last_pre_start_date": null,
+    "first_commit_subject": "first commit",
+    "first_commit_hash": "f3b65141c72cb51ac924dddcb1bf40c759007b01"
+  },
+  "onchain_artifacts": [
+    "No custom Solana program. No `programs/` or `Anchor.toml`.",
+    "Integrates Kamino Lend: `KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD`; xStocks market `5wJeMrUYECGq41fxRESKALVcHnNX26TAWy4W98yULsua`.",
+    "All measurements are against a Surfpool mainnet fork; README states \"Everything here runs against a mainnet fork, not mainnet.\""
+  ],
+  "demo_liveness": {
+    "url": "https://draw-fin.vercel.app/",
+    "http_status": "200",
+    "final_url": "https://draw-fin.vercel.app/",
+    "bytes": "94771",
+    "title": "Draw — spend against what you own"
+  },
+  "onchain_verification": {
+    "program": null,
+    "cluster": "mainnet fork",
+    "exists": false,
+    "mainnet": false
+  }
+}

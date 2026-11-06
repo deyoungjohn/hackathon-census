@@ -1,0 +1,334 @@
+commit fc30efa542bd64e4dfaa46260f97f0ddfa2c0e72
+Author: wanesurf <helwan.mande.1@ens.etsmtl.ca>
+Date:   Sun Sep 27 11:28:24 2026 -0400
+
+    feat: improve manifesto
+
+ apps/web/public/manifesto.html | 56 ++++++++++++++++++------------------------
+ docs/pfp.md                    | 26 --------------------
+ 2 files changed, 24 insertions(+), 58 deletions(-)
+
+commit 195c3322f73dc7acbc62f55edff6e9ab72a40a55
+Author: wanesurf <helwan.mande.1@ens.etsmtl.ca>
+Date:   Sun Sep 27 10:39:04 2026 -0400
+
+    feat: let user create custom pfps
+
+ .env.example                                       |   4 +
+ apps/web/client/pfp.js                             | 157 +++++++++++++++++++++
+ .../assets/afterhours-pfp-frame-e8791eccb80e.png   | Bin 0 -> 1589172 bytes
+ apps/web/public/index.html                         |   4 +-
+ apps/web/public/manifesto.html                     |   2 +-
+ apps/web/public/pfp.css                            |   3 +
+ apps/web/public/pfp.html                           |  56 ++++++++
+ apps/web/public/pfp.js                             |   6 +
+ apps/web/src/pfp-routes.ts                         |  89 ++++++++++++
+ apps/web/src/server.ts                             |  11 +-
+ docs/pfp.md                                        |  26 ++++
+ package.json                                       |   1 +
+ pnpm-lock.yaml                                     | 110 +++++++++++++++
+ scripts/build-web.mjs                              |   2 +
+ tests/pfp.test.ts                                  |  61 ++++++++
+ 15 files changed, 527 insertions(+), 5 deletions(-)
+
+commit 4d4ebb1b63c43603f95b645da346e644a8f2c44d
+Author: wanesurf <helwan.mande.1@ens.etsmtl.ca>
+Date:   Fri Sep 25 15:59:49 2026 -0400
+
+    fix: rm empty folder
+
+ programs/README.md | 6 ------
+ 1 file changed, 6 deletions(-)
+
+commit 044b5e2992d5e350d4e57cba5b7c1ba20a50a8f6
+Author: Helwan Mandé <helwan.mande.1@ens.etsmtl.ca>
+Date:   Fri Sep 25 15:55:20 2026 -0400
+
+    Update README.md
+    
+    fix: rm rh prototype receipt
+
+ README.md | 4 ----
+ 1 file changed, 4 deletions(-)
+
+commit f0498ccbe93bc2818daee041d209c91ff7c08467
+Author: Helwan Mandé <helwan.mande.1@ens.etsmtl.ca>
+Date:   Fri Sep 25 15:53:41 2026 -0400
+
+    Update README.md
+
+ README.md | 167 +++++++++++++++++++++++++-------------------------------------
+ 1 file changed, 66 insertions(+), 101 deletions(-)
+
+commit 11d14f451198febadfc795feea61d7c9b8f40d63
+Author: wanesurf <helwan.mande.1@ens.etsmtl.ca>
+Date:   Fri Sep 25 15:40:21 2026 -0400
+
+    Include standalone legacy Robinhood agent and contracts
+
+ .dockerignore                                      |    1 +
+ .railwayignore                                     |    1 +
+ README.md                                          |   15 +
+ legacy/robinhood/.dockerignore                     |   13 +
+ legacy/robinhood/.env.example                      |  131 +
+ legacy/robinhood/.gitignore                        |   17 +
+ legacy/robinhood/AGENT.md                          |  129 +
+ legacy/robinhood/Dockerfile                        |   17 +
+ legacy/robinhood/IMPORT.md                         |   59 +
+ legacy/robinhood/README.md                         |  152 ++
+ legacy/robinhood/architecture.md                   |  167 ++
+ .../assets/afterhours-article-banner-5x2.png       |  Bin 0 -> 1984922 bytes
+ legacy/robinhood/assets/afterhours-header-3x1.png  |  Bin 0 -> 1781631 bytes
+ legacy/robinhood/contracts/README.md               |   61 +
+ .../fork-test/AfterhoursTreasuryFork.t.sol         |  123 +
+ .../robinhood/contracts/src/AfterhoursGovernor.sol |  102 +
+ .../robinhood/contracts/src/AfterhoursTreasury.sol |  242 ++
+ legacy/robinhood/contracts/src/AfterhoursVotes.sol |   48 +
+ .../src/interfaces/IPonsV2LaunchFactory.sol        |   26 +
+ .../src/interfaces/IPonsV2TokenFeeEscrow.sol       |    7 +
+ .../contracts/test/AfterhoursGovernance.t.sol      |  171 ++
+ .../contracts/test/AfterhoursTreasury.t.sol        |  256 ++
+ legacy/robinhood/foundry.toml                      |   21 +
+ legacy/robinhood/frontend/app-entry.js             | 1141 ++++++++
+ legacy/robinhood/import-manifest.json              |  400 +++
+ legacy/robinhood/package-lock.json                 | 2774 ++++++++++++++++++++
+ legacy/robinhood/package.json                      |   41 +
+ legacy/robinhood/public/afterhours-robot.png       |  Bin 0 -> 341874 bytes
+ legacy/robinhood/public/app.js                     |   58 +
+ legacy/robinhood/public/dao-config.json            |   22 +
+ legacy/robinhood/public/dashboard.css              |  445 ++++
+ legacy/robinhood/public/decisions.css              |  116 +
+ legacy/robinhood/public/decisions.html             |   61 +
+ legacy/robinhood/public/decisions.js               |  166 ++
+ legacy/robinhood/public/favicon.png                |  Bin 0 -> 50995 bytes
+ legacy/robinhood/public/favicon.svg                |   18 +
+ legacy/robinhood/public/index.html                 |  266 ++
+ legacy/robinhood/public/market-clock.js            |  164 ++
+ legacy/robinhood/public/og-afterhours.png          |  Bin 0 -> 663384 bytes
+ legacy/robinhood/public/portfolio-performance.js   |   44 +
+ legacy/robinhood/scripts/deploy-governance.js      |  212 ++
+ legacy/robinhood/scripts/deploy-treasury.js        |  159 ++
+ legacy/robinhood/scripts/preflight-exit-basis.js   |   23 +
+ legacy/robinhood/scripts/preflight-uniswap-exit.js |   63 +
+ legacy/robinhood/scripts/preview-dashboard.js      |   13 +
+ legacy/robinhood/scripts/setup-upstream.js         |   19 +
+ legacy/robinhood/scripts/smoke-buyback-fork.js     |   77 +
+ legacy/robinhood/src/afterhours-valuation.js       |   40 +
+ legacy/robinhood/src/buy-history.js                |  125 +
+ legacy/robinhood/src/buyback-policy.js             |   29 +
+ legacy/robinhood/src/buyback.js                    |  347 +++
+ legacy/robinhood/src/chain.js                      |   89 +
+ legacy/robinhood/src/chat.js                       |  241 ++
+ legacy/robinhood/src/config.js                     |  116 +
+ legacy/robinhood/src/dex-profile.js                |   70 +
+ legacy/robinhood/src/economics.js                  |   53 +
+ legacy/robinhood/src/exit-basis.js                 |  125 +
+ legacy/robinhood/src/exit-benchmark.js             |  103 +
+ legacy/robinhood/src/exit-policy.js                |  106 +
+ legacy/robinhood/src/exit.js                       |  276 ++
+ legacy/robinhood/src/gas-refill.js                 |  137 +
+ legacy/robinhood/src/index.js                      |  469 ++++
+ legacy/robinhood/src/ledger.js                     |  151 ++
+ legacy/robinhood/src/og-image.js                   |   34 +
+ legacy/robinhood/src/oracle.js                     |   77 +
+ legacy/robinhood/src/policy.js                     |   91 +
+ legacy/robinhood/src/portfolio.js                  |   66 +
+ legacy/robinhood/src/preflight.js                  |   28 +
+ legacy/robinhood/src/reconcile.js                  |  109 +
+ legacy/robinhood/src/schedule.js                   |    7 +
+ legacy/robinhood/src/social.js                     |  567 ++++
+ legacy/robinhood/src/status.js                     |  540 ++++
+ legacy/robinhood/src/upstream.js                   |   48 +
+ legacy/robinhood/src/v3.js                         |   93 +
+ legacy/robinhood/src/wallet.js                     |   11 +
+ legacy/robinhood/test/buy-history.test.js          |   86 +
+ legacy/robinhood/test/buyback-policy.test.js       |   30 +
+ legacy/robinhood/test/buyback-receipt.test.js      |   65 +
+ legacy/robinhood/test/chat.test.js                 |  162 ++
+ legacy/robinhood/test/config.test.js               |   19 +
+ legacy/robinhood/test/dex-profile.test.js          |   88 +
+ legacy/robinhood/test/economics.test.js            |   50 +
+ legacy/robinhood/test/exit-benchmark.test.js       |   55 +
+ legacy/robinhood/test/exit-fill.test.js            |   39 +
+ legacy/robinhood/test/exit-lifecycle.test.js       |  161 ++
+ legacy/robinhood/test/exit-policy.test.js          |   82 +
+ legacy/robinhood/test/gas-refill.test.js           |   63 +
+ legacy/robinhood/test/ledger.test.js               |  136 +
+ legacy/robinhood/test/market-clock.test.js         |   37 +
+ legacy/robinhood/test/og-image.test.js             |   20 +
+ legacy/robinhood/test/policy.test.js               |   60 +
+ .../robinhood/test/portfolio-performance.test.js   |   53 +
+ legacy/robinhood/test/portfolio.test.js            |   70 +
+ legacy/robinhood/test/schedule.test.js             |   14 +
+ legacy/robinhood/test/social.test.js               |  608 +++++
+ legacy/robinhood/test/status.test.js               |  196 ++
+ legacy/robinhood/test/v3.test.js                   |   76 +
+ package.json                                       |    4 +-
+ 98 files changed, 14362 insertions(+), 1 deletion(-)
+
+commit 7e87d29e7fcf2cb3cffd7383da6ea54eb2aab635
+Author: wanesurf <helwan.mande.1@ens.etsmtl.ca>
+Date:   Fri Sep 25 15:32:09 2026 -0400
+
+    Record verified production Pyth trial deployment
+
+ README.md                     | 4 ++--
+ docs/demo-runbook.md          | 7 ++++---
+ docs/implementation-status.md | 5 +++--
+ 3 files changed, 9 insertions(+), 7 deletions(-)
+
+commit 8077f23ee29197fe0b93561343a4d3c033e1b228
+Author: wanesurf <helwan.mande.1@ens.etsmtl.ca>
+Date:   Fri Sep 25 15:29:16 2026 -0400
+
+    Use accessible Pyth trial feeds with explicit reference pairs
+
+ .env.example                           |  2 ++
+ README.md                              | 19 +++++++----
+ apps/web/public/demo.html              |  6 ++--
+ apps/web/public/demo.js                |  9 +++--
+ apps/web/public/markets.html           | 24 +++++++-------
+ apps/web/public/markets.js             | 27 +++++++++++----
+ apps/web/src/rehearsal.ts              |  2 +-
+ apps/web/src/server.ts                 | 20 ++++++++----
+ docs/demo-runbook.md                   | 21 +++++++-----
+ docs/implementation-status.md          | 19 ++++++-----
+ scripts/check-demo.mjs                 |  6 ++--
+ services/arbitrage-mcp/README.md       | 24 +++++++++++---
+ services/arbitrage-mcp/src/markets.ts  | 58 ++++++++++++++++++++++++++++++--
+ services/arbitrage-mcp/src/pyth-pro.ts |  9 +++--
+ services/arbitrage-mcp/src/scanner.ts  | 60 ++++++++++++++++------------------
+ services/arbitrage-mcp/src/server.ts   |  8 +++--
+ tests/arbitrage-mcp.test.ts            | 52 +++++++++++++++++++++++++++--
+ 17 files changed, 262 insertions(+), 104 deletions(-)
+
+commit e080e0b0d96316e7cbcc27e6fef2d3a6c988a6d8
+Author: wanesurf <helwan.mande.1@ens.etsmtl.ca>
+Date:   Fri Sep 25 15:12:59 2026 -0400
+
+    Document verified production demo and private submission status
+
+ README.md                     |  8 +++---
+ docs/demo-runbook.md          | 10 +++++++
+ docs/hackathon-scope.md       | 63 ++++++++++++++++++++++---------------------
+ docs/implementation-status.md |  7 ++---
+ packages/dao-client/README.md |  6 +++++
+ 5 files changed, 58 insertions(+), 36 deletions(-)
+
+commit 7595da336764cb5a8d4a0a87de0efe8e0bc5411c
+Author: wanesurf <helwan.mande.1@ens.etsmtl.ca>
+Date:   Fri Sep 25 15:10:19 2026 -0400
+
+    Build governed desk demo with Realms reads and policy rehearsal
+
+ .dockerignore                                      |   12 +
+ .env.example                                       |   43 +
+ .gitignore                                         |   10 +
+ .railwayignore                                     |   12 +
+ Dockerfile                                         |   22 +
+ LICENSE                                            |   21 +
+ README.md                                          |   89 +
+ apps/web/README.md                                 |  125 ++
+ apps/web/client/app.js                             |   75 +
+ apps/web/public/app.js                             |  127 ++
+ .../afterhours-assembly-1344-c2f3372e17d7.webp     |  Bin 0 -> 142844 bytes
+ .../afterhours-assembly-672-8ec601cc5046.webp      |  Bin 0 -> 52278 bytes
+ .../afterhours-assembly-896-0da086041af8.webp      |  Bin 0 -> 76700 bytes
+ apps/web/public/assets/afterhours-assembly.png     |  Bin 0 -> 1696291 bytes
+ .../public/assets/afterhours-og-925f20bcb1e0.png   |  Bin 0 -> 2633468 bytes
+ .../assets/afterhours-robot-256-2b3d344ebf91.webp  |  Bin 0 -> 6370 bytes
+ apps/web/public/assets/cover-robot.png             |  Bin 0 -> 554359 bytes
+ apps/web/public/assets/geist-mono.woff2            |  Bin 0 -> 23128 bytes
+ apps/web/public/assets/geist.woff2                 |  Bin 0 -> 29400 bytes
+ apps/web/public/assets/marcellus.woff2             |  Bin 0 -> 14552 bytes
+ apps/web/public/assets/wordmark-backdrop.svg       |   15 +
+ apps/web/public/assets/wordmark.svg                |   15 +
+ apps/web/public/demo.css                           |   36 +
+ apps/web/public/demo.html                          |   18 +
+ apps/web/public/demo.js                            |   65 +
+ apps/web/public/index.html                         |   92 ++
+ apps/web/public/landing.js                         |    1 +
+ apps/web/public/manifesto.css                      |   85 +
+ apps/web/public/manifesto.html                     |  152 ++
+ apps/web/public/markets.css                        |  144 ++
+ apps/web/public/markets.html                       |  130 ++
+ apps/web/public/markets.js                         |  127 ++
+ apps/web/public/navigation.css                     |   50 +
+ apps/web/public/styles.css                         |  201 +++
+ apps/web/src/auth/holder-auth.ts                   |  114 ++
+ apps/web/src/auth/types.ts                         |   20 +
+ apps/web/src/cached-provider.ts                    |   13 +
+ apps/web/src/chat-routes.ts                        |   96 ++
+ apps/web/src/chat-sessions.ts                      |   40 +
+ apps/web/src/hermes-runtime.ts                     |   54 +
+ apps/web/src/proposals/presentation.ts             |   67 +
+ apps/web/src/proposals/types.ts                    |   61 +
+ apps/web/src/rehearsal.ts                          |   75 +
+ apps/web/src/server.ts                             |  169 ++
+ docs/adr/001-hosted-hermes.md                      |   26 +
+ docs/adr/002-pyth-data.md                          |   28 +
+ docs/adr/003-policy-gated-execution.md             |   27 +
+ docs/adr/004-isolate-holder-chat.md                |   33 +
+ docs/adr/005-use-hummingbot-for-meteora-dlmm.md    |   36 +
+ ...6-structured-proposals-and-governance-events.md |   46 +
+ docs/architecture.md                               |  109 ++
+ docs/demo-runbook.md                               |   87 +
+ docs/hackathon-scope.md                            |   32 +
+ docs/holder-agent-chat.md                          |   46 +
+ docs/implementation-status.md                      |   95 ++
+ docs/landing-page.md                               |   34 +
+ docs/mcp-stack.md                                  |   79 +
+ docs/proposal-lifecycle.md                         |  253 +++
+ docs/pyth-arbitrage-strategy.md                    |   94 ++
+ docs/roman-design-plan.md                          |   61 +
+ docs/security-model.md                             |   44 +
+ package.json                                       |   33 +
+ packages/dao-client/README.md                      |   11 +
+ packages/dao-client/src/deployed-dao.ts            |   85 +
+ packages/dao-client/src/governance.ts              |   85 +
+ packages/dao-client/src/types.ts                   |    6 +
+ packages/mcp-clients/README.md                     |    5 +
+ packages/mcp-clients/src/client.ts                 |   15 +
+ packages/strategy-engine/README.md                 |    5 +
+ packages/strategy-engine/src/opportunity.ts        |   12 +
+ pnpm-lock.yaml                                     | 1714 ++++++++++++++++++++
+ pnpm-workspace.yaml                                |    4 +
+ programs/README.md                                 |    6 +
+ railway.json                                       |   11 +
+ scripts/README.md                                  |   11 +
+ scripts/build-web.mjs                              |    6 +
+ scripts/check-demo.mjs                             |   40 +
+ services/agent/README.md                           |   30 +
+ services/agent/config/hermes.config.template.yaml  |   71 +
+ services/agent/config/hermes.holder.template.yaml  |   60 +
+ services/agent/prompts/holder-chat.md              |   36 +
+ services/agent/prompts/system.md                   |   42 +
+ services/agent/skills/afterhours/SKILL.md          |   17 +
+ services/agent/src/audit-log.ts                    |   12 +
+ services/agent/src/holder-chat.ts                  |   30 +
+ services/agent/src/runtime.ts                      |   17 +
+ services/arbitrage-mcp/README.md                   |   48 +
+ services/arbitrage-mcp/src/basis.ts                |   27 +
+ services/arbitrage-mcp/src/calculate-edge.ts       |   40 +
+ services/arbitrage-mcp/src/markets.ts              |   39 +
+ services/arbitrage-mcp/src/pyth-pro.ts             |  107 ++
+ services/arbitrage-mcp/src/scanner.ts              |  119 ++
+ services/arbitrage-mcp/src/server.ts               |   83 +
+ services/arbitrage-mcp/src/tools.ts                |    6 +
+ services/execution-mcp/README.md                   |   23 +
+ services/execution-mcp/src/policy.ts               |   76 +
+ services/governance-mcp/README.md                  |   25 +
+ services/governance-mcp/src/proposals.ts           |   68 +
+ services/governance-mcp/src/review.ts              |   96 ++
+ services/governance-monitor/README.md              |   14 +
+ services/governance-monitor/src/events.ts          |   38 +
+ skills-lock.json                                   |   11 +
+ tests/README.md                                    |   15 +
+ tests/arbitrage-mcp.test.ts                        |  106 ++
+ tests/deployed-dao.test.ts                         |   36 +
+ tests/execution-policy.test.ts                     |   89 +
+ tests/holder-chat.test.ts                          |  193 +++
+ tests/proposal-review.test.ts                      |   38 +
+ tests/rehearsal.test.ts                            |   70 +
+ tsconfig.json                                      |   14 +
+ 110 files changed, 7251 insertions(+)

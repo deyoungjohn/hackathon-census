@@ -1,0 +1,182 @@
+{
+  "id": "ebdcf694-5588-4b54-a52f-fb23426db85a",
+  "project_name": "Afterhours",
+  "slug": "afterhours",
+  "status": "winner",
+  "is_public": false,
+  "winner": {
+    "place": null,
+    "prize_usdc": null,
+    "bounty_track": "Stocknized Agent on Clawpump"
+  },
+  "builder": {
+    "username": "l11",
+    "name_hidden": false,
+    "wallet": "HnWpMzbiBZsJH1X9N9GQDJBLc1J4jLFT7N5oiUrC82KM",
+    "avatar_url": null
+  },
+  "team_members": [],
+  "submitted_at": "2026-09-25T19:51:17.779Z",
+  "created_at": "2026-09-22T12:40:55.005Z",
+  "short_description": "Meet Afterhours the first Agentic DAO for tokenized markets on Solana where holders set the mandate, and an autonomous agent puts the treasury to work.",
+  "long_description": "# Afterhours\n## The Agentic DAO for tokenized markets\n\n**The future of finance will be agentic.** Agents will outpace human execution, turn collective intelligence into continuous action, and eventually trade every asset that moves onto Solana.\n\n**Afterhours is building the operating model for that future: a treasury governed by people and operated by an agent.** Holders set the mandate, an autonomous agent executes it, and every action produces an onchain receipt. Collective judgment provides direction while the agent supplies speed, discipline, and continuous execution.\n\nCollective intelligence beats a single operator. An agent turns that judgment into continuous action. Afterhours is the combination: holders shape the mandate, the agent runs it without needing a meeting for every tick.\n\nLegacy DAOs are transparent but slow at execution. Trading agents are fast, but they usually answer to one operator, run as black boxes, and cannot be left unsupervised. Afterhours combines both models. $AFTERHOURS holders collectively govern the agent, its treasury relationship, its operating limits, and how its capabilities evolve. Humans provide collective judgment. The agent provides speed, discipline, and continuous execution.\n\n## How it works\n1. Holders use Realms to approve a treasury mandate: strategy, assets, budget, duration, venues, and risk limits.\n2. The agent checks that mandate against its skills and tells holders whether it can execute, what is missing, and the risk (it cannot vote).\n3. The DAO allocates a capped amount to an isolated strategy vault. The agent never receives unrestricted access to the main treasury.\n4. The agent monitors approved markets and uses Pyth to decide whether execution conditions are satisfied.\n5. A Clawpump-powered agent executes the approved trade or liquidity action through Solana venues such as Meteora.\n6. Principal and realized results return to the DAO. The interface connects the proposal, decision, transaction, and outcome.\n\nStocklana is one complete DAO-funded vault from proposal to receipt. Governance stays at policy. The agent makes time-sensitive calls inside those bounds.\n\n## The economic flywheel\nThe DAO is fueled by 100% of $AFTERHOURS creator fees. Those fees split in two. One part seeds voted strategies. The other covers agent expenses: x402 market data, gas, and later OMP CI/CD.\n\nThe agent deploys only DAO-approved capital. Profits return to the same treasury, so the system can compound and depend less on fees.\n\nHolders decide whether profits are compounded, reserved, allocated to new strategies, used for liquidity or buybacks, or distributed through a compliant mechanism. Mandates, balances, decisions, transactions, and outcomes stay inspectable.\n\n## Built from a working prototype\nAfterhours is not starting from a slide deck. The first version ran on Robinhood Chain with about $4,000 of live treasury and traded tokenized stocks after the listed market closed.\n\nLegacy agent: https://rh.afterhouragent.xyz/\nAAPL sale: https://robinhoodchain.blockscout.com/tx/0xecaa1d23636dd320c43da2e8d50bfc23285276006ab90447d4f9dc861cc2e319\nNVDA sale: https://robinhoodchain.blockscout.com/tx/0x95656e3f28cc6e1a1754282f2c14d279e897738b1ab79a25217c5d325adce52c\n\nIt paid an x402 oracle, published treasury, holdings, decisions, and receipts, and enforced position limits.\n\nMigration ledger: https://migration.afterhouragent.xyz/\nX: https://x.com/AfterHoursDAO/status/2102040401825640783\n\n## Why Solana\nSolana puts the full product in one place:\n- Realms for holder governance and treasury authorization\n- Clawpump for agent infrastructure, wallets, and execution\n- Pyth for financial reference data the agent uses\n- Meteora DBC and pools for launch and approved liquidity\n- PreStocks for approved pre-IPO tokenized markets\n\nEach integration does one job in the same control loop.\n\nX: https://x.com/AfterHoursDAO/status/2103245049689772245\n\n## Beyond the hackathon\nThe next hard problem is closing the loop. The agent should run inside a TEE so its keys, policy, and execution cannot be quietly rewritten by an operator. From there it should measure results, propose changes to its own codebase, and ship them through OMP.\n\nAfterhours is tokenizing the agent itself. Instead of a privately controlled trading system, it becomes a shared economic actor.\n\nMentor feedback during Stocklana challenged the wrapper. A DAO is transparent, but it may be the wrong delivery vehicle. If that holds, we drop the DAO and ship the agent as an MCP inside Grok, Muse, ChatGPT, or Claude, PayBox-style. Ask for a check, a quote, or a trade. It executes inside hardcoded limits and returns a Solana receipt.\n\nStocklana helped us refine the vision and migrate to Solana, where the product has the best chance to matter.\n\nThe future is agentic.\n\nWebsite: https://afterhouragent.xyz/\nX: https://x.com/AfterHoursDAO\nTG: https://t.me/afterhoursdao\nClawpump: https://clawpump.tech/tokens/A9FBHUz352WGYC3GUpPdQe1bKUCLojvLMsa5uxatuYwn",
+  "links": {
+    "platform": "https://hackathons.solana.com/hackathons/stocklana/projects/ebdcf694-5588-4b54-a52f-fb23426db85a",
+    "github": "https://github.com/wanesurf/afterhours-agentic-dao",
+    "demo": "https://afterhouragent.xyz/markets",
+    "pitch_video": "https://drive.google.com/file/d/1F436ZbmPgsbiQWi6gnLHinFQxhatYGln/view?usp=sharing",
+    "technical_video": null
+  },
+  "bounty_ids": [
+    "86b5cbeb-2e42-44d0-8c6c-b3137b831498",
+    "f4c4651a-65b7-402a-be8a-e055e74063da",
+    "6f1e9b7f-12d4-4f31-8c70-b7d7b4d37566"
+  ],
+  "bounties": [
+    "Best use of Pyth market data",
+    "Best Use of Meteora DBC",
+    "Stocknized Agent on Clawpump"
+  ],
+  "bounty_winner_confirmed": [
+    "Stocknized Agent on Clawpump"
+  ],
+  "page_links": [
+    {
+      "text": "@l11",
+      "href": "/u/l11"
+    },
+    {
+      "text": "Stocklana",
+      "href": "/hackathons/stocklana"
+    },
+    {
+      "text": "GitHub",
+      "href": "https://github.com/wanesurf/afterhours-agentic-dao"
+    },
+    {
+      "text": "Demo",
+      "href": "https://afterhouragent.xyz/markets"
+    },
+    {
+      "text": "Pitch Video",
+      "href": "https://drive.google.com/file/d/1F436ZbmPgsbiQWi6gnLHinFQxhatYGln/view?usp=sharing"
+    },
+    {
+      "text": "https://rh.afterhouragent.xyz/",
+      "href": "https://rh.afterhouragent.xyz/"
+    },
+    {
+      "text": "https://robinhoodchain.blockscout.com/tx/0xecaa1d23636dd320c43da2e8d50bfc23285276006ab90447d4f9dc861cc2e319",
+      "href": "https://robinhoodchain.blockscout.com/tx/0xecaa1d23636dd320c43da2e8d50bfc23285276006ab90447d4f9dc861cc2e319"
+    },
+    {
+      "text": "https://robinhoodchain.blockscout.com/tx/0x95656e3f28cc6e1a1754282f2c14d279e897738b1ab79a25217c5d325adce52c",
+      "href": "https://robinhoodchain.blockscout.com/tx/0x95656e3f28cc6e1a1754282f2c14d279e897738b1ab79a25217c5d325adce52c"
+    },
+    {
+      "text": "https://migration.afterhouragent.xyz/",
+      "href": "https://migration.afterhouragent.xyz/"
+    },
+    {
+      "text": "https://x.com/AfterHoursDAO/status/2102040401825640783",
+      "href": "https://x.com/AfterHoursDAO/status/2102040401825640783"
+    },
+    {
+      "text": "https://x.com/AfterHoursDAO/status/2103245049689772245",
+      "href": "https://x.com/AfterHoursDAO/status/2103245049689772245"
+    },
+    {
+      "text": "https://afterhouragent.xyz/",
+      "href": "https://afterhouragent.xyz/"
+    },
+    {
+      "text": "https://x.com/AfterHoursDAO",
+      "href": "https://x.com/AfterHoursDAO"
+    },
+    {
+      "text": "https://t.me/afterhoursdao",
+      "href": "https://t.me/afterhoursdao"
+    },
+    {
+      "text": "https://clawpump.tech/tokens/A9FBHUz352WGYC3GUpPdQe1bKUCLojvLMsa5uxatuYwn",
+      "href": "https://clawpump.tech/tokens/A9FBHUz352WGYC3GUpPdQe1bKUCLojvLMsa5uxatuYwn"
+    }
+  ],
+  "submission_page": "/home/dell/Projects/tests/stocklana/stocklana_study/winners/afterhours/submission_page.md",
+  "videos": {
+    "pitch": {
+      "url": "https://drive.google.com/file/d/1F436ZbmPgsbiQWi6gnLHinFQxhatYGln/view?usp=sharing",
+      "name": "Afterhours vid 4k.mp4",
+      "transcript": "unavailable (Google Drive)"
+    }
+  },
+  "github": {
+    "url": "https://github.com/wanesurf/afterhours-agentic-dao",
+    "full_name": "wanesurf/afterhours-agentic-dao",
+    "created_at": "2026-09-25T19:07:55Z",
+    "pushed_at": "2026-09-27T15:28:34Z",
+    "stars": 0,
+    "forks": 0,
+    "languages": {
+      "JavaScript": 466195,
+      "TypeScript": 126212,
+      "CSS": 78850,
+      "HTML": 62653,
+      "Solidity": 41809,
+      "Dockerfile": 1077
+    }
+  },
+  "git": {
+    "total_commits": 10,
+    "first_commit": "2026-09-25T15:10:19-04:00",
+    "last_commit": "2026-09-27T11:28:24-04:00",
+    "before_start": 0,
+    "during": 8,
+    "after_deadline": 2,
+    "authors": {
+      "wanesurf": 8,
+      "Helwan Mandé": 2
+    },
+    "additions": 22559,
+    "deletions": 322,
+    "branches": [
+      "* main",
+      "remotes/origin/HEAD -> origin/main",
+      "remotes/origin/main"
+    ],
+    "tags": [],
+    "pre_start_files": [],
+    "file_changes": 237,
+    "pre_start_commit_count": 0,
+    "last_pre_start_commit": null,
+    "last_pre_start_date": null,
+    "first_commit_subject": "Build governed desk demo with Realms reads and policy rehearsal",
+    "first_commit_hash": "7595da336764cb5a8d4a0a87de0efe8e0bc5411c"
+  },
+  "onchain_artifacts": [
+    "No deployed custom program (`programs` is optional/empty; README says \"optional Solana programs when an onchain primitive is required\").",
+    "Realms DAO: `HLbzfAQP4b5oFBh8CeQ6DQSX1zr8kjjejxuywU2yYeCK`.",
+    "Token mint `$AFTERHOURS`: `A9FBHUz352WGYC3GUpPdQe1bKUCLojvLMsa5uxatuYwn`.",
+    "Execution is via Clawpump-powered agent + Meteora venues; Pyth used for market evidence."
+  ],
+  "demo_liveness": {
+    "url": "https://afterhouragent.xyz/",
+    "http_status": "200",
+    "final_url": "https://afterhouragent.xyz/",
+    "bytes": "200120",
+    "title": "Afterhours | Your personal investment agent",
+    "note": "submitted /markets URL returned 404; root checked instead"
+  },
+  "onchain_verification": {
+    "program": null,
+    "realm": "HLbzfAQP4b5oFBh8CeQ6DQSX1zr8kjjejxuywU2yYeCK",
+    "realm_owner": "GovER5Lthms3bLBqWub97yVrMmEogzX7xNjdXpPPCVZw",
+    "mint": "A9FBHUz352WGYC3GUpPdQe1bKUCLojvLMsa5uxatuYwn",
+    "mint_program": "spl-token-2022",
+    "supply": "785999999007030",
+    "decimals": 6,
+    "submitted_demo_status": 404,
+    "root_demo_status": 200,
+    "mainnet": true
+  }
+}

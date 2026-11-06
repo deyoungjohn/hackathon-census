@@ -1,0 +1,93 @@
+{
+  "id": "9470e7b2-5217-4107-80c8-bd314685a06f",
+  "project_name": "Pangu",
+  "slug": "pangu",
+  "status": "submitted",
+  "is_public": true,
+  "winner": {
+    "place": null,
+    "prize_usdc": null,
+    "bounty_track": null
+  },
+  "builder": {
+    "username": "ram",
+    "name_hidden": false,
+    "wallet": "ESCqVqxdnPo1c3Jpt8URSYrgMZuQD6zfeaBTEbwAV7G9",
+    "avatar_url": null
+  },
+  "team_members": [],
+  "submitted_at": "2026-09-24T16:17:57.573Z",
+  "created_at": "2026-09-24T16:17:57.586Z",
+  "short_description": "A stock token's first sale usually goes to the fastest bot. Pangu runs it on Meteora's Dynamic Bonding Curve: the curve finds the price, and every buy is checked against a per-wallet cap, optional approved buyers and a Pyth price ceiling. Selling back is always open.",
+  "long_description": "Pangu (பங்கு) is Tamil for \"share\": a share of stock, and your fair portion.\n\n## The problem\n\nA new stock token's first sale sets its price and decides who owns it. On a plain bonding curve, the fastest bot or the biggest wallet takes most of it, and nothing stops the price running far above the real stock's. Meteora's presale tools can cap wallets, but they sell at one fixed price and cannot sit in front of a bonding curve.\n\n## What Pangu does\n\nPangu keeps the curve and adds the rules. It sits on the sale token as a Token-2022 transfer hook, the one part of Solana's token program nothing can route around, so every buy on the DBC pool passes through it.\n\n- One cap per wallet, however many token accounts the wallet spreads its buys over.\n- Who may buy: anyone, the issuer's approved list, or wallets holding a verifier's credential on the Solana Attestation Service.\n- An optional price ceiling: no buy may push the curve too far above the real stock's price, read live from Pyth.\n- Selling back to the pool is always open. No cap, list or price can block an exit.\n- The rules end by themselves. When the curve fills and the pool moves to DAMM v2, Meteora removes Pangu from the token for good. If it never fills, every rule lifts when the offering period ends.\n\n## How it uses Meteora DBC\n\nEvery Pangu sale is a real DBC pool with a Token-2022 sale token. The sale's rules are written in the same transaction that creates the pool, after the program checks the pool, its config, the paying token, the cap and the end date. It refuses a sale that would hurt its buyers: a paying token the issuer can freeze, or a cap as large as the whole sale. Buyers can pay in USDC or in a tokenized stock like AAPLx. Graduation to DAMM v2 is the standard DBC migration.\n\n## How it uses Pyth\n\nThe ceiling is checked inside the transfer hook on every buy, against Pyth's Apple exchange price (Equity.US.AAPL/USD) or AAPLx (Crypto.AAPLX/USD). A stale price refuses the buy instead of guessing, and the app posts a fresh price from Pyth's Hermes service before a buy when it needs one. Pangu enforces Pyth's price on chain rather than displaying it: the program reads Pyth's price account inside the token's own transfer hook, so no app or bot can skip the check.\n\n## What is live on Solana devnet\n\nThe whole product, at https://pangu-web.vercel.app\n\n- /sales and each sale's own page: every Pangu sale on chain, found by scanning the program. The page checks a buy against the rules before your wallet signs.\n- /launch: open a sale from one form, logo included, in two transactions for about 0.0193 SOL.\n- /verify: set up as a verifier, then issue, check and revoke credentials.\n- /portfolio: what a wallet holds in every sale, the room left under each cap, and the sales it issued.\n- \"Try to break it\" on the front page: nine attacks from your own wallet. Seven come back refused by the program, by name, each with a transaction link.\n- pangu-sdk on npm, so any launchpad can add the same rules.\n\n## Proof\n\n- Program: 31 Rust tests and 141 bankrun tests. SDK: 178 tests. Devnet scripts: 126 tests.\n- A whole sale against the real Meteora programs on a forked copy of mainnet: 38 steps passing.\n- Twenty-five written safety rules, C1 to C25, in the threat model. Every rule the program enforces is proven by a named test.\n- Code review passes, not an independent audit.\n\n## Mainnet ready\n\nThe mainnet build is verified and repeatable. The deploy, sales paid in USDC and AAPLx, and moving the upgrade key to a Squads multisig were rehearsed on a forked copy of mainnet. The mainnet deploy itself is the next step.\n\n## Links\n\n- Live app: https://pangu-web.vercel.app\n- Docs: https://pangu-web.vercel.app/docs\n- Code: https://github.com/ramakrishnanhulk20/Pangu\n- SDK: https://www.npmjs.com/package/pangu-sdk\n- Video: https://youtu.be/dZPinNOR7i0",
+  "links": {
+    "platform": "https://hackathons.solana.com/hackathons/stocklana/projects/9470e7b2-5217-4107-80c8-bd314685a06f",
+    "github": "https://github.com/ramakrishnanhulk20/Pangu",
+    "demo": "https://pangu-web.vercel.app/",
+    "pitch_video": "https://youtu.be/dZPinNOR7i0",
+    "technical_video": null
+  },
+  "bounty_ids": [
+    "f4c4651a-65b7-402a-be8a-e055e74063da",
+    "86b5cbeb-2e42-44d0-8c6c-b3137b831498"
+  ],
+  "bounties": [
+    "Best Use of Meteora DBC",
+    "Best use of Pyth market data"
+  ],
+  "bounty_winner_confirmed": [],
+  "page_links": [
+    {
+      "text": "@ram",
+      "href": "/u/ram"
+    },
+    {
+      "text": "Stocklana",
+      "href": "/hackathons/stocklana"
+    },
+    {
+      "text": "GitHub",
+      "href": "https://github.com/ramakrishnanhulk20/Pangu"
+    },
+    {
+      "text": "Demo",
+      "href": "https://pangu-web.vercel.app/"
+    },
+    {
+      "text": "Pitch Video",
+      "href": "https://youtu.be/dZPinNOR7i0"
+    },
+    {
+      "text": "https://pangu-web.vercel.app",
+      "href": "https://pangu-web.vercel.app/"
+    },
+    {
+      "text": "https://pangu-web.vercel.app",
+      "href": "https://pangu-web.vercel.app/"
+    },
+    {
+      "text": "https://pangu-web.vercel.app/docs",
+      "href": "https://pangu-web.vercel.app/docs"
+    },
+    {
+      "text": "https://github.com/ramakrishnanhulk20/Pangu",
+      "href": "https://github.com/ramakrishnanhulk20/Pangu"
+    },
+    {
+      "text": "https://www.npmjs.com/package/pangu-sdk",
+      "href": "https://www.npmjs.com/package/pangu-sdk"
+    },
+    {
+      "text": "https://youtu.be/dZPinNOR7i0",
+      "href": "https://youtu.be/dZPinNOR7i0"
+    }
+  ],
+  "submission_page": "/home/dell/Projects/tests/stocklana/stocklana_study/non_winners/public_projects/pangu/submission_page.md",
+  "demo_liveness": {
+    "url": "https://pangu-web.vercel.app/",
+    "http_status": "200",
+    "final_url": "https://pangu-web.vercel.app/",
+    "bytes": "149840",
+    "title": "Pangu"
+  }
+}

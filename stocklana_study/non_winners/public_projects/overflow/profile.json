@@ -1,0 +1,63 @@
+{
+  "id": "78e78e10-225d-46a9-b812-13d12e318937",
+  "project_name": "Overflow",
+  "slug": "overflow",
+  "status": "submitted",
+  "is_public": true,
+  "winner": {
+    "place": null,
+    "prize_usdc": null,
+    "bounty_track": null
+  },
+  "builder": {
+    "username": "sambhav",
+    "name_hidden": false,
+    "wallet": "Dhfb27g8S5khRnuGWbwPuKac57ktBp2BAFaYFdeTW1Br",
+    "avatar_url": null
+  },
+  "team_members": [],
+  "submitted_at": "2026-09-25T12:28:59.654Z",
+  "created_at": "2026-09-24T22:15:11.531Z",
+  "short_description": "Overflow is the programmable income layer for tokenized assets protecting principal, isolating genuine earnings, and allowing only those earnings to flow into PreStocks under policy-controlled execution, with Proof of Preservation recorded on Solana.",
+  "long_description": "Overflow is built around a simple idea: if an asset generates income, that income should be programmable without putting the original principal at risk.\n\nThe product separates protected principal from genuine earnings and applies a Capital Policy before anything is allowed to move.\n\nFor example, a user can define a rule like:\n\n“If available earnings are above $10, allocate them to OpenAI PreStocks only if the execution premium is below 5%.”\n\nBefore execution, Overflow shows exactly what is happening: how much principal is protected, how much is actually available as earnings, the reference price, executable quote, premium, route cost, and whether the policy passes.\n\nThe core of the system is the Capital Firewall. It answers a question most automated investing flows don’t explicitly answer:\n\nIs this value actually safe to deploy?\n\nThat matters because not every balance increase is income. In our demo, a 10:1 stock split could make a naive system interpret roughly 90% of a position as extractable value even though no new economic value was created. Overflow detects the corporate action and retains the position instead of moving funds.\n\nOur main execution invariant is:\n\n$10,000 protected → $186.40 deployable earnings → $0 protected principal consumed\n\nIf a policy passes, only the authorized earnings can move. If it fails, nothing moves and the protected principal remains untouched.\n\nAfter execution, Overflow creates a Proof of Preservation that records the protected principal before and after, the earnings authorized, amount deployed, destination received, policy evidence, and transaction proof.\n\nFor pre-IPO exposure, Overflow integrates PreStocks exclusively. The goal is to create a recurring path from onchain income into private-market exposure. Instead of repeatedly allocating fresh principal, users can define rules that let generated earnings flow into PreStocks while the capital that produced those earnings remains protected.\n\nOnchain assets → earnings → Capital Firewall → PreStocks\n\nOverflow is running on Solana devnet for Stocklana. The submitted build includes the Capital Firewall, policy flow, and Proof of Preservation. Where production market infrastructure is not available on devnet, Judge Mode uses clearly identified deterministic market inputs while keeping the underlying Overflow logic and Solana proof flow verifiable.\n\nThe larger thesis behind Overflow is straightforward:\n\nTokenized assets made ownership programmable. Overflow makes the income they generate programmable.\n",
+  "links": {
+    "platform": "https://hackathons.solana.com/hackathons/stocklana/projects/78e78e10-225d-46a9-b812-13d12e318937",
+    "github": "https://github.com/sambhav999/Overflow",
+    "demo": "https://drive.google.com/file/d/19LvB0lssv755IpwRsECl5nzPzVmk3U7i/view?usp=sharing",
+    "pitch_video": null,
+    "technical_video": null
+  },
+  "bounty_ids": [
+    "c0ba28e9-3ee1-497a-9d1d-91db95a8c475"
+  ],
+  "bounties": [
+    "Best Use of PreStocks"
+  ],
+  "bounty_winner_confirmed": [],
+  "page_links": [
+    {
+      "text": "@sambhav",
+      "href": "/u/sambhav"
+    },
+    {
+      "text": "Stocklana",
+      "href": "/hackathons/stocklana"
+    },
+    {
+      "text": "GitHub",
+      "href": "https://github.com/sambhav999/Overflow"
+    },
+    {
+      "text": "Demo",
+      "href": "https://drive.google.com/file/d/19LvB0lssv755IpwRsECl5nzPzVmk3U7i/view?usp=sharing"
+    }
+  ],
+  "submission_page": "/home/dell/Projects/tests/stocklana/stocklana_study/non_winners/public_projects/overflow/submission_page.md",
+  "demo_liveness": {
+    "url": "https://drive.google.com/file/d/19LvB0lssv755IpwRsECl5nzPzVmk3U7i/view?usp=sharing",
+    "http_status": "200",
+    "final_url": "https://drive.google.com/file/d/19LvB0lssv755IpwRsECl5nzPzVmk3U7i/view?usp=sharing",
+    "bytes": "130306",
+    "title": "overflow-demo.mp4 - Google Drive"
+  }
+}

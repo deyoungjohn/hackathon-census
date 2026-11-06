@@ -1,0 +1,3303 @@
+commit 4c6b41b0a2ee7bf89520f831811b3c9767e2b434
+Author: Adityaakr <08quant@gmail.com>
+Date:   Tue Sep 29 00:10:25 2026 +0530
+
+    RPC: RPC_MAX_RPS spaces calls to a keyed endpoint under its plan's per-second limit instead of bouncing off it
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ packages/core/src/rpc.ts | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+commit 5e62b00a9806890d29f265aa524094b929cc7bbd
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 28 23:48:46 2026 +0530
+
+    RPC failover: Helius's 'max usage reached' is a spent quota, so the endpoint is benched for ten minutes instead of retried on every read; test
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ packages/core/src/rpc.test.ts | 9 +++++++++
+ packages/core/src/rpc.ts      | 2 +-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+
+commit fab0045302d97cfb90108218b98d36f1155ae1a3
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 28 23:37:04 2026 +0530
+
+    Positions robust: the services wait at most 1.5 s for new events, scan only live series and those expired in the last week, and reuse each wallet's answer for four seconds; the web drops the extra health probe and allows 25 s; the hook keeps the last good list, retries with backoff and refreshes every 30 s; the page always shows one clear state (connect, loading, retrying, positions) with open and expired positions separated
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/positions/page.tsx | 68 +++++++++++++++++++++----------
+ apps/web/src/lib/roster-data.ts           |  4 +-
+ apps/web/src/lib/services.ts              |  2 +-
+ apps/web/src/lib/use-positions.ts         | 45 ++++++++++++++++----
+ packages/services/src/main.ts             | 21 +++++++---
+ 5 files changed, 102 insertions(+), 38 deletions(-)
+
+commit 3ef3afdccc54277d5e6cf85622c2509b90802be2
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 26 18:13:00 2026 +0530
+
+    The web app no longer depends on its own RPC settings: Alchemy is dropped from every chain, the services expose an allow-listed JSON-RPC relay (reads, simulate, send) over their keyed endpoint, and the web server's builds, sends and browser proxy use that relay before the public endpoint
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ apps/web/src/app/api/cluster/route.ts |  3 ++-
+ apps/web/src/app/api/rpc/route.ts     |  3 ++-
+ apps/web/src/lib/tx-server.ts         |  8 +++++++-
+ packages/core/src/rpc.ts              | 23 ++++++++++++++++++-----
+ packages/services/src/main.ts         | 21 ++++++++++++++++++++-
+ 5 files changed, 49 insertions(+), 9 deletions(-)
+
+commit 1246380072dfd6bd0a4108103624067e003a2750
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 26 17:34:23 2026 +0530
+
+    Positions: a Mark now line with the distance to the strike and to break-even, so out of the money reads as a fact about the price
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/positions/page.tsx | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+commit 994faf00cf114bb58fd2e445b971ba80b32127b3
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 26 12:50:59 2026 +0530
+
+    Services health reports the chain the services actually use
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ packages/services/src/main.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit f3a4af5738ddcc7d242b44e7f27b9ecc2f3c8124
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 26 12:50:45 2026 +0530
+
+    Health: the services report their RPC hosts too, and the cluster route shows both chains
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ apps/web/src/app/api/cluster/route.ts | 2 +-
+ apps/web/src/lib/services.ts          | 2 +-
+ packages/services/src/main.ts         | 4 ++--
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+
+commit bcabaed4f8ef402356597998820fb817b6111356
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 26 12:47:30 2026 +0530
+
+    RPC chain: keyed endpoints always before the public one (even when RPC_URL names it), HELIUS_RPC_URL, HELIUS_URL and DEVNET_RPC_URL accepted as keyed fallbacks, and the cluster route lists the chain's hosts (never keys); Alchemy removed from comments
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ .prism/project-model.md               |  2 +-
+ apps/web/src/app/api/cluster/route.ts |  3 ++-
+ packages/core/src/rpc.ts              | 12 ++++++++++--
+ packages/services/src/main.ts         |  2 +-
+ 4 files changed, 14 insertions(+), 5 deletions(-)
+
+commit 985c5ff62355ea1fb0a48c6d1409a023f75dfd68
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 26 12:28:12 2026 +0530
+
+    RPC failover: a refusal's body is read once and kept as a fresh response, so the caller never gets an unusable body; deploy doc: set a keyed fallback on both services, since the public endpoint hangs account reads
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ docs/DEPLOY.md           | 1 +
+ packages/core/src/rpc.ts | 5 +++--
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+commit 30734616199faee33f95b9476b9384ad7c04f6be
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 26 12:22:13 2026 +0530
+
+    RPC failover: an endpoint that refuses for a spent quota, a billing stop or a bad key is skipped for ten minutes instead of retried on every read, and HELIUS_API_KEY and DEVNET_RPC_URL join the fallback chain before the public endpoint; tests for both behaviours
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ packages/core/src/rpc.test.ts | 28 ++++++++++++++++++++++++++++
+ packages/core/src/rpc.ts      | 21 +++++++++++++++++++--
+ 2 files changed, 47 insertions(+), 2 deletions(-)
+
+commit 78e273f133972af2ab6528c1b98cd3d83af1e2c6
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 26 12:17:12 2026 +0530
+
+    Transactions never hang on a busy RPC: the failover retries a keyed 429 briefly before detouring and returns to the primary after thirty seconds; the server shares one bounded connection with web3's slow rate-limit loop off, reads market and series side by side with a ten-second market cache, and fails a build at 25 s with a clear message; the browser bounds build and send, retries a busy build once, and the RPC proxy shares one failover per process
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ apps/web/src/app/api/rpc/route.ts |  4 +++-
+ apps/web/src/lib/tx-server.ts     | 44 ++++++++++++++++++++++++++++++++++-----
+ apps/web/src/lib/tx.ts            | 31 +++++++++++++++++++++------
+ packages/core/src/rpc.ts          | 12 +++++++----
+ 4 files changed, 75 insertions(+), 16 deletions(-)
+
+commit 9424ddb57fb02dd870b55efdd734a3e90cc3d86b
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 26 02:04:46 2026 +0530
+
+    Cluster route reports whether the services hold a Pyth key; the source line names the Tokens API instead of 'no feed'
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ apps/web/src/app/api/cluster/route.ts | 2 +-
+ apps/web/src/lib/roster-data.ts       | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+commit e67f256d7fc99d2ab8ea376efd06cc071389423c
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 26 02:00:33 2026 +0530
+
+    Build log: the dead-end fixes and the quoter allocation
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ docs/BUILD_LOG.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+commit 013e46862f52194b5584606821885596b0e5e93a
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 26 01:59:24 2026 +0530
+
+    Quoter: spread the live-series cap across the next two expiries by strike rank, both sides, and never create a series inside the grace period, so an expiry no longer leaves a market with nothing quoted or Upsides only; Tier 2 quotes two expiries; the plan is a pure function with tests
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ packages/quoter/src/model.test.ts | 32 ++++++++++++++++
+ packages/quoter/src/quoter.ts     | 77 ++++++++++++++++++++++++---------------
+ 2 files changed, 80 insertions(+), 29 deletions(-)
+
+commit f0c98307ea514b097ee2fda4cb4de10949ea7be7
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 26 01:56:27 2026 +0530
+
+    No dead ends: the roster hook never replaces good data with a reconnecting answer, hides reconnecting answers from pages, retries every few seconds until data arrives and shows an error only after repeated failures; Earn falls back to the side that has terms, disables an empty side and moves to the deepest live term when a market has none; an expired trade link forwards to the nearest live term
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/trade/[term]/page.tsx | 18 +++++++--
+ apps/web/src/app/(app)/underwrite/page.tsx   | 23 +++++++++---
+ apps/web/src/lib/use-roster.ts               | 55 +++++++++++++++++++++++-----
+ 3 files changed, 79 insertions(+), 17 deletions(-)
+
+commit 615504b4d2ae488b6e66edda6623b7d468e516b0
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 26 01:50:26 2026 +0530
+
+    Positions: 'reading price' while market data loads and 'no price yet' only when a market has none, intrinsic shown as $0 when out of the money, an honest 'At expiry' line, the auto-exercise toggle only where a keeper cranks it (an existing opt-in can still be revoked), and Next expiry in place of the auto-exercise tile
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/positions/page.tsx | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+commit a3841f00658b91b318888acd9cb606b2de146d54
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 26 01:43:30 2026 +0530
+
+    Docs: M10 build log entry and the Railway geo-header note
+    
+    Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+
+ docs/BUILD_LOG.md | 12 ++++++++++++
+ docs/DEPLOY.md    |  2 +-
+ 2 files changed, 13 insertions(+), 1 deletion(-)
+
+commit b0bb6f578428035fd35f2ea36a6d5ade1aec4afc
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 26 01:42:08 2026 +0530
+
+    Services: the tick keeps the vaults answer warm, so the first vaults request after a restart no longer waits on the RPC
+    
+    Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+
+ packages/services/src/main.ts | 47 +++++++++++++++++++++++--------------------
+ 1 file changed, 25 insertions(+), 22 deletions(-)
+
+commit 2d3048b854cea7d30cff9a6e178eb4d5867980c5
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 26 01:34:43 2026 +0530
+
+    Robust reads: the services answer the roster from memory (clock and protocol refreshed by the tick, answer reused five seconds, gzip), vaults serve stale while refreshing; the web memoizes services reads per instance with stale-while-revalidate, drops the extra health round trip, caches roster, cluster, vaults and pre-IPO at the edge for a few seconds, retries client fetches with backoff and keeps last good data, refreshes quotes in the background, and renders the landing every fifteen seconds instead of per visitor; sparklines trimmed to 96 rounded points
+    
+    Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+
+ apps/web/src/app/(marketing)/page.tsx |  4 +-
+ apps/web/src/app/api/cluster/route.ts | 18 ++++++--
+ apps/web/src/app/api/preipo/route.ts  |  2 +-
+ apps/web/src/app/api/roster/route.ts  |  8 +++-
+ apps/web/src/app/api/vaults/route.ts  |  2 +-
+ apps/web/src/lib/cluster.tsx          |  6 +--
+ apps/web/src/lib/fetch-json.ts        | 27 ++++++++++++
+ apps/web/src/lib/roster-data.ts       | 11 +++--
+ apps/web/src/lib/services.ts          | 29 +++++++++++--
+ apps/web/src/lib/use-positions.ts     |  7 +---
+ apps/web/src/lib/use-roster.ts        | 15 ++++---
+ apps/web/src/lib/vaults.ts            |  4 +-
+ packages/services/src/main.ts         | 78 +++++++++++++++++++++++------------
+ 13 files changed, 150 insertions(+), 61 deletions(-)
+
+commit 08802b724ebe68ebf52732463060aeb8581bfdbd
+Author: Adityaakr <08quant@gmail.com>
+Date:   Fri Sep 25 19:32:37 2026 +0530
+
+    Ticket: shorter 'backed by' line
+    
+    Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/trade/[term]/page.tsx | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 0396610e158a090d6e92fd446dfdbe6e13abd547
+Author: Adityaakr <08quant@gmail.com>
+Date:   Fri Sep 25 19:21:04 2026 +0530
+
+    Key-value lists: the key keeps its natural width and long values wrap, so one sentence-length value no longer squeezes every key into single words
+    
+    Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+
+ apps/web/src/app/globals.css | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+commit 5541feda04d9388005810619791f23f84fb4931d
+Author: Adityaakr <08quant@gmail.com>
+Date:   Fri Sep 25 19:02:51 2026 +0530
+
+    Header: drop the cluster badge; the risk page points at /api/cluster instead of the header
+    
+    Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+
+ apps/web/src/app/(marketing)/risk/page.tsx | 2 +-
+ apps/web/src/components/app-shell.tsx      | 6 +-----
+ 2 files changed, 2 insertions(+), 6 deletions(-)
+
+commit 4a1688f662399d5c22412a656cac8a1bdb1e88fa
+Author: Adityaakr <08quant@gmail.com>
+Date:   Fri Sep 25 03:53:37 2026 +0530
+
+    Ticket consistency: one maker story (live makers, makers in this fill, which escrow fills it), one max loss (premium plus fee drives the chart, break-even and the move), one pre-IPO price per token across Markets, PreStocks and the landing with the issuer's figure labelled issuer mark, the cluster badge in the header on every screen, and verified source links with no pending marker
+    
+    Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/pre-ipo/[symbol]/page.tsx |  8 ++++----
+ apps/web/src/app/(app)/trade/[term]/page.tsx     | 21 ++++++++++++---------
+ apps/web/src/app/api/preipo/route.ts             | 10 +++++++---
+ apps/web/src/components/app-shell.tsx            |  6 +++++-
+ apps/web/src/components/discover-table.tsx       |  9 +++++----
+ apps/web/src/components/landing/ledgers.tsx      |  2 +-
+ apps/web/src/components/landing/sections.tsx     |  2 +-
+ apps/web/src/components/landing/sources.ts       | 11 ++++++-----
+ apps/web/src/components/payoff-chart.tsx         | 10 ++++++----
+ apps/web/src/lib/intent.ts                       |  7 ++++---
+ apps/web/src/lib/model.ts                        | 22 ++++++++++++++--------
+ apps/web/src/lib/roster-data.ts                  |  2 +-
+ 12 files changed, 66 insertions(+), 44 deletions(-)
+
+commit a1ac2ecfcaa60ba1a19314289cc27c15fc452f0f
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 24 11:54:08 2026 +0530
+
+    Landing: an oracle-free settlement row in the comparison table, a 'what if the oracle goes down' answer, and the same row in the README
+    
+    Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+
+ README.md                                      | 1 +
+ apps/web/src/components/landing/difference.tsx | 1 +
+ apps/web/src/components/landing/sections.tsx   | 1 +
+ 3 files changed, 3 insertions(+)
+
+commit 82b44b4db7f7277bcea7996920689345bf6462a0
+Author: Adityaakr <08quant@gmail.com>
+Date:   Wed Sep 23 16:10:24 2026 +0530
+
+    Underwrite payoff sketch: clamp the break-even marker to the chart edge when a large premium puts it outside the plotted band
+    
+    Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/underwrite/page.tsx | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+commit 746ffbc0376ed288ea5489ce22d031789113eb94
+Author: Adityaakr <08quant@gmail.com>
+Date:   Wed Sep 23 01:48:31 2026 +0530
+
+    Underwrite payoff sketch: mark and break-even labels on separate rows, anchored apart, with a halo; break-even marked by a foot tick instead of a dot under the strike label
+    
+    Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/underwrite/page.tsx | 15 ++++++++++-----
+ apps/web/src/app/globals.css               |  1 +
+ 2 files changed, 11 insertions(+), 5 deletions(-)
+
+commit 96e69a25b6981a05e9170753b13ea60daf1c3fd0
+Author: Adityaakr <08quant@gmail.com>
+Date:   Tue Sep 22 14:56:05 2026 +0530
+
+    Services: two markets at a time by default, inside a free keyed endpoint's rate
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ packages/services/src/main.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit d789bd459dda71201d7e2d71b84b887823451bdc
+Author: Adityaakr <08quant@gmail.com>
+Date:   Tue Sep 22 14:44:55 2026 +0530
+
+    On a paced public endpoint the tick runs one market at a time and the history backfill waits for a keyed one
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ packages/core/src/rpc.ts        |  4 ++++
+ packages/indexer/src/indexer.ts |  5 +++--
+ packages/services/src/main.ts   | 10 +++++++---
+ 3 files changed, 14 insertions(+), 5 deletions(-)
+
+commit 7e7fe8b73f2738f6bb9f2ff73cf8d288dd46edc1
+Author: Adityaakr <08quant@gmail.com>
+Date:   Tue Sep 22 14:21:13 2026 +0530
+
+    RPC failover: every read and send tries the configured endpoint, then RPC_FALLBACK_URLS, then the public cluster endpoint, paced and waited out; the Earn worst-case tile wraps
+    
+    An exhausted provider key no longer takes the venue down: web3's Connection is given a fetch that fails over across endpoints, pacing the public one to its published limit and waiting out its 429s. Slower on the public endpoint, never dark. Applies to the services, the app's transaction builder, its RPC relay and the faucet.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/underwrite/page.tsx |  2 +-
+ apps/web/src/app/api/faucet/route.ts       |  4 +-
+ apps/web/src/app/api/rpc/route.ts          |  3 +-
+ apps/web/src/app/globals.css               |  1 +
+ apps/web/src/lib/tx-server.ts              |  3 +-
+ packages/core/src/index.ts                 |  1 +
+ packages/core/src/rpc.ts                   | 65 ++++++++++++++++++++++++++++++
+ 7 files changed, 75 insertions(+), 4 deletions(-)
+
+commit 312ae795be5e738f737bf876b8f8588d37ac16b9
+Author: Adityaakr <08quant@gmail.com>
+Date:   Tue Sep 22 13:57:02 2026 +0530
+
+    Fixes from review: the risk page lists what is live now, SPYx reads as listed among its own wrappers, the size field names its market, no more 'mainnet fork' in copy, Trending shows one term per market with an honest reason, and cent-sized asks reprice at a fifth not a twentieth
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ README.md                                  |  4 ++--
+ apps/web/src/app/(app)/buy/page.tsx        |  2 +-
+ apps/web/src/app/(app)/underwrite/page.tsx | 16 +++++++++-------
+ apps/web/src/app/(marketing)/risk/page.tsx |  8 ++++----
+ apps/web/src/app/api/wrappers/route.ts     |  3 ++-
+ apps/web/src/components/discover-table.tsx |  2 +-
+ apps/web/src/lib/cluster.tsx               |  2 +-
+ apps/web/src/lib/roster-data.ts            |  4 ++--
+ packages/quoter/src/quoter.ts              |  5 ++++-
+ 9 files changed, 26 insertions(+), 20 deletions(-)
+
+commit b45ef691787b102bb251d52727359d365ae942bb
+Author: Adityaakr <08quant@gmail.com>
+Date:   Tue Sep 22 13:12:21 2026 +0530
+
+    Rename Gap to Upside everywhere it is a product name
+    
+    Upside says what the contract buys; Gap needed a sub-line every time. Floor, Earn, Vaults and Roster stay. Identifiers (buy_gap, bestGap, test ids) are unchanged; only copy, the product-name helper, the tests that assert on the word and the README move. An article-aware helper gives 'an Upside' and 'a Floor'.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ README.md                                        |  10 +++++-----
+ apps/web/e2e/devnet.spec.ts                      |  12 ++++++------
+ apps/web/e2e/flow.spec.ts                        |  14 +++++++-------
+ apps/web/e2e/intent-devnet.spec.ts               |   4 ++--
+ apps/web/e2e/screenshots/wallet-modal-1280.png   | Bin 37728 -> 38810 bytes
+ apps/web/e2e/shots.spec.ts                       |   2 +-
+ apps/web/e2e/vault.spec.ts                       |   8 ++++----
+ apps/web/src/app/(app)/ask/page.tsx              |   8 ++++----
+ apps/web/src/app/(app)/markets/[symbol]/page.tsx |   2 +-
+ apps/web/src/app/(app)/positions/page.tsx        |   2 +-
+ apps/web/src/app/(app)/pre-ipo/[symbol]/page.tsx |   8 ++++----
+ apps/web/src/app/(app)/pre-ipo/page.tsx          |   6 +++---
+ apps/web/src/app/(app)/roster/page.tsx           |   8 ++++----
+ apps/web/src/app/(app)/underwrite/page.tsx       |  12 ++++++------
+ apps/web/src/app/(app)/vaults/[address]/page.tsx |   2 +-
+ apps/web/src/app/(marketing)/risk/page.tsx       |   6 +++---
+ apps/web/src/app/api/preipo/route.ts             |   2 +-
+ apps/web/src/components/discover-table.tsx       |   2 +-
+ apps/web/src/components/landing/examples.tsx     |   4 ++--
+ apps/web/src/components/landing/ledgers.tsx      |   4 ++--
+ apps/web/src/components/landing/sections.tsx     |   8 ++++----
+ apps/web/src/components/landing/weekend.tsx      |  12 ++++++------
+ apps/web/src/lib/intent.ts                       |  18 +++++++++---------
+ apps/web/src/lib/model.ts                        |  14 +++++++++-----
+ docs/INTENT.md                                   |   6 +++---
+ 25 files changed, 89 insertions(+), 85 deletions(-)
+
+commit d889e2a67a7107a6c3e55ff4df46cb064dda2cbb
+Author: Adityaakr <08quant@gmail.com>
+Date:   Tue Sep 22 13:02:36 2026 +0530
+
+    Web: drop the PreStocks source footnote; the Earn steps sit behind a How-this-works toggle
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/pre-ipo/page.tsx    |  1 -
+ apps/web/src/app/(app)/underwrite/page.tsx | 13 ++++++++-----
+ apps/web/src/app/globals.css               |  2 ++
+ 3 files changed, 10 insertions(+), 6 deletions(-)
+
+commit 9eedb24c7f5acadc1de6cc337da3b772a5f330a7
+Author: Adityaakr <08quant@gmail.com>
+Date:   Tue Sep 22 12:53:32 2026 +0530
+
+    Web: charts fill the column beside them, the market page's lower rows stack to matching heights, and the wrapper reads in two columns
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/markets/[symbol]/page.tsx | 58 ++++++++++++------------
+ apps/web/src/app/(app)/pre-ipo/[symbol]/page.tsx |  8 ++--
+ apps/web/src/app/globals.css                     | 10 ++++
+ apps/web/src/components/charts.tsx               | 25 +++++++---
+ apps/web/src/components/ui.tsx                   |  4 +-
+ 5 files changed, 65 insertions(+), 40 deletions(-)
+
+commit 31f3ad56b8131602d076759e997faedae4a9cb64
+Author: Adityaakr <08quant@gmail.com>
+Date:   Tue Sep 22 12:45:34 2026 +0530
+
+    Landing: the Solana mark before the word in the hero line
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/app/globals.css                 | 1 +
+ apps/web/src/components/landing/sections.tsx | 2 +-
+ apps/web/src/components/motion.tsx           | 4 +++-
+ 3 files changed, 5 insertions(+), 2 deletions(-)
+
+commit 6ecb3debcf2c51aeee495c9f9badb1b0512f8a62
+Author: Adityaakr <08quant@gmail.com>
+Date:   Tue Sep 22 10:19:46 2026 +0530
+
+    Web: content centred in the main column; Discover terms as a price list with a facts strip; PreStocks desk with a ruled stats strip, borderless token cards, gridded spread rows, matched terms cards, a right-aligned price block, and 'at the mark' for a flat spread
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/pre-ipo/[symbol]/page.tsx | 14 ++++--
+ apps/web/src/app/(app)/pre-ipo/page.tsx          | 25 ++++++----
+ apps/web/src/app/globals.css                     | 60 +++++++++++++++++++++++-
+ apps/web/src/components/discover-table.tsx       | 37 +++++++--------
+ apps/web/src/components/preipo.tsx               |  2 +
+ 5 files changed, 102 insertions(+), 36 deletions(-)
+
+commit 5d01db684bf63b5d9002d7b440d537d1a9845f97
+Author: Adityaakr <08quant@gmail.com>
+Date:   Tue Sep 22 10:00:17 2026 +0530
+
+    Prism memory: ship-run decisions and lessons
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ .prism/project-model.md | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+commit b1eae16d40c8670895c313124beb2e2323e9b93b
+Author: Adityaakr <08quant@gmail.com>
+Date:   Tue Sep 22 09:59:38 2026 +0530
+
+    Services: devnet keeps the next two Fridays on every market's grid
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ packages/services/src/main.ts | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+commit 68872a47d34996809c7fc4d06ff2d4faa73985c7
+Author: Adityaakr <08quant@gmail.com>
+Date:   Tue Sep 22 09:47:49 2026 +0530
+
+    Services: on devnet the treasury quotes beside the vault, so a featured Gap carries both books' depth
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ packages/services/src/main.ts | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+commit c84f75870c64c66c78c5624a9cb49da7d07e45f4
+Author: Adityaakr <08quant@gmail.com>
+Date:   Tue Sep 22 09:46:24 2026 +0530
+
+    Web on a phone: tables keep the deciding columns, stat strips run two per row, vaults become cards, product cards stand still, chips wrap, headers fold
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/markets/[symbol]/page.tsx |  4 +-
+ apps/web/src/app/(app)/pre-ipo/[symbol]/page.tsx |  6 +--
+ apps/web/src/app/(app)/roster/page.tsx           | 14 +++---
+ apps/web/src/app/(app)/underwrite/page.tsx       |  6 +--
+ apps/web/src/app/(app)/vaults/page.tsx           | 12 ++---
+ apps/web/src/app/globals.css                     | 57 ++++++++++++++++++++++--
+ apps/web/src/components/discover-table.tsx       | 18 ++++----
+ apps/web/src/components/landing/ledgers.tsx      |  4 +-
+ apps/web/src/components/landing/sections.tsx     |  6 +--
+ apps/web/src/components/market-list.tsx          | 16 +++----
+ apps/web/src/components/motion.tsx               | 18 +++++++-
+ 11 files changed, 112 insertions(+), 49 deletions(-)
+
+commit e3ed437d878c1214fa7ffb13c6d5d2516b56209b
+Author: Adityaakr <08quant@gmail.com>
+Date:   Tue Sep 22 09:17:11 2026 +0530
+
+    Ask lands on the day it was asked for; devnet books run deep enough for a $200 ticket
+    
+    A weekday, the weekend or a date in the sentence is the horizon whatever the model made of it, and the expiry chosen is the one on that calendar day. On devnet the treasury quotes 250 lots per series instead of 50, and a resident ask is reposted at full size once fills have taken more than half of it, so the size change reaches the book without waiting for a reprice.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/lib/intent.ts    | 64 ++++++++++++++++++++++++++++++++++++++++---
+ packages/quoter/src/quoter.ts |  7 +++--
+ packages/services/src/main.ts |  6 ++--
+ 3 files changed, 69 insertions(+), 8 deletions(-)
+
+commit 6e7f7b97b79ca7beb992c74c891b7ba2e42f61ec
+Author: Akumar <128833380+Adityaakr@users.noreply.github.com>
+Date:   Mon Sep 21 23:41:16 2026 +0530
+
+    Update README.md
+
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 013e4e51966178f1f92bcadc071c6bee3db0cb2e
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 21:16:12 2026 +0530
+
+    Ask: company names, tickers and aliases resolve to listed markets, the sentence is scanned when the model names none, and a slow model call is retried once
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/lib/intent.ts | 75 ++++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 66 insertions(+), 9 deletions(-)
+
+commit 195bff097bef54890a5bd041aa4bd64f73bb9722
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 20:35:56 2026 +0530
+
+    Web: no second confirmation sheet from Privy on the embedded wallet; the ticket is the confirmation
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/components/providers.tsx | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+commit b01d46e0d8f79c61022365e2ccb3556ea3658b8d
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 20:33:13 2026 +0530
+
+    Web: a collapsible sidebar, the Ask button aligned, and the first expiry shown is one with terms on it
+    
+    The landing opened on the nearest allowed expiry even when every quoted series sat at a later one, so it said no live terms while fourteen markets were quoting; a market's expiries are now the ones that carry a resident ask or open contracts, with the allowed grid only when nothing is quoted. The sidebar folds to its marks with a toggle at the bottom, kept per browser. The composer's label had inherited the global .lbl style.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/ask/page.tsx   |  4 +++-
+ apps/web/src/app/globals.css          | 21 ++++++++++++++++----
+ apps/web/src/components/app-shell.tsx | 37 +++++++++++++++++++++++++----------
+ apps/web/src/components/icons.tsx     |  2 ++
+ apps/web/src/lib/roster-data.ts       |  8 +++++++-
+ 5 files changed, 56 insertions(+), 16 deletions(-)
+
+commit 043028c23ede167e0641a22ccf226ce055b32de8
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 20:00:34 2026 +0530
+
+    Web: sign in through Privy, email or a Solana wallet
+    
+    Connect wallet opens Privy's modal: email one-time code, Phantom, Solflare, Backpack, any detected Solana wallet (MetaMask with Solana enabled appears here) and WalletConnect by QR. No social logins. An email login gets an embedded Solana wallet. A wallet-adapter Adapter wraps whatever Privy connected, so useWallet() and the transaction builder are unchanged; a returning session reconnects without opening a login. The classic adapter modal remains only where the burner is switched on for the browser journeys, which now expand More options to reach it.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ .env.example                                     |    2 +
+ Dockerfile.web                                   |    2 +
+ apps/web/e2e/devnet.spec.ts                      |    3 +
+ apps/web/e2e/flow.spec.ts                        |    3 +
+ apps/web/e2e/modal.spec.ts                       |    2 +
+ apps/web/e2e/prestocks-devnet.spec.ts            |    3 +
+ apps/web/e2e/protected-buy.spec.ts               |    5 +-
+ apps/web/e2e/screenshots/wallet-modal-1280.png   |  Bin 36486 -> 37728 bytes
+ apps/web/e2e/screenshots/wallet-modal-390.png    |  Bin 19288 -> 22518 bytes
+ apps/web/e2e/vault.spec.ts                       |    3 +
+ apps/web/package.json                            |   11 +-
+ apps/web/src/app/(app)/buy/page.tsx              |    8 +-
+ apps/web/src/app/(app)/positions/page.tsx        |    6 +-
+ apps/web/src/app/(app)/trade/[term]/page.tsx     |    6 +-
+ apps/web/src/app/(app)/underwrite/page.tsx       |    6 +-
+ apps/web/src/app/(app)/vaults/[address]/page.tsx |    6 +-
+ apps/web/src/components/providers.tsx            |   69 +-
+ apps/web/src/components/wallet-menu.tsx          |    6 +-
+ apps/web/src/lib/connect.ts                      |   32 +
+ apps/web/src/lib/privy-adapter.ts                |  100 +
+ docs/DEPLOY.md                                   |    1 +
+ pnpm-lock.yaml                                   | 7390 +++++++++++++++++++++-
+ pnpm-workspace.yaml                              |    2 +
+ scripts/host-env.sh                              |    1 +
+ 24 files changed, 7430 insertions(+), 237 deletions(-)
+
+commit 3b9355f7101d7d3c9fb99adbacfac4b40677b401
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 18:38:26 2026 +0530
+
+    Services: the vaults answer is read side by side and served from a ten-second cache; journeys take SERVICES_URL
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/devnet.spec.ts           |  4 ++--
+ apps/web/e2e/prestocks-devnet.spec.ts |  2 +-
+ apps/web/e2e/vault.spec.ts            |  4 ++--
+ packages/services/src/main.ts         | 15 ++++++++++-----
+ 4 files changed, 15 insertions(+), 10 deletions(-)
+
+commit 132c14f99ee16e57e44534baa7df89d952afa712
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 18:19:35 2026 +0530
+
+    Web: brand marks in the strip, maker in place of underwriter, no risk section or footer line, an honest reconnecting state instead of fixtures, burner wallet behind a flag
+    
+    Every visible 'underwriter' is now 'maker'. When the services process is unreachable the app renders its empty states with one reconnecting line: no fictional market, positions or reserves, no 'not deployed' copy on a deployed cluster. The burner wallet adapter is added only with NEXT_PUBLIC_BURNER_WALLET=1, so a public deployment's console carries no warning from it. Protected Buy no longer draws NaN coordinates without a mark.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ .env.example                                     |   2 +
+ README.md                                        |   2 +-
+ apps/web/public/brands/jup.ag.png                | Bin 0 -> 3489 bytes
+ apps/web/public/brands/prestocks.com.png         | Bin 0 -> 2236 bytes
+ apps/web/public/brands/pyth.network.png          | Bin 0 -> 2261 bytes
+ apps/web/public/brands/solana.com.png            | Bin 0 -> 5027 bytes
+ apps/web/public/brands/surfpool.run.png          | Bin 0 -> 10380 bytes
+ apps/web/public/brands/tokens.xyz.png            | Bin 0 -> 5802 bytes
+ apps/web/public/brands/xstocks.fi.png            | Bin 0 -> 10403 bytes
+ apps/web/src/app/(app)/buy/page.tsx              |   4 +-
+ apps/web/src/app/(app)/markets/[symbol]/page.tsx |  10 +-
+ apps/web/src/app/(app)/markets/page.tsx          |   3 +-
+ apps/web/src/app/(app)/pre-ipo/[symbol]/page.tsx |   2 +-
+ apps/web/src/app/(app)/roster/page.tsx           |   8 +-
+ apps/web/src/app/(app)/underwrite/page.tsx       |   6 +-
+ apps/web/src/app/(marketing)/page.tsx            |   3 +-
+ apps/web/src/app/globals.css                     |   3 +-
+ apps/web/src/components/discover-table.tsx       |   2 +-
+ apps/web/src/components/landing/ledgers.tsx      |  10 +-
+ apps/web/src/components/landing/sections.tsx     |  54 ++--------
+ apps/web/src/components/providers.tsx            |  12 ++-
+ apps/web/src/components/site-chrome.tsx          |   5 -
+ apps/web/src/lib/model.ts                        |   4 +-
+ apps/web/src/lib/roster-data.ts                  | 127 ++++++-----------------
+ docs/DEPLOY.md                                   |   3 +-
+ 25 files changed, 80 insertions(+), 180 deletions(-)
+
+commit 8ef1e73ed8e0217e94812827088b1ee7cd785311
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 17:55:57 2026 +0530
+
+    Indexer: a fresh store seeds each market's series from a scan and backfills history a page at a time with a persisted cursor
+    
+    A host that starts with an empty store used to list the whole program history and fetch every transaction before writing anything; behind a rate-limited RPC that never completed, so the app saw no series and no asks. Now the first tick seeds the series index from a filtered scan on the public cluster RPC, the events pull writes each page before listing the next, keeps a backfill cursor in the store, backs off after refused reads, and the first tick no longer blocks on the pull or crashes the process when the RPC refuses a read.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ packages/indexer/src/indexer.ts | 81 ++++++++++++++++++++++++++++++++++-------
+ packages/services/src/main.ts   | 26 +++++++++++--
+ 2 files changed, 91 insertions(+), 16 deletions(-)
+
+commit 9a1611b894f0a5ff6b66f890297396fafaf166f8
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 16:40:07 2026 +0530
+
+    Dockerfile.web: copy scripts, the web type check reaches them through the e2e specs
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ Dockerfile.web | 2 ++
+ 1 file changed, 2 insertions(+)
+
+commit fff74c02d96c6fe59e0b9be6d5c9f454309df6b5
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 16:36:53 2026 +0530
+
+    Dockerfile.web: the app on a container host
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ Dockerfile.web | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+commit c38a9275936758071c6068b0216e1c91cb07d345
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 16:33:06 2026 +0530
+
+    Dockerfile.services: no VOLUME instruction; the host mounts /data
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ Dockerfile.services | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 83804c2cdea9c621bb6d41d9a5250d6814203b2e
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 16:21:18 2026 +0530
+
+    Hosting: host-env.sh prints each host's environment from local secrets; trace the fixtures into the serverless build
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/next.config.ts |  2 ++
+ scripts/host-env.sh     | 27 +++++++++++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+
+commit 1426a1a01496e8116aa25133d205143c9c68b49c
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 16:18:46 2026 +0530
+
+    README: drop the risk section and its links
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ README.md | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
+
+commit 8ffb694c20ea998e3e313e4fe51e1a0eac735cb7
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 16:16:55 2026 +0530
+
+    README: centred title, tagline and link row
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ README.md | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+commit 97903c739822d3a7c1a76491d210bca8f4fae7af
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 16:15:09 2026 +0530
+
+    README: the week as a text figure, no program id or cluster name in the prose, test:browser script for the verify column
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ README.md    | 36 +++++++++++++-----------------------
+ package.json |  3 ++-
+ 2 files changed, 15 insertions(+), 24 deletions(-)
+
+commit 854703dfa1ed95d44032b569a97634de5ba95833
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 16:13:55 2026 +0530
+
+    README: links to every source, citation, doc and test the text names; each checked to resolve
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ README.md | 104 ++++++++++++++++++++++++++++++++++++++++----------------------
+ 1 file changed, 68 insertions(+), 36 deletions(-)
+
+commit d27dc99b8df1ad1514cf57af05b5632555234e80
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 16:08:59 2026 +0530
+
+    README: contents, architecture and lifecycle diagrams, the instruction table, data provenance, and a roadmap with the reasoning for its order
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ README.md | 369 +++++++++++++++++++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 307 insertions(+), 62 deletions(-)
+
+commit 48a66df30ad3ce3ab7c53793f0b5ce22c5a8d790
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 16:00:15 2026 +0530
+
+    README: who has named the problem, and why this answer is the best yet, against each earlier approach
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ README.md | 37 ++++++++++++++++++++++++++++++++++---
+ 1 file changed, 34 insertions(+), 3 deletions(-)
+
+commit db3ac6a88a42136b904e86bedf24e21165d36193
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 15:58:31 2026 +0530
+
+    README: the protocol as a reader meets it, with the live table and the deployment stated once
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ README.md | 129 ++++++++++++++++++++++++++++++++++----------------------------
+ 1 file changed, 71 insertions(+), 58 deletions(-)
+
+commit 37dc7a5bffcd134c8833a89bd232c6a5aaf69856
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 15:53:00 2026 +0530
+
+    Nav: the active pill slides between items as one translucent shape; no outline on click
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/app/globals.css          | 13 ++++++++++---
+ apps/web/src/components/app-shell.tsx |  3 +++
+ 2 files changed, 13 insertions(+), 3 deletions(-)
+
+commit 25c277252790d8c6e484a78d4533d82d04d464cd
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 15:49:29 2026 +0530
+
+    Act: backed by n makers, collateral locked
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/trade/[term]/page.tsx | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+commit 25dac770981e89625e55a984b79ad369ed24bdfa
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 15:43:26 2026 +0530
+
+    Act: the quote's notes give way to a contract block: strike, mark, break-even, expiry, what exercising means with the fee, max loss, settlement
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/screenshots/act-1280.png        | Bin 124143 -> 115340 bytes
+ apps/web/public/frames/act.png               | Bin 248695 -> 230523 bytes
+ apps/web/public/frames/trade.png             | Bin 191196 -> 191659 bytes
+ apps/web/public/frames/underwrite.png        | Bin 201669 -> 202792 bytes
+ apps/web/src/app/(app)/trade/[term]/page.tsx |  21 ++++++++++++++++++---
+ 5 files changed, 18 insertions(+), 3 deletions(-)
+
+commit 822f5d72b5f77532c65ea798b3eeae6f1c36644e
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 15:07:44 2026 +0530
+
+    Act: the payoff sets the height, the quote fills it with the buy button pinned and the details scrolling above; the extra cards are gone
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/screenshots/act-1280.png        | Bin 204125 -> 124143 bytes
+ apps/web/public/frames/act.png               | Bin 254014 -> 248695 bytes
+ apps/web/public/frames/trade.png             | Bin 191754 -> 191196 bytes
+ apps/web/public/frames/underwrite.png        | Bin 193381 -> 201669 bytes
+ apps/web/src/app/(app)/trade/[term]/page.tsx |  45 +++++----------------------
+ apps/web/src/app/globals.css                 |  11 +++++--
+ 6 files changed, 17 insertions(+), 39 deletions(-)
+
+commit 685db9d1d74f0bc46c1366d48b25c5719c7d617a
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 15:01:58 2026 +0530
+
+    Act: five prices at expiry in words and what happens next sit under the payoff; the quote stays in view
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/screenshots/act-1280.png        | Bin 165819 -> 204125 bytes
+ apps/web/public/frames/act.png               | Bin 252187 -> 254014 bytes
+ apps/web/public/frames/trade.png             | Bin 194065 -> 191754 bytes
+ apps/web/public/frames/underwrite.png        | Bin 193058 -> 193381 bytes
+ apps/web/src/app/(app)/trade/[term]/page.tsx |  39 ++++++++++++++++++++++-----
+ apps/web/src/app/globals.css                 |   2 ++
+ 6 files changed, 35 insertions(+), 6 deletions(-)
+
+commit b6f857dd43cb472ab1e342bd1ee047ea45f99385
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 14:54:47 2026 +0530
+
+    Two-column layouts size each card to its content instead of stretching the shorter one; the ticket's fee note covers both sides
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/screenshots/act-1280.png        | Bin 165423 -> 165819 bytes
+ apps/web/e2e/screenshots/buy-1280.png        | Bin 218363 -> 242726 bytes
+ apps/web/e2e/screenshots/landing-1280.png    | Bin 1690310 -> 1683087 bytes
+ apps/web/e2e/screenshots/market-1280.png     | Bin 486419 -> 466624 bytes
+ apps/web/e2e/screenshots/positions-1280.png  | Bin 59657 -> 49777 bytes
+ apps/web/e2e/screenshots/pre-ipo-1280.png    | Bin 319996 -> 494079 bytes
+ apps/web/e2e/screenshots/roster-1280.png     | Bin 224981 -> 267287 bytes
+ apps/web/e2e/screenshots/trade-1280.png      | Bin 155152 -> 166003 bytes
+ apps/web/e2e/screenshots/underwrite-1280.png | Bin 362699 -> 369185 bytes
+ apps/web/public/frames/act.png               | Bin 250236 -> 252187 bytes
+ apps/web/public/frames/positions.png         | Bin 205448 -> 78620 bytes
+ apps/web/public/frames/trade.png             | Bin 173305 -> 194065 bytes
+ apps/web/public/frames/underwrite.png        | Bin 197783 -> 193058 bytes
+ apps/web/src/app/(app)/trade/[term]/page.tsx |   2 +-
+ apps/web/src/app/globals.css                 |   2 +-
+ 15 files changed, 2 insertions(+), 2 deletions(-)
+
+commit 6437d2dc79f7d6c598111d2562a12a6710b54ceb
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 14:40:26 2026 +0530
+
+    PreStocks journey: the card footer names the best Floor
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/prestocks-devnet.spec.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit b95028d2b3771f0aecc935499443e19f15d49a03
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 14:39:51 2026 +0530
+
+    PreStocks history: the reference pool is the one where the price is discovered, candles keyed by pool
+    
+    Rank USDC pools by day volume plus a tenth of liquidity, so a deep pool nobody trades in never wins and a book venue with no reported reserve does not beat a deep AMM pool that trades; NEURALINK now charts 51 days from its Meteora pool. Stored candles are keyed by pool address so a change of pool never mixes series. The refresh runs one token every forty-five seconds inside GeckoTerminal's public limit.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/screenshots/pre-ipo-1280.png          | Bin 323477 -> 319996 bytes
+ .../web/e2e/screenshots/pre-ipo-neuralink-1280.png | Bin 296894 -> 381503 bytes
+ packages/registry/src/geckoterminal.ts             |  13 ++++++++++---
+ packages/services/src/main.ts                      |  18 ++++++++++--------
+ 4 files changed, 20 insertions(+), 11 deletions(-)
+
+commit 475b7d671189fdb10019d5a94b6b33f21b1fc5a7
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 14:17:14 2026 +0530
+
+    PreStocks: real trade history from each token's deepest USDC pool, the quoter's volatility measured from it, and the desk says what Roster adds
+    
+    GeckoTerminal's public OHLCV, read one token at a time inside its rate limit and kept in the indexer: the token page charts hourly or daily closes over 24h, 7d, 30d or all, shows 24h and 7d change, liquidity and volume, and names the pool; the desk cards carry a 30 day sparkline and the best Floor; a band at the top states the three things Roster adds with live terms; three action cards on the token page lead to the best Floor, the best Gap and Earn. Pre-IPO volatility comes from the pool's daily closes when a week exists.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ README.md                                        |  2 +-
+ apps/web/src/app/(app)/pre-ipo/[symbol]/page.tsx | 58 ++++++++++++----
+ apps/web/src/app/(app)/pre-ipo/page.tsx          | 54 +++++++++++++--
+ apps/web/src/app/api/preipo/route.ts             | 10 ++-
+ apps/web/src/app/globals.css                     | 20 ++++++
+ apps/web/src/components/preipo.tsx               |  2 +-
+ apps/web/src/lib/model.ts                        |  2 +
+ apps/web/src/lib/roster-data.ts                  |  3 +-
+ apps/web/src/lib/services.ts                     |  4 +-
+ docs/DEVNET.md                                   |  2 +-
+ docs/PRICING.md                                  |  7 +-
+ packages/registry/src/geckoterminal.ts           | 80 ++++++++++++++++++++++
+ packages/registry/src/index.ts                   |  1 +
+ packages/services/src/main.ts                    | 87 +++++++++++++++++++++---
+ 14 files changed, 296 insertions(+), 36 deletions(-)
+
+commit 449e1ed3f55c2027a9a598934a0a12b8ed2f0690
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 14:00:02 2026 +0530
+
+    PreStocks: all eight tokens listed on devnet, the fee read from the real mint, the token page laid out as the issuer's six figures
+    
+    Mainnet inspection of every PreStocks mint (the fee is 100 bps now); six more replicas, markets and escrow proofs on devnet; the desk joins mint facts from mainnet and proofs from the cluster; six figure tiles and company links on the token page; the last good issuer payload is kept so one slow answer never empties the desk.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ README.md                                          |   6 +-
+ apps/web/e2e/prestocks-devnet.spec.ts              |   8 +-
+ apps/web/e2e/screenshots/pre-ipo-1280.png          | Bin 380073 -> 323477 bytes
+ .../web/e2e/screenshots/pre-ipo-neuralink-1280.png | Bin 0 -> 296894 bytes
+ apps/web/src/app/(app)/pre-ipo/[symbol]/page.tsx   |  34 +-
+ apps/web/src/app/(app)/pre-ipo/page.tsx            |   7 +-
+ apps/web/src/app/api/preipo/route.ts               |  10 +-
+ apps/web/src/app/globals.css                       |  11 +-
+ apps/web/src/components/charts.tsx                 |   3 +-
+ apps/web/src/components/landing/sections.tsx       |   2 +-
+ apps/web/src/lib/intent.ts                         |   2 +-
+ docs/BUILD_LOG.md                                  |   2 +
+ docs/DEVNET.md                                     |   4 +-
+ docs/ELIGIBILITY.md                                |  22 +-
+ fixtures/devnet-mints.json                         |  72 +++
+ fixtures/registry/registry.devnet.json             | 444 ++++++++++++++++--
+ fixtures/registry/registry.json                    | 500 ++++++++++++++++++---
+ packages/registry/src/eligibility.ts               |   2 +-
+ packages/registry/src/preipo.ts                    |  15 +
+ scripts/devnet-mints.ts                            |  11 +-
+ scripts/eligibility.ts                             |   5 +-
+ 21 files changed, 1024 insertions(+), 136 deletions(-)
+
+commit ddc7e12fbd2c951d66e6d390346c5482359cbd5e
+Author: Adityaakr <08quant@gmail.com>
+Date:   Mon Sep 21 13:31:49 2026 +0530
+
+    Nav by confidence: PreStocks ahead of Protected Buy, which is marked soon on devnet where a replica has no swap route
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/screenshots/buy-1280.png | Bin 240562 -> 218363 bytes
+ apps/web/public/frames/act.png        | Bin 250735 -> 250236 bytes
+ apps/web/public/frames/positions.png  | Bin 78620 -> 205448 bytes
+ apps/web/public/frames/trade.png      | Bin 192505 -> 173305 bytes
+ apps/web/public/frames/underwrite.png | Bin 362699 -> 197783 bytes
+ apps/web/src/app/(app)/buy/page.tsx   |   6 +++---
+ apps/web/src/app/globals.css          |   3 +++
+ apps/web/src/components/app-shell.tsx |  21 +++++++++++++--------
+ 8 files changed, 19 insertions(+), 11 deletions(-)
+
+commit 4021ae6dd1ba181dba8fdf60f381373c5a1faa93
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 17:14:24 2026 +0530
+
+    Earn: the term is picked from a list of cards, not a native menu
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/devnet.spec.ts                |  4 ++--
+ apps/web/e2e/flow.spec.ts                  |  2 +-
+ apps/web/src/app/(app)/underwrite/page.tsx | 14 ++++++++++----
+ apps/web/src/app/globals.css               |  7 +++++++
+ 4 files changed, 20 insertions(+), 7 deletions(-)
+
+commit 46f3df2bc23f8f7bed91990a3a951d82762b01d3
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 16:39:20 2026 +0530
+
+    Earn: the write panel as one card, the ticket beside its outcome
+    
+    Side as a two-cell switch that says what each pays for; the term with its expiry, live underwriters and fillable size; size and ask as large fields with quick sizes and the best resident ask to match; four outcome figures (you lock, you receive with the return on collateral to expiry, the price if assigned, the worst case); the writer's payoff drawn with strike, break-even and premium kept; four scenarios in words; what happens after as three ruled steps.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/screenshots/underwrite-1280.png | Bin 339604 -> 362699 bytes
+ apps/web/e2e/screenshots/underwrite-390.png  | Bin 1466054 -> 1531810 bytes
+ apps/web/public/frames/act.png               | Bin 249977 -> 250735 bytes
+ apps/web/public/frames/positions.png         | Bin 101743 -> 78620 bytes
+ apps/web/public/frames/trade.png             | Bin 193501 -> 192505 bytes
+ apps/web/public/frames/underwrite.png        | Bin 210293 -> 362699 bytes
+ apps/web/src/app/(app)/underwrite/page.tsx   | 172 +++++++++++++++++----------
+ apps/web/src/app/globals.css                 |  21 ++++
+ 8 files changed, 129 insertions(+), 64 deletions(-)
+
+commit 9634c21ad66fc222136023a2839bc0d1e20a1d02
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 16:34:23 2026 +0530
+
+    The program-and-source footer line leaves every product screen
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/buy/page.tsx              | 1 -
+ apps/web/src/app/(app)/markets/[symbol]/page.tsx | 2 +-
+ apps/web/src/app/(app)/markets/page.tsx          | 1 -
+ apps/web/src/app/(app)/positions/page.tsx        | 1 -
+ apps/web/src/app/(app)/roster/page.tsx           | 1 -
+ apps/web/src/app/(app)/underwrite/page.tsx       | 1 -
+ apps/web/src/components/landing/examples.tsx     | 1 -
+ 7 files changed, 1 insertion(+), 7 deletions(-)
+
+commit 3809699a908172bf21b88f6fef9e6c7586ba513a
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 16:32:42 2026 +0530
+
+    Protected Buy: a market picker, the four outcome figures up front, an annotated payoff and five scenarios in words
+    
+    Only Floors with a resident ask can be chosen, and a walk that cannot fill leaves every dependent figure waiting rather than showing a total beside a not-fillable premium. The fork-only Protected Buy spec skips itself when the services are on devnet.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/protected-buy.spec.ts    |   4 ++-
+ apps/web/e2e/screenshots/buy-1280.png | Bin 170694 -> 240562 bytes
+ apps/web/e2e/screenshots/buy-390.png  | Bin 655742 -> 835572 bytes
+ apps/web/public/frames/buy.png        | Bin 169137 -> 240562 bytes
+ apps/web/public/frames/trade.png      | Bin 192778 -> 193501 bytes
+ apps/web/public/frames/underwrite.png | Bin 209985 -> 210293 bytes
+ apps/web/src/app/(app)/buy/page.tsx   |  53 +++++++++++++++++++++++++---------
+ apps/web/src/app/globals.css          |   6 ++++
+ 8 files changed, 48 insertions(+), 15 deletions(-)
+
+commit e43db1992b0639c16221db61daf1316e07c5a67a
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 16:17:19 2026 +0530
+
+    Roster as the proof page: five protocol figures, every market two-sided, the chosen market as one panel with tabs
+    
+    The strip carries executable depth, markets quoting, live series against the cap, vault premium collected and epochs published with the losing count. Every market shows the best Gap and Floor ask and its vault count. The market panel: header with fillable, open and committed; tabs for terms grouped by expiry with the escrow behind each, underwriters as cards (a vault named for what it is), exercises with signatures, and the market's vaults with their epochs. Waits show as waits, never as zeros.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/screenshots/roster-1280.png | Bin 345957 -> 224981 bytes
+ apps/web/e2e/screenshots/roster-390.png  | Bin 1062174 -> 805028 bytes
+ apps/web/public/frames/roster.png        | Bin 302992 -> 224981 bytes
+ apps/web/public/frames/trade.png         | Bin 192968 -> 192778 bytes
+ apps/web/src/app/(app)/roster/page.tsx   | 379 ++++++++++++++++++-------------
+ apps/web/src/app/globals.css             |  31 +++
+ 6 files changed, 251 insertions(+), 159 deletions(-)
+
+commit c330034a1ca393c5c158bf0ad553b0525652113f
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 16:11:13 2026 +0530
+
+    Loading is the mark turning in the middle of the page
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/screenshots/positions-1280.png | Bin 60310 -> 59657 bytes
+ apps/web/public/frames/act.png              | Bin 250836 -> 249977 bytes
+ apps/web/public/frames/trade.png            | Bin 192342 -> 192968 bytes
+ apps/web/public/frames/underwrite.png       | Bin 214718 -> 209985 bytes
+ apps/web/src/app/globals.css                |   5 +++++
+ apps/web/src/components/states.tsx          |   8 +-------
+ apps/web/src/components/ui.tsx              |  11 ++++++++---
+ 7 files changed, 14 insertions(+), 10 deletions(-)
+
+commit 6e0279c0261718c87f0d478db1e5028aeb6ae9e9
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 16:08:49 2026 +0530
+
+    Earn: trending is one term per market, not three strikes of one name
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/underwrite/page.tsx | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+commit 145bbaf0b3baa176204f6ade066ab8a643d659a2
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 16:03:15 2026 +0530
+
+    Ask answers questions from the live figures, and reads a notional amount as holdings, not premium
+    
+    A question takes a second path: a fact sheet of the product and every market's live figures, an answer of at most 70 words checked number by number, the app's own summary when the check fails. Example questions on the page. "$500 of protection" now sizes by the price.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/ask/page.tsx  | 34 +++++++++++----
+ apps/web/src/app/api/intent/route.ts |  3 +-
+ apps/web/src/app/globals.css         |  2 +
+ apps/web/src/lib/intent.ts           | 81 ++++++++++++++++++++++++++++++++----
+ apps/web/src/lib/use-intent.ts       |  7 +++-
+ docs/INTENT.md                       |  4 ++
+ 6 files changed, 112 insertions(+), 19 deletions(-)
+
+commit 7c57b3d3678c3f76548ec223723a63cf4046d819
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 15:11:59 2026 +0530
+
+    Earn: the write side is named by what it does
+    
+    Nav label Earn, heading "Get paid to take the other side", the buttons that lead there say Earn on the market. The noun underwriter stays where it names who is on the roster.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/devnet.spec.ts                      | 4 ++--
+ apps/web/e2e/flow.spec.ts                        | 4 ++--
+ apps/web/e2e/shots.spec.ts                       | 2 +-
+ apps/web/src/app/(app)/markets/[symbol]/page.tsx | 2 +-
+ apps/web/src/app/(app)/pre-ipo/[symbol]/page.tsx | 2 +-
+ apps/web/src/app/(app)/roster/page.tsx           | 2 +-
+ apps/web/src/app/(app)/underwrite/page.tsx       | 4 ++--
+ apps/web/src/components/app-shell.tsx            | 4 ++--
+ apps/web/src/components/site-chrome.tsx          | 2 +-
+ 9 files changed, 13 insertions(+), 13 deletions(-)
+
+commit e9cdb920ded8c169404584ee7f69866d4d227d67
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 15:06:59 2026 +0530
+
+    PreStocks end to end: the desk with charts, OPENAI and SPACEX live on devnet with vaults, Floors on fee mints, Tessera out
+    
+    Desk: eight tokens from the issuer's API with logos, valuations both ways, supply, fee and verdict, a spread chart centred on the mark, and a token page charting the token price against the issuer's mark with PreStocks' own exit, IPO and deal terms. Devnet: faithful replicas (50 bps, multipliers read from mainnet), markets escrow-proven, quoted both sides, four vaults rolled and quoting; tKalshi unlisted. Tests: a browser journey buying and exercising a Floor on OPENAI with the fee delivered on top; the fork test on the real OPENAI mint covers both sides. Docs, README and the build log updated.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ README.md                                        |  15 ++-
+ apps/web/e2e/prestocks-devnet.spec.ts            |  83 ++++++++++++
+ apps/web/e2e/screenshots/act-1280.png            | Bin 164204 -> 165423 bytes
+ apps/web/e2e/screenshots/act-390.png             | Bin 698404 -> 698921 bytes
+ apps/web/e2e/screenshots/ask-1280.png            | Bin 227417 -> 240057 bytes
+ apps/web/e2e/screenshots/ask-390.png             | Bin 212199 -> 215036 bytes
+ apps/web/e2e/screenshots/ask-empty-1280.png      | Bin 127862 -> 128215 bytes
+ apps/web/e2e/screenshots/buy-1280.png            | Bin 169137 -> 170694 bytes
+ apps/web/e2e/screenshots/buy-390.png             | Bin 653650 -> 655742 bytes
+ apps/web/e2e/screenshots/landing-1280.png        | Bin 1668424 -> 1690310 bytes
+ apps/web/e2e/screenshots/landing-390.png         | Bin 6927962 -> 7008881 bytes
+ apps/web/e2e/screenshots/market-1280.png         | Bin 473122 -> 486419 bytes
+ apps/web/e2e/screenshots/market-390.png          | Bin 1802922 -> 1842450 bytes
+ apps/web/e2e/screenshots/positions-1280.png      | Bin 58727 -> 60310 bytes
+ apps/web/e2e/screenshots/positions-390.png       | Bin 208273 -> 209068 bytes
+ apps/web/e2e/screenshots/pre-ipo-1280.png        | Bin 271212 -> 380073 bytes
+ apps/web/e2e/screenshots/pre-ipo-390.png         | Bin 1533387 -> 1883814 bytes
+ apps/web/e2e/screenshots/pre-ipo-openai-1280.png | Bin 0 -> 309446 bytes
+ apps/web/e2e/screenshots/roster-1280.png         | Bin 302992 -> 345957 bytes
+ apps/web/e2e/screenshots/roster-390.png          | Bin 1235023 -> 1062174 bytes
+ apps/web/e2e/screenshots/trade-1280.png          | Bin 131036 -> 155152 bytes
+ apps/web/e2e/screenshots/trade-390.png           | Bin 459105 -> 537466 bytes
+ apps/web/e2e/screenshots/underwrite-1280.png     | Bin 336078 -> 339604 bytes
+ apps/web/e2e/screenshots/underwrite-390.png      | Bin 1454328 -> 1466054 bytes
+ apps/web/e2e/screenshots/wallet-modal-1280.png   | Bin 43121 -> 36486 bytes
+ apps/web/e2e/screenshots/wallet-modal-390.png    | Bin 19484 -> 19288 bytes
+ apps/web/e2e/shots.spec.ts                       |   2 +-
+ apps/web/public/frames/act.png                   | Bin 250014 -> 250836 bytes
+ apps/web/public/frames/trade.png                 | Bin 193573 -> 192342 bytes
+ apps/web/public/frames/underwrite.png            | Bin 212897 -> 214718 bytes
+ apps/web/src/app/(app)/ask/page.tsx              |   4 +-
+ apps/web/src/app/(app)/markets/[symbol]/page.tsx |   6 +-
+ apps/web/src/app/(app)/positions/page.tsx        |   9 +-
+ apps/web/src/app/(app)/pre-ipo/[symbol]/page.tsx | 113 +++++++++-------
+ apps/web/src/app/(app)/pre-ipo/page.tsx          | 141 ++++++++++++--------
+ apps/web/src/app/(app)/underwrite/page.tsx       |   4 +-
+ apps/web/src/app/api/preipo/route.ts             |  19 +--
+ apps/web/src/app/globals.css                     |  14 ++
+ apps/web/src/components/app-shell.tsx            |   4 +-
+ apps/web/src/components/discover-table.tsx       |   9 +-
+ apps/web/src/components/landing/sections.tsx     |  35 +++--
+ apps/web/src/components/landing/sources.ts       |   3 +-
+ apps/web/src/components/preipo.tsx               |  36 +++++
+ apps/web/src/components/site-chrome.tsx          |   2 +-
+ apps/web/src/lib/model.ts                        |  19 ++-
+ apps/web/src/lib/roster-data.ts                  |   7 +-
+ apps/web/src/lib/services.ts                     |   8 +-
+ docs/BUILD_LOG.md                                |  14 ++
+ docs/DEVNET.md                                   |  10 +-
+ docs/ELIGIBILITY.md                              |   6 +-
+ docs/PRICING.md                                  |  28 +++-
+ fixtures/devnet-mints.json                       |  30 +++--
+ fixtures/registry/registry.devnet.json           | 161 +++++++++++++++++------
+ fixtures/registry/registry.json                  | 106 +--------------
+ packages/quoter/src/quoter.ts                    |   4 +-
+ packages/services/src/main.ts                    |   1 +
+ scripts/devnet-unlist.ts                         |  31 +++++
+ scripts/devnet-vaults.ts                         |  14 +-
+ tests/e2e/p4-first-print.test.ts                 |  68 ++++++++--
+ 59 files changed, 659 insertions(+), 347 deletions(-)
+
+commit fd76819f4b9752f3a1106331113a6b300aa7e81f
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 14:34:46 2026 +0530
+
+    PreStocks: fee-inclusive Floors, the vault residual fix, pre-IPO vol and fee in the price, Tessera out of the registry and services
+    
+    Program: a put on a transfer-fee mint has the holder deliver gross (calculate_inverse_epoch_fee) so exactly raw reaches the settlement vault and every writer is paid to the unit; the create_series guard is gone; auto_exercise does the same. The vault locks what the book credited, not what was sent, so a fee residual never refuses a roll. Tests: a covered-call vault on a 50 bps mint settles to zero locked and rolls; a Floor with three prime-sized writers reconciles.
+    
+    Quoter: the transfer fee is in the theoretical value (a call at K/(1-f) scaled by 1-f; a put on S/(1-f)) and in the vault's intrinsic; a market with no exchange session takes one constant spread instead of the NYSE clock. Services: pre-IPO vol from the marks this process records behind a stated 90 percent floor; the issuer's mark recorded beside the token price with the spread in bps; PreStocks is the only pre-IPO issuer, priced off its token price, never the mark.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ .prism/project-model.md                            |  6 ++
+ docs/03-prestocks-decision.md                      | 72 +++++++++++++++++++++
+ packages/oracle/src/benchmarks.ts                  | 20 +++++-
+ packages/quoter/src/model.ts                       | 37 +++++++++--
+ packages/quoter/src/quoter.ts                      |  4 +-
+ packages/quoter/src/vault-quoter.ts                |  2 +-
+ packages/registry/src/jupiter.ts                   |  2 +-
+ packages/registry/src/preipo.ts                    | 60 +++++++++--------
+ packages/registry/src/registry.ts                  |  2 +-
+ packages/services/src/main.ts                      | 44 ++++++++-----
+ packages/services/src/registry.ts                  | 34 +++++-----
+ .../src/instructions/auto_exercise.rs              | 19 +++++-
+ .../src/instructions/create_series.rs              |  2 -
+ .../roster_finance/src/instructions/exercise.rs    | 16 +++--
+ programs/roster_finance/src/instructions/vault.rs  |  8 ++-
+ programs/roster_finance/tests/common/mod.rs        | 28 +++++++-
+ programs/roster_finance/tests/fee_floor.rs         | 75 ++++++++++++++++++++++
+ programs/roster_finance/tests/vault.rs             | 44 +++++++++++++
+ scripts/devnet-mints.ts                            | 50 +++++++++++----
+ scripts/devnet-registry.ts                         | 17 +++--
+ scripts/eligibility.ts                             | 11 ++--
+ 21 files changed, 448 insertions(+), 105 deletions(-)
+
+commit 00e32636410cbf56a00e476fb35ec47442792bba
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 13:56:01 2026 +0530
+
+    Ask: the explainer folds behind a small How this works
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/ask/page.tsx | 15 +++++++++------
+ apps/web/src/app/globals.css        |  8 +++++++-
+ 2 files changed, 16 insertions(+), 7 deletions(-)
+
+commit c5f5302ff2da9387028a4733cbbdde3337cdd6c1
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 13:55:29 2026 +0530
+
+    Ask: the mark turns while it works and a line says what is happening in plain words
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/ask/page.tsx | 36 +++++++++++++++++++++++++-----------
+ apps/web/src/app/globals.css        |  6 +++++-
+ docs/INTENT.md                      |  2 +-
+ 3 files changed, 31 insertions(+), 13 deletions(-)
+
+commit b89e10c0fcfd371f39e682211b724b0140541699
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 13:52:24 2026 +0530
+
+    Ask as a composer: the Roster mark, example pills with their market's logo, the wait as three steps, and the wording arriving after the ticket
+    
+    Two round trips: resolve returns the ticket with the app's own sentence, phrase returns the model's wording once it passes the number check. The explainer is a ruled list, not three cards. Motion through motion/react, no keyframes.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/public/frames/ask.png       | Bin 227417 -> 240057 bytes
+ apps/web/src/app/(app)/ask/page.tsx  | 121 +++++++++++++++++++++--------------
+ apps/web/src/app/api/intent/route.ts |  22 +++++--
+ apps/web/src/app/globals.css         |  56 +++++++++++-----
+ docs/INTENT.md                       |   2 +-
+ 5 files changed, 132 insertions(+), 69 deletions(-)
+
+commit 05b4a4922196dbb1b4459a7aea2d3c2cd4e8cae4
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 13:31:57 2026 +0530
+
+    Ask: its own page, with what the model read and what the app decided beside the ticket
+    
+    The intent box leaves Markets for /ask, first in the Trade group. Nine example sentences in three groups; the ticket with the payoff chart and a five-price table of the result at expiry with what each means; beside it the parsed intent as the model returned it, its note included, and every decision the resolver made. Markets keeps a one-line way in.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ README.md                                   |   4 +-
+ apps/web/e2e/intent-devnet.spec.ts          |   4 +-
+ apps/web/e2e/screenshots/ask-1280.png       | Bin 0 -> 227417 bytes
+ apps/web/e2e/screenshots/ask-390.png        | Bin 0 -> 212199 bytes
+ apps/web/e2e/screenshots/ask-empty-1280.png | Bin 0 -> 127862 bytes
+ apps/web/public/frames/ask.png              | Bin 0 -> 227417 bytes
+ apps/web/src/app/(app)/ask/page.tsx         | 209 ++++++++++++++++++++++++++++
+ apps/web/src/app/(app)/markets/page.tsx     |   4 +-
+ apps/web/src/app/globals.css                |  32 +++++
+ apps/web/src/components/app-shell.tsx       |   3 +-
+ apps/web/src/components/icons.tsx           |   1 +
+ apps/web/src/components/intent-box.tsx      |  98 -------------
+ apps/web/src/lib/use-intent.ts              |  29 ++++
+ docs/INTENT.md                              |   4 +-
+ 14 files changed, 281 insertions(+), 107 deletions(-)
+
+commit 4466b3cc5aa2727eae6858835aceac31dce58980
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 11:47:02 2026 +0530
+
+    The intent box: a sentence becomes a priced ticket, and the model never touches a number
+    
+    Markets gets a box that turns "protect my 20 NVDAx through earnings" into a term and a size. The model maps the sentence to a small enum through a tool call and never sees the book; the app picks the expiry, the strike and the size with the same walk the Act screen uses; the model then phrases the facts, and any number it writes that is not one of them throws the sentence out for the app's own. Absent without OPENROUTER_API_KEY. The Act and Underwrite screens take the size in the url.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ .env.example                                 |   2 +
+ README.md                                    |   3 +
+ apps/web/e2e/intent-devnet.spec.ts           |  23 +++
+ apps/web/e2e/screenshots/buy-1280.png        | Bin 113673 -> 169137 bytes
+ apps/web/e2e/screenshots/buy-390.png         | Bin 474409 -> 653650 bytes
+ apps/web/e2e/screenshots/intent-1280.png     | Bin 0 -> 116084 bytes
+ apps/web/e2e/screenshots/intent-390.png      | Bin 0 -> 60599 bytes
+ apps/web/e2e/screenshots/pre-ipo-1280.png    | Bin 266302 -> 271212 bytes
+ apps/web/e2e/screenshots/pre-ipo-390.png     | Bin 786417 -> 1533387 bytes
+ apps/web/e2e/screenshots/roster-1280.png     | Bin 283168 -> 302992 bytes
+ apps/web/e2e/screenshots/roster-390.png      | Bin 1158210 -> 1235023 bytes
+ apps/web/e2e/screenshots/underwrite-1280.png | Bin 153561 -> 336078 bytes
+ apps/web/e2e/screenshots/underwrite-390.png  | Bin 564057 -> 1454328 bytes
+ apps/web/public/frames/intent.png            | Bin 0 -> 116084 bytes
+ apps/web/src/app/(app)/markets/page.tsx      |   2 +
+ apps/web/src/app/(app)/trade/[term]/page.tsx |  15 +-
+ apps/web/src/app/(app)/underwrite/page.tsx   |   2 +-
+ apps/web/src/app/api/intent/route.ts         |  23 +++
+ apps/web/src/app/globals.css                 |  16 ++
+ apps/web/src/components/intent-box.tsx       |  98 ++++++++++++
+ apps/web/src/lib/intent.ts                   | 217 +++++++++++++++++++++++++++
+ docs/INTENT.md                               |  35 +++++
+ docs/OPERATOR.md                             |   1 +
+ 23 files changed, 434 insertions(+), 3 deletions(-)
+
+commit 1eaf8e1ba4d66d1b09f63a1c9b355161bec38577
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 09:46:19 2026 +0530
+
+    Roster, Protected Buy and First Print laid out to be read
+    
+    Roster: a figure strip, the markets with logos and their depth drawn, the chosen market named before its terms. Protected Buy: one ticket with the protection as a switch, and a sketch of what the purchase is worth at expiry with and without the floor; sized at the mark until a swap quote arrives, and says so. First Print: one card per token with the issuer's logo where it publishes one, the mark, the token price against it, holders, the fee, the escrow verdict and the market if there is one; listed tokens found through their devnet replica.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/shots.spec.ts              |   2 +-
+ apps/web/public/frames/act.png          | Bin 250796 -> 250014 bytes
+ apps/web/public/frames/buy.png          | Bin 0 -> 169137 bytes
+ apps/web/public/frames/pre-ipo.png      | Bin 0 -> 271212 bytes
+ apps/web/public/frames/roster.png       | Bin 0 -> 302992 bytes
+ apps/web/public/frames/trade.png        | Bin 193547 -> 193573 bytes
+ apps/web/public/frames/underwrite.png   | Bin 336078 -> 212897 bytes
+ apps/web/src/app/(app)/buy/page.tsx     | 152 +++++++++++++++++++++++---------
+ apps/web/src/app/(app)/pre-ipo/page.tsx | 118 ++++++++++++++++---------
+ apps/web/src/app/(app)/roster/page.tsx  |  65 ++++++++------
+ apps/web/src/app/api/preipo/route.ts    |   3 +-
+ apps/web/src/app/globals.css            |  54 +++++++++++-
+ 12 files changed, 284 insertions(+), 110 deletions(-)
+
+commit 0bac6ba49a75c452eef169474762ddfe00b0694f
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 09:37:00 2026 +0530
+
+    Underwrite as a discovery page: trending, best paid, explore tiles and the term list over the write form
+    
+    Every quoted term on every market is a write idea with its premium on collateral to expiry, never annualised. Picking one anywhere lands on the form; a term in the url remounts the form for it.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/public/frames/underwrite.png      | Bin 302751 -> 336078 bytes
+ apps/web/src/app/(app)/underwrite/page.tsx | 142 ++++++++++++++++++++++++++---
+ apps/web/src/app/globals.css               |  36 ++++++++
+ apps/web/src/lib/model.ts                  |  20 ++++
+ apps/web/src/lib/roster-data.ts            |   6 ++
+ 5 files changed, 193 insertions(+), 11 deletions(-)
+
+commit 53d3126d9a27723218e04d98b7659a3bdfa2c93f
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 09:10:44 2026 +0530
+
+    Vaults as a list and a page each, laid out to be read
+    
+    /vaults is a table: filters by kind and asset and a search box over a bar, then
+    one row per vault with what it holds at the mark, what is locked behind live
+    contracts, what it writes, the last epoch's result with its sign, and the next
+    roll. Total deposits sit at the top right. A row is the vault.
+    
+    /vaults/[address] is the vault: the title in two weights, the address, status,
+    market and asset as chips, one paragraph on what it does and what it cannot
+    hedge, four figures (total deposits, free to write, exposure with the count of
+    live series, the last epoch as a result and never a rate), then tabs. Overview
+    is how it is set up and the value of a share at each roll; Positions is every
+    series it holds right now with deposited, sold, open, assigned, premium and the
+    ask resident; Performance is the P&L per share by epoch with the table under
+    it; Risk says what can be lost, what cannot, how the queues work, the mark band
+    and the breakers; Activity is the vault's own events from the indexer with
+    their signatures. The deposit panel stays at the right: the amount in display
+    type with its dollar value and a Max from the wallet's balance, when it enters,
+    the shares it becomes, this epoch's premium so far, the three adverse prices,
+    one button, and the wallet's own shares, queues, claim and withdrawal beneath.
+    
+    Events can now be filtered by any account, which is what the Activity tab reads.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/screenshots/act-1280.png            | Bin 164368 -> 164204 bytes
+ apps/web/e2e/screenshots/act-390.png             | Bin 698004 -> 698404 bytes
+ apps/web/e2e/screenshots/buy-1280.png            | Bin 113558 -> 113673 bytes
+ apps/web/e2e/screenshots/buy-390.png             | Bin 474567 -> 474409 bytes
+ apps/web/e2e/screenshots/landing-1280.png        | Bin 1672583 -> 1668424 bytes
+ apps/web/e2e/screenshots/landing-390.png         | Bin 6944613 -> 6927962 bytes
+ apps/web/e2e/screenshots/market-1280.png         | Bin 473862 -> 473122 bytes
+ apps/web/e2e/screenshots/market-390.png          | Bin 1804311 -> 1802922 bytes
+ apps/web/e2e/screenshots/pre-ipo-1280.png        | Bin 266530 -> 266302 bytes
+ apps/web/e2e/screenshots/roster-1280.png         | Bin 283357 -> 283168 bytes
+ apps/web/e2e/screenshots/roster-390.png          | Bin 1161889 -> 1158210 bytes
+ apps/web/e2e/screenshots/trade-1280.png          | Bin 131305 -> 131036 bytes
+ apps/web/e2e/screenshots/trade-390.png           | Bin 463042 -> 459105 bytes
+ apps/web/e2e/vault.spec.ts                       |  10 +-
+ apps/web/public/frames/act.png                   | Bin 250951 -> 250796 bytes
+ apps/web/public/frames/trade.png                 | Bin 193623 -> 193547 bytes
+ apps/web/src/app/(app)/vaults/[address]/page.tsx | 386 +++++++++++++++++++++++
+ apps/web/src/app/(app)/vaults/page.tsx           | 299 ++++++------------
+ apps/web/src/app/api/events/route.ts             |  16 +
+ apps/web/src/app/globals.css                     |  49 +++
+ apps/web/src/lib/services.ts                     |   3 +-
+ apps/web/src/lib/vaults.ts                       | 102 ++++++
+ packages/services/src/main.ts                    |   2 +-
+ 23 files changed, 660 insertions(+), 207 deletions(-)
+
+commit ae345fab04ed9156a1dd2348a1447939b7094262
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 08:56:36 2026 +0530
+
+    Vault header: the roll block keeps one alignment whether beside or below the title
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/app/globals.css | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit d4e644d0e1a76d26e0b285cfcad93cc61d310a17
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 08:54:36 2026 +0530
+
+    No replica wording in the app
+    
+    The market page loses the badge and the mint line; the Protected Buy desk says
+    there is no swap route on this cluster and nothing more.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/screenshots/buy-1280.png            | Bin 116782 -> 113558 bytes
+ apps/web/e2e/screenshots/buy-390.png             | Bin 486840 -> 474567 bytes
+ apps/web/e2e/screenshots/market-1280.png         | Bin 484244 -> 473862 bytes
+ apps/web/e2e/screenshots/market-390.png          | Bin 1845331 -> 1804311 bytes
+ apps/web/public/frames/trade.png                 | Bin 198584 -> 193623 bytes
+ apps/web/src/app/(app)/buy/page.tsx              |   2 +-
+ apps/web/src/app/(app)/markets/[symbol]/page.tsx |   7 -------
+ 7 files changed, 1 insertion(+), 8 deletions(-)
+
+commit 58f349119f5f079907272c2731b548186c23dbcf
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 08:49:57 2026 +0530
+
+    Vault test: the disclosure appears more than once now
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/vault.spec.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 5f972336d0f82e89c4f1002bb28ceb6909bf3150
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 08:49:07 2026 +0530
+
+    Vault cards laid out to be read: a header with the roll, a figure strip, the epoch and the actions side by side, every epoch full width
+    
+    The old card was one long key-value list with the label column squeezed to a
+    word a line. Now: title and what the vault does, the next roll on the right;
+    four figures (value per share, collateral with how much is locked, the other
+    asset, shares and the cap); this epoch's numbers and the accounts on the left,
+    deposit with the three adverse scenarios and your position on the right; the
+    published epochs across the whole card. Collapses to one column on a phone.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/screenshots/act-1280.png        | Bin 164381 -> 164368 bytes
+ apps/web/e2e/screenshots/act-390.png         | Bin 698046 -> 698004 bytes
+ apps/web/e2e/screenshots/buy-1280.png        | Bin 116824 -> 116782 bytes
+ apps/web/e2e/screenshots/buy-390.png         | Bin 486862 -> 486840 bytes
+ apps/web/e2e/screenshots/landing-1280.png    | Bin 1672491 -> 1672583 bytes
+ apps/web/e2e/screenshots/landing-390.png     | Bin 6937708 -> 6944613 bytes
+ apps/web/e2e/screenshots/market-1280.png     | Bin 484640 -> 484244 bytes
+ apps/web/e2e/screenshots/market-390.png      | Bin 1845500 -> 1845331 bytes
+ apps/web/e2e/screenshots/positions-1280.png  | Bin 58775 -> 58727 bytes
+ apps/web/e2e/screenshots/positions-390.png   | Bin 208284 -> 208273 bytes
+ apps/web/e2e/screenshots/pre-ipo-1280.png    | Bin 266298 -> 266530 bytes
+ apps/web/e2e/screenshots/pre-ipo-390.png     | Bin 786435 -> 786417 bytes
+ apps/web/e2e/screenshots/roster-1280.png     | Bin 283399 -> 283357 bytes
+ apps/web/e2e/screenshots/roster-390.png      | Bin 1161906 -> 1161889 bytes
+ apps/web/e2e/screenshots/trade-1280.png      | Bin 131327 -> 131305 bytes
+ apps/web/e2e/screenshots/trade-390.png       | Bin 463083 -> 463042 bytes
+ apps/web/e2e/screenshots/underwrite-1280.png | Bin 153646 -> 153561 bytes
+ apps/web/e2e/screenshots/underwrite-390.png  | Bin 564073 -> 564057 bytes
+ apps/web/public/frames/trade.png             | Bin 198939 -> 198584 bytes
+ apps/web/src/app/(app)/vaults/page.tsx       | 161 ++++++++++++++++-----------
+ apps/web/src/app/globals.css                 |  27 +++++
+ 21 files changed, 125 insertions(+), 63 deletions(-)
+
+commit 18b4e05c33e6493e3472d23cf1858fb2c2167849
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 08:43:30 2026 +0530
+
+    Sidebar nav: the current screen is a solid ink pill, no inset bar
+    
+    Rounded 6px, ink-2 at rest, surface on hover, ink with paper text when current,
+    icons at full opacity when active; the same pill in the horizontal nav on a
+    phone. Vaults gets its own icon.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/screenshots/act-1280.png        | Bin 170038 -> 164381 bytes
+ apps/web/e2e/screenshots/act-390.png         | Bin 698291 -> 698046 bytes
+ apps/web/e2e/screenshots/buy-1280.png        | Bin 121970 -> 116824 bytes
+ apps/web/e2e/screenshots/buy-390.png         | Bin 486937 -> 486862 bytes
+ apps/web/e2e/screenshots/landing-1280.png    | Bin 1672417 -> 1672491 bytes
+ apps/web/e2e/screenshots/landing-390.png     | Bin 6944959 -> 6937708 bytes
+ apps/web/e2e/screenshots/market-1280.png     | Bin 484217 -> 484640 bytes
+ apps/web/e2e/screenshots/market-390.png      | Bin 1846167 -> 1845500 bytes
+ apps/web/e2e/screenshots/positions-1280.png  | Bin 58549 -> 58775 bytes
+ apps/web/e2e/screenshots/positions-390.png   | Bin 208750 -> 208284 bytes
+ apps/web/e2e/screenshots/pre-ipo-1280.png    | Bin 272289 -> 266298 bytes
+ apps/web/e2e/screenshots/pre-ipo-390.png     | Bin 786609 -> 786435 bytes
+ apps/web/e2e/screenshots/roster-1280.png     | Bin 289277 -> 283399 bytes
+ apps/web/e2e/screenshots/roster-390.png      | Bin 1162041 -> 1161906 bytes
+ apps/web/e2e/screenshots/trade-1280.png      | Bin 137372 -> 131327 bytes
+ apps/web/e2e/screenshots/trade-390.png       | Bin 463236 -> 463083 bytes
+ apps/web/e2e/screenshots/underwrite-1280.png | Bin 160179 -> 153646 bytes
+ apps/web/e2e/screenshots/underwrite-390.png  | Bin 565258 -> 564073 bytes
+ apps/web/public/frames/trade.png             | Bin 198535 -> 198939 bytes
+ apps/web/src/app/globals.css                 |  11 +++++++----
+ apps/web/src/components/app-shell.tsx        |   2 +-
+ 21 files changed, 8 insertions(+), 5 deletions(-)
+
+commit 8fe02e186d0d617b7c356791865a5c61d84fcf55
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 08:38:18 2026 +0530
+
+    Sidebar foot emptied
+    
+    The disclosure lives beside every ticket and on the landing and risk pages;
+    the sidebar now says nothing unless there is no program to sign against.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/screenshots/market-1280.png    | Bin 489875 -> 484217 bytes
+ apps/web/e2e/screenshots/market-390.png     | Bin 1846239 -> 1846167 bytes
+ apps/web/e2e/screenshots/positions-1280.png | Bin 65970 -> 58549 bytes
+ apps/web/public/frames/trade.png            | Bin 198736 -> 198535 bytes
+ apps/web/src/components/app-shell.tsx       |   8 +++++---
+ 5 files changed, 5 insertions(+), 3 deletions(-)
+
+commit 0a56404a8526eeeec5e3d24fb955da23d67ac05a
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 08:36:16 2026 +0530
+
+    No cluster badge anywhere in the app
+    
+    Removed from the sidebar, the topbar crumbs, the wallet menu, the pre-IPO count
+    and the landing footer. The deployed check still gates every transaction.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/screenshots/act-1280.png        | Bin 172704 -> 170038 bytes
+ apps/web/e2e/screenshots/act-390.png         | Bin 706063 -> 698291 bytes
+ apps/web/e2e/screenshots/buy-1280.png        | Bin 125083 -> 121970 bytes
+ apps/web/e2e/screenshots/buy-390.png         | Bin 492175 -> 486937 bytes
+ apps/web/e2e/screenshots/landing-1280.png    | Bin 1669431 -> 1672417 bytes
+ apps/web/e2e/screenshots/landing-390.png     | Bin 6947756 -> 6944959 bytes
+ apps/web/e2e/screenshots/market-1280.png     | Bin 491648 -> 489875 bytes
+ apps/web/e2e/screenshots/market-390.png      | Bin 1846666 -> 1846239 bytes
+ apps/web/e2e/screenshots/positions-1280.png  | Bin 69050 -> 65970 bytes
+ apps/web/e2e/screenshots/positions-390.png   | Bin 213902 -> 208750 bytes
+ apps/web/e2e/screenshots/pre-ipo-1280.png    | Bin 276047 -> 272289 bytes
+ apps/web/e2e/screenshots/pre-ipo-390.png     | Bin 794557 -> 786609 bytes
+ apps/web/e2e/screenshots/roster-1280.png     | Bin 291840 -> 289277 bytes
+ apps/web/e2e/screenshots/roster-390.png      | Bin 1165586 -> 1162041 bytes
+ apps/web/e2e/screenshots/trade-1280.png      | Bin 140374 -> 137372 bytes
+ apps/web/e2e/screenshots/trade-390.png       | Bin 467353 -> 463236 bytes
+ apps/web/e2e/screenshots/underwrite-1280.png | Bin 163270 -> 160179 bytes
+ apps/web/e2e/screenshots/underwrite-390.png  | Bin 571046 -> 565258 bytes
+ apps/web/public/frames/act.png               | Bin 253581 -> 250951 bytes
+ apps/web/public/frames/positions.png         | Bin 105192 -> 101743 bytes
+ apps/web/public/frames/trade.png             | Bin 200718 -> 198736 bytes
+ apps/web/public/frames/underwrite.png        | Bin 305965 -> 302751 bytes
+ apps/web/src/app/(app)/pre-ipo/page.tsx      |   2 +-
+ apps/web/src/app/(marketing)/page.tsx        |   2 +-
+ apps/web/src/components/app-shell.tsx        |  10 ++--------
+ apps/web/src/components/wallet-menu.tsx      |   2 +-
+ 26 files changed, 5 insertions(+), 11 deletions(-)
+
+commit 61469cc77fa1fa88bd8b51c4ccff454ea6ba34a3
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 08:30:57 2026 +0530
+
+    The three-minute walkthrough, click by click
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ docs/DEMO.md | 41 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+
+commit df2aa64b46a16952a5f73972c0106da362500429
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 08:20:38 2026 +0530
+
+    Roster: the vaults epoch by epoch, losses published like any other
+    
+    Premium collected, paid on buybacks, and every rolled epoch of every vault with
+    its sign, on the page that makes the honesty claim.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/screenshots/roster-1280.png | Bin 239061 -> 291840 bytes
+ apps/web/e2e/screenshots/roster-390.png  | Bin 931929 -> 1165586 bytes
+ apps/web/public/frames/trade.png         | Bin 202554 -> 200718 bytes
+ apps/web/src/app/(app)/roster/page.tsx   |  60 ++++++++++++++++++++++++++++++-
+ 4 files changed, 59 insertions(+), 1 deletion(-)
+
+commit c626df4995b2f77f43eaa53e486e624292898254
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 08:18:55 2026 +0530
+
+    README for a stranger: the problem, the solution, the empty-book history, what is live on devnet and how to check it
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ README.md | 125 +++++++++++++++++++++++++++++++++++++++++++-------------------
+ 1 file changed, 87 insertions(+), 38 deletions(-)
+
+commit ec3a55c90303f820938e1a748fcebe1b20619949
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 08:04:52 2026 +0530
+
+    The supply side in the app: vaults page, sell to the vault, a funded bid
+    
+    /vaults: each vault with what it holds in both assets, value per share, the
+    queue and the exact roll it settles at, the cap, this epoch so far, and every
+    epoch's P&L published with its sign. Deposit queues for the roll with three
+    adverse scenarios in real numbers beside the box; the wallet's own shares and
+    queues, a claim once the epoch has rolled, and a withdrawal queued for the roll,
+    paid pro rata in both assets. Disclosed as paid risk, not yield.
+    
+    Positions: every position shows the vault's live bid on its series and a Sell
+    button that takes it, the way out of a winning position without paying the
+    strike. The bid read is no longer keyed on the clock, so a refresh cannot cancel
+    it mid-flight.
+    
+    The vault's bid needs USDC on hand before its first settlement: vault_claim_
+    premium moves what its fills earned into its USDC account, the quoter claims it
+    each tick, and sizes the bid to it. The treasury no longer asks on a side a
+    vault quotes, so the vault is the book there and external writers compete with
+    it rather than with the treasury twice.
+    
+    Verified on devnet in a browser: deposit into the covered-call vault and see it
+    queued for the roll, buy a Gap the vault wrote, sell it back at the vault's bid.
+    26 browser tests, 45 program tests. docs/PRICING.md documents the model, the
+    skew, the session multiplier, the bid and the breakers.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/screenshots/act-1280.png              | Bin 171132 -> 172704 bytes
+ apps/web/e2e/screenshots/act-390.png               | Bin 703325 -> 706063 bytes
+ apps/web/e2e/screenshots/buy-1280.png              | Bin 123886 -> 125083 bytes
+ apps/web/e2e/screenshots/buy-390.png               | Bin 492442 -> 492175 bytes
+ apps/web/e2e/screenshots/landing-1280.png          | Bin 1694338 -> 1669431 bytes
+ apps/web/e2e/screenshots/landing-390.png           | Bin 6979399 -> 6947756 bytes
+ apps/web/e2e/screenshots/market-1280.png           | Bin 450694 -> 491648 bytes
+ apps/web/e2e/screenshots/market-390.png            | Bin 1690151 -> 1846666 bytes
+ apps/web/e2e/screenshots/positions-1280.png        | Bin 67842 -> 69050 bytes
+ apps/web/e2e/screenshots/positions-390.png         | Bin 214720 -> 213902 bytes
+ apps/web/e2e/screenshots/pre-ipo-1280.png          | Bin 274951 -> 276047 bytes
+ apps/web/e2e/screenshots/pre-ipo-390.png           | Bin 795094 -> 794557 bytes
+ apps/web/e2e/screenshots/roster-1280.png           | Bin 234710 -> 239061 bytes
+ apps/web/e2e/screenshots/roster-390.png            | Bin 937389 -> 931929 bytes
+ apps/web/e2e/screenshots/trade-1280.png            | Bin 140619 -> 140374 bytes
+ apps/web/e2e/screenshots/trade-390.png             | Bin 466845 -> 467353 bytes
+ apps/web/e2e/screenshots/underwrite-1280.png       | Bin 161994 -> 163270 bytes
+ apps/web/e2e/screenshots/underwrite-390.png        | Bin 570464 -> 571046 bytes
+ apps/web/e2e/screenshots/wallet-modal-1280.png     | Bin 42320 -> 43121 bytes
+ apps/web/e2e/screenshots/wallet-modal-390.png      | Bin 19627 -> 19484 bytes
+ apps/web/e2e/vault.spec.ts                         |  68 +++++++
+ apps/web/playwright.config.ts                      |   2 +-
+ apps/web/public/frames/act.png                     | Bin 251091 -> 253581 bytes
+ apps/web/public/frames/trade.png                   | Bin 194935 -> 202554 bytes
+ apps/web/public/frames/underwrite.png              | Bin 306672 -> 305965 bytes
+ apps/web/src/app/(app)/positions/page.tsx          |  36 +++-
+ apps/web/src/app/(app)/vaults/page.tsx             | 197 +++++++++++++++++++++
+ .../app/api/vaults/[vault]/bid/[series]/route.ts   |  16 ++
+ .../api/vaults/[vault]/position/[wallet]/route.ts  |  16 ++
+ apps/web/src/app/api/vaults/route.ts               |  14 ++
+ apps/web/src/components/app-shell.tsx              |   3 +-
+ apps/web/src/lib/services.ts                       |  12 ++
+ apps/web/src/lib/tx-server.ts                      |  37 +++-
+ apps/web/src/lib/tx.ts                             |   3 +-
+ docs/PRICING.md                                    |  48 +++++
+ packages/quoter/src/quoter.ts                      |  15 +-
+ packages/quoter/src/vault-quoter.ts                |  35 +++-
+ packages/sdk/src/client.ts                         |   8 +
+ packages/sdk/src/idl/roster_finance.json           | 125 +++++++++++++
+ packages/sdk/src/idl/roster_finance.ts             | 125 +++++++++++++
+ packages/services/src/main.ts                      |   8 +-
+ programs/roster_finance/src/instructions/vault.rs  |  39 ++++
+ programs/roster_finance/src/lib.rs                 |   3 +
+ 43 files changed, 796 insertions(+), 14 deletions(-)
+
+commit 80baa8fed397f7d121109d08a4a719eeedcf9034
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 07:41:07 2026 +0530
+
+    The vault quotes on devnet: daily calendar, two-sided, published rolls
+    
+    Devnet runs a compressed calendar, an expiry every day at 16:00 New York and
+    a vault roll an hour after it, so a week of judging shows a week of epochs.
+    Mainnet keeps Fridays; KEEPER_EXPIRY_WEEKDAYS overrides either.
+    
+    The quoter's vault leg prices every series the vault may write with the
+    utilisation skew (1 + 3u², at the cap it stops and says so), the session
+    multiplier, and a bid at theoretical less a spread, widened by the session and
+    floored at intrinsic, sized to the vault's own unassigned short. Every line
+    carries its inputs. The keeper's vault leg settles the vault's expired series,
+    rolls at the mark once nothing is locked, and claims the treasury's own queue.
+    
+    set_vault_params for caps, spreads, the band and the roll time. The SDK covers
+    every vault instruction and account; /v1/vaults serves each vault with its
+    balances and epoch records, with the bid and a wallet's position by address.
+    
+    On devnet now: three vaults (NVDAx covered call and cash-secured put, tKalshi
+    covered call), rolled once at real marks, the treasury's seed as shares, and
+    the vaults' own asks resident on tomorrow's series.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ fixtures/registry/registry.devnet.json            |   2 +-
+ package.json                                      |   1 +
+ packages/keeper/src/keeper.ts                     |  55 +++++-
+ packages/quoter/src/index.ts                      |   1 +
+ packages/quoter/src/model.ts                      |  46 +++++
+ packages/quoter/src/vault-quoter.ts               | 157 +++++++++++++++
+ packages/sdk/src/client.ts                        | 228 +++++++++++++++++++++-
+ packages/sdk/src/idl/roster_finance.json          | 106 ++++++++++
+ packages/sdk/src/idl/roster_finance.ts            | 106 ++++++++++
+ packages/sdk/src/pda.ts                           |  25 +++
+ packages/services/src/main.ts                     |  75 ++++++-
+ programs/roster_finance/src/instructions/vault.rs |  37 ++++
+ programs/roster_finance/src/lib.rs                |   3 +
+ scripts/devnet-vaults.ts                          |  75 +++++++
+ scripts/list-markets.ts                           |   5 +-
+ 15 files changed, 913 insertions(+), 9 deletions(-)
+
+commit 91ff3b55c1cd27c73c71f4324b11d9387b9af18c
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 04:42:57 2026 +0530
+
+    The Cash-Secured Put vault is the same code: a full epoch, exact to the unit
+    
+    USDC as collateral, 1e6 shares per USDC, ten puts written and four assigned:
+    the vault ends with four tokens and the USDC it kept plus premium, and the
+    depositor withdraws both exactly.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ programs/roster_finance/tests/vault.rs | 50 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+
+commit 3f2d224d5af76b3acf12b9bae3299bb213de570d
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 04:42:02 2026 +0530
+
+    Part 3, the Covered Call vault: one more writer in the same book
+    
+    A vault is a PDA holding pooled collateral that a manager writes for through
+    the book's own functions: it claims a writer slot, deposits into the series
+    vault, posts through the same sorted insert, is evicted by the same rule and
+    settles through the same settle_core as a person. Nothing in the book learned
+    what a vault is. The instructions: init_vault, vault_deposit and
+    vault_request_withdraw (both queue), vault_roll (permissionless once due and
+    once every series has settled back), vault_claim against the epoch's record,
+    vault_quote, vault_cancel_ask, vault_withdraw_unsold, vault_settle,
+    vault_post_bid, sell_to_vault, vault_set_halt.
+    
+    Shares are Token-2022, 1e6 per lot at the first deposit. Each roll writes an
+    EpochRecord with the prices a queued deposit or withdrawal from that epoch
+    settles at, so the roll never iterates depositors and a claim can come whenever.
+    A withdrawal is paid pro rata in both assets the vault holds; the manager's mark
+    at the roll values the second asset only for minting new shares, and must stay
+    within a band of the previous roll's. The epoch's P&L per share is published,
+    negative weeks included.
+    
+    sell_to_vault burns a holder's position tokens against the vault's own
+    unassigned short, at its posted bid, capped at that short and the bid's size;
+    the assignment product does not move, so every other writer's share of what
+    remains is exactly what it was.
+    
+    Six litesvm tests: the share unit at the first roll; a full epoch with premium
+    in, two lots assigned and a withdrawal exact to the unit in both assets; a week
+    that gapped through the strike published as a loss; the vault evicted by 32
+    cheaper asks with its collateral free and nothing lost; a buyback capped at the
+    vault's short followed by another holder's exercise, both series vaults empty to
+    the unit and the vault assigned nothing; a series past the next roll, the
+    per-series cap and a stranger all refused. 44 program tests green.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ packages/sdk/src/idl/roster_finance.json           | 4482 ++++++++++++++++----
+ packages/sdk/src/idl/roster_finance.ts             | 4482 ++++++++++++++++----
+ programs/roster_finance/src/error.rs               |   18 +
+ programs/roster_finance/src/events.rs              |   22 +
+ programs/roster_finance/src/instructions/mod.rs    |    2 +
+ programs/roster_finance/src/instructions/settle.rs |   78 +-
+ programs/roster_finance/src/instructions/shared.rs |   50 +
+ programs/roster_finance/src/instructions/vault.rs  |  728 ++++
+ programs/roster_finance/src/lib.rs                 |   38 +
+ programs/roster_finance/src/state.rs               |  135 +
+ programs/roster_finance/tests/common/mod.rs        |    2 +
+ programs/roster_finance/tests/common/vault.rs      |  276 ++
+ programs/roster_finance/tests/vault.rs             |  271 ++
+ 13 files changed, 8826 insertions(+), 1758 deletions(-)
+
+commit bf18866068e94c33df3b04b182f4263ed4b7fe25
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 04:25:13 2026 +0530
+
+    Part 3 groundwork: the book as pure functions, and the reconciliation
+    
+    No behaviour change. quote, cancel_ask and withdraw_unsold now call into
+    instructions/book.rs (slot claim, deposit credit, sorted insert with eviction,
+    cancel), so the vault's instructions can post through exactly the same code
+    with a PDA as the writer. 38 program tests unchanged and green.
+    
+    docs/RECONCILIATION.md records the Part 3 design: nothing in the ask book is
+    removed; the vault accounts and instructions; sell_to_vault and why the
+    assignment product does not move on a buyback; the pricing inputs and their
+    logging; the epoch state machine; every section 5 edge case mapped to a test.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ CLAUDE.md                                          | 127 +++++++++++++++++++++
+ docs/RECONCILIATION.md                             |  82 +++++++++++++
+ programs/roster_finance/src/instructions/book.rs   |  98 ++++++++++++++++
+ programs/roster_finance/src/instructions/mod.rs    |   1 +
+ programs/roster_finance/src/instructions/writer.rs |  85 ++------------
+ 5 files changed, 319 insertions(+), 74 deletions(-)
+
+commit b4e2a0dd30c5ce0e13db4f129fe5dc67575ee389
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 01:02:51 2026 +0530
+
+    The buy is the first thing on a market page
+    
+    The two cheapest terms were drawn as information and the grid sat below the
+    fold, so a person with funds asked where the buy was. They are now "Buy a Gap"
+    and "Buy a Floor" with a Buy button each, under a heading that says trade now
+    and points at the grid for every other strike.
+    
+    "8 of 4 series live" read as an error after the devnet caps were lowered under
+    the count that already existed; a market over its cap just says how many live.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/modal.spec.ts                       |   2 +-
+ apps/web/e2e/screenshots/market-1280.png         | Bin 424501 -> 450694 bytes
+ apps/web/e2e/screenshots/market-390.png          | Bin 1585760 -> 1690151 bytes
+ apps/web/public/frames/act.png                   | Bin 252410 -> 251091 bytes
+ apps/web/public/frames/trade.png                 | Bin 198106 -> 194935 bytes
+ apps/web/src/app/(app)/markets/[symbol]/page.tsx |   9 +++++----
+ apps/web/src/app/globals.css                     |   7 +++++--
+ 7 files changed, 11 insertions(+), 7 deletions(-)
+
+commit fce02acdd3c9397470927d0ef37e51d5d8b41aef
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 00:37:53 2026 +0530
+
+    The wallet modal was invisible to a person
+    
+    The adapter's modal ships its own stylesheet and nothing imported it, so
+    "Connect wallet" rendered the wallet list as bare elements at the foot of the
+    document. A robot found the button in the DOM and the flow passed; a person saw
+    nothing happen. The stylesheet is imported now for the mechanics (overlay,
+    centring, fade, close) and restyled in the design tokens, and a test asserts
+    what the old one did not: that the modal is inside the viewport and is the
+    topmost element at its centre, at 1280 and at 390.
+    
+    The header also no longer flashes "Fixture, program not deployed" on first
+    paint while /api/cluster is in flight: the build knows its cluster.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/modal.spec.ts                     |  26 +++++++++++++++++++++
+ apps/web/e2e/screenshots/act-1280.png          | Bin 172305 -> 171132 bytes
+ apps/web/e2e/screenshots/act-390.png           | Bin 708621 -> 703325 bytes
+ apps/web/e2e/screenshots/buy-1280.png          | Bin 127432 -> 123886 bytes
+ apps/web/e2e/screenshots/buy-390.png           | Bin 497161 -> 492442 bytes
+ apps/web/e2e/screenshots/landing-1280.png      | Bin 1705652 -> 1694338 bytes
+ apps/web/e2e/screenshots/landing-390.png       | Bin 6990556 -> 6979399 bytes
+ apps/web/e2e/screenshots/market-1280.png       | Bin 405394 -> 424501 bytes
+ apps/web/e2e/screenshots/market-390.png        | Bin 1511293 -> 1585760 bytes
+ apps/web/e2e/screenshots/pre-ipo-1280.png      | Bin 274827 -> 274951 bytes
+ apps/web/e2e/screenshots/roster-1280.png       | Bin 243869 -> 234710 bytes
+ apps/web/e2e/screenshots/roster-390.png        | Bin 1009927 -> 937389 bytes
+ apps/web/e2e/screenshots/trade-1280.png        | Bin 149353 -> 140619 bytes
+ apps/web/e2e/screenshots/trade-390.png         | Bin 482686 -> 466845 bytes
+ apps/web/e2e/screenshots/underwrite-1280.png   | Bin 163137 -> 161994 bytes
+ apps/web/e2e/screenshots/underwrite-390.png    | Bin 573580 -> 570464 bytes
+ apps/web/e2e/screenshots/wallet-modal-1280.png | Bin 0 -> 42320 bytes
+ apps/web/e2e/screenshots/wallet-modal-390.png  | Bin 0 -> 19627 bytes
+ apps/web/playwright.config.ts                  |   2 +-
+ apps/web/public/frames/act.png                 | Bin 255273 -> 252410 bytes
+ apps/web/public/frames/trade.png               | Bin 200811 -> 198106 bytes
+ apps/web/public/frames/underwrite.png          | Bin 307832 -> 306672 bytes
+ apps/web/src/app/globals.css                   |  30 +++++++++++++++++++++++++
+ apps/web/src/app/layout.tsx                    |   2 ++
+ apps/web/src/lib/cluster.tsx                   |   8 ++++++-
+ 25 files changed, 66 insertions(+), 2 deletions(-)
+
+commit afc39b1c895f6cf91a91db394c3ab2cb6df0e03b
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 00:29:37 2026 +0530
+
+    Devnet market names without the replica suffix
+    
+    The badge and the mint line on the market page still say what the token is;
+    the list reads as the product.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ fixtures/registry/registry.devnet.json | 56 +++++++++++++++++-----------------
+ scripts/devnet-registry.ts             |  2 +-
+ 2 files changed, 29 insertions(+), 29 deletions(-)
+
+commit 231d362a13b4fa8b260d1c275e93991930082306
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 00:24:48 2026 +0530
+
+    Logos: the market carries its own, instead of the app looking them up locally
+    
+    The app resolved each logo from the registry file on the machine running it,
+    which is the mainnet one: a devnet replica's mint is not in it, so every market
+    fell back to initials, and a deployment that ships no registry would have done
+    the same on any cluster. The services know which registry they are running, so
+    the issuer's logo, the stock behind the wrapper and the number of wrappers of it
+    now travel with each market; the local lookup stays as the fallback.
+    
+    Also removes an em-dash the replica line had introduced on the market page.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/screenshots/landing-1280.png        | Bin 1698147 -> 1705652 bytes
+ apps/web/e2e/screenshots/landing-390.png         | Bin 6953659 -> 6990556 bytes
+ apps/web/e2e/screenshots/market-1280.png         | Bin 287484 -> 405394 bytes
+ apps/web/e2e/screenshots/market-390.png          | Bin 1123527 -> 1511293 bytes
+ apps/web/e2e/screenshots/pre-ipo-1280.png        | Bin 274644 -> 274827 bytes
+ apps/web/e2e/screenshots/roster-1280.png         | Bin 243661 -> 243869 bytes
+ apps/web/e2e/screenshots/roster-390.png          | Bin 1008009 -> 1009927 bytes
+ apps/web/e2e/screenshots/trade-1280.png          | Bin 145247 -> 149353 bytes
+ apps/web/e2e/screenshots/trade-390.png           | Bin 455624 -> 482686 bytes
+ apps/web/public/frames/trade.png                 | Bin 191754 -> 200811 bytes
+ apps/web/src/app/(app)/markets/[symbol]/page.tsx |   2 +-
+ apps/web/src/lib/roster-data.ts                  |  11 ++++++++---
+ apps/web/src/lib/services.ts                     |   4 ++++
+ packages/services/src/main.ts                    |   8 ++++++--
+ packages/services/src/registry.ts                |  17 ++++++++++++++---
+ 15 files changed, 33 insertions(+), 9 deletions(-)
+
+commit d67c0bc764813aabeea8a3691862370e778d1beb
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 00:13:57 2026 +0530
+
+    Deployable without a file system: keys from the environment, a container, a runbook
+    
+    A host has no .keys directory, so every signing key now arrives as
+    `<ROLE>_SECRET_KEY`, the 64 byte array solana-keygen writes, with the file kept
+    as the laptop's path and a missing key named rather than guessed. The services
+    listen on the port a host hands them, on every interface when it does. The
+    faucet takes its mint authority the same way, and can take the devnet mint list
+    inline too.
+    
+    Dockerfile.services runs the always-on half, and docs/DEPLOY.md says which
+    variable goes where, why the two halves are hosted differently, and what to
+    check once it is up.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ Dockerfile.services                  | 16 ++++++++++++
+ apps/web/src/app/api/faucet/route.ts | 17 ++++++++++++
+ docs/DEPLOY.md                       | 50 ++++++++++++++++++++++++++++++++++++
+ packages/core/src/index.ts           |  1 +
+ packages/core/src/keys.ts            | 30 ++++++++++++++++++++++
+ packages/services/src/main.ts        | 24 +++++++++--------
+ 6 files changed, 128 insertions(+), 10 deletions(-)
+
+commit 751ede6c68a40b9897416bae2b34c0d173392a52
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sun Sep 20 00:11:00 2026 +0530
+
+    The devnet journey runs end to end in a browser
+    
+    The whole thing, with no terminal and no cheatcode: connect a burner, take test
+    funds from the app's own faucet, buy a Gap, buy a Floor, write a Floor,
+    exercise, and see the receipt the indexer read back from the chain. 27 seconds,
+    `--project=devnet`.
+    
+    Three things it exposed. The app's own fresh read after a transaction called
+    getProgramAccounts, which this RPC tier refuses, so a page went on showing
+    pre-transaction state: it now reads the series it already knows by address,
+    which is both cheaper and portable. Protected Buy cannot work where the token
+    has no market to route through, so on devnet the desk says that plainly instead
+    of rendering a failed Jupiter request. And a market whose token is a replica now
+    says so on its page, with a link to the mainnet mint it stands in for and takes
+    its price from.
+    
+    Also: the faucet reports an empty treasury as an empty treasury rather than a
+    simulation error, and docs/DEVNET.md records what is live, what is not, and why.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/devnet.spec.ts                      |  10 +++++++++-
+ apps/web/e2e/screenshots/act-1280.png            | Bin 171748 -> 172305 bytes
+ apps/web/e2e/screenshots/act-390.png             | Bin 704345 -> 708621 bytes
+ apps/web/e2e/screenshots/buy-1280.png            | Bin 145957 -> 127432 bytes
+ apps/web/e2e/screenshots/buy-390.png             | Bin 573722 -> 497161 bytes
+ apps/web/e2e/screenshots/landing-1280.png        | Bin 1717746 -> 1698147 bytes
+ apps/web/e2e/screenshots/landing-390.png         | Bin 7050859 -> 6953659 bytes
+ apps/web/e2e/screenshots/market-1280.png         | Bin 318348 -> 287484 bytes
+ apps/web/e2e/screenshots/market-390.png          | Bin 1193968 -> 1123527 bytes
+ apps/web/e2e/screenshots/positions-1280.png      | Bin 86348 -> 67842 bytes
+ apps/web/e2e/screenshots/positions-390.png       | Bin 271032 -> 214720 bytes
+ apps/web/e2e/screenshots/pre-ipo-1280.png        | Bin 276387 -> 274644 bytes
+ apps/web/e2e/screenshots/pre-ipo-390.png         | Bin 797171 -> 795094 bytes
+ apps/web/e2e/screenshots/roster-1280.png         | Bin 368673 -> 243661 bytes
+ apps/web/e2e/screenshots/roster-390.png          | Bin 1470500 -> 1008009 bytes
+ apps/web/e2e/screenshots/trade-1280.png          | Bin 224780 -> 145247 bytes
+ apps/web/e2e/screenshots/trade-390.png           | Bin 685597 -> 455624 bytes
+ apps/web/e2e/screenshots/underwrite-1280.png     | Bin 177012 -> 163137 bytes
+ apps/web/e2e/screenshots/underwrite-390.png      | Bin 634561 -> 573580 bytes
+ apps/web/public/frames/act.png                   | Bin 254368 -> 255273 bytes
+ apps/web/public/frames/positions.png             | Bin 145087 -> 105192 bytes
+ apps/web/public/frames/trade.png                 | Bin 213046 -> 191754 bytes
+ apps/web/public/frames/underwrite.png            | Bin 304642 -> 307832 bytes
+ apps/web/src/app/(app)/buy/page.tsx              |  10 +++++++---
+ apps/web/src/app/(app)/markets/[symbol]/page.tsx |   7 +++++++
+ apps/web/src/app/api/faucet/route.ts             |   6 ++++++
+ apps/web/src/lib/model.ts                        |   4 +++-
+ apps/web/src/lib/roster-data.ts                  |   3 ++-
+ apps/web/src/lib/services.ts                     |   6 +++++-
+ apps/web/src/lib/tx-server.ts                    |   4 +++-
+ docs/DEVNET.md                                   |  21 +++++++++++++++++++++
+ packages/services/src/main.ts                    |   6 ++++--
+ 32 files changed, 67 insertions(+), 10 deletions(-)
+
+commit 1cdd52bdfbc900fa1f6f11dd08b3636c56fe862d
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 19 19:37:38 2026 +0530
+
+    Devnet, end to end: replicas listed, real marks, faucet, and reads that never scan
+    
+    The program is deployed to devnet and seven replica markets are listed and
+    escrow-proven there, priced from their mainnet counterparts. What it took:
+    
+    - The Tokens API (the key the operator supplied) is now a first-class price
+      source: a real traded price, 24 hour change and holder count per mint, in one
+      batched call, cached a minute. It prices every market on every cluster and is
+      the only thing that can price a replica, which takes the mark of the mainnet
+      mint it stands in for. Pyth stays absent: keyless Hermes is 401 and no
+      sponsored on-chain feed account exists for our feeds.
+    - `getProgramAccounts` is refused by the RPC tier a devnet deployment runs on,
+      and a program-wide scan was always the wrong shape: it grows with the protocol
+      rather than with the market. The indexer now learns each series address from
+      its own SeriesCreated event, and every client reads exactly those accounts.
+      The scan remains the fallback, and a refused scan says so by name.
+    - The browser reads through `/api/rpc`, a reads-only relay, so the provider key
+      never reaches a page; transactions still go through the built-message guard.
+    - A faucet mints a wallet every listed replica, the quote token and enough
+      lamports to sign, in batched transactions, on devnet only and by two checks.
+      The wallet menu offers it, and the burner wallet is offered on devnet too, so
+      the whole journey works with no extension and no terminal.
+    - `pnpm devnet:mints | devnet:registry | devnet:seed`, `list-markets --devnet`,
+      and a devnet browser flow that drives the journey with no cheatcodes.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/devnet.spec.ts             |  95 +++++++
+ apps/web/playwright.config.ts           |   4 +-
+ apps/web/src/app/api/faucet/route.ts    |  97 ++++++++
+ apps/web/src/app/api/rpc/route.ts       |  46 ++++
+ apps/web/src/components/providers.tsx   |  13 +-
+ apps/web/src/components/wallet-menu.tsx |  16 ++
+ fixtures/devnet-mints.json              |  92 +++++++
+ fixtures/registry/registry.devnet.json  | 425 ++++++++++++++++++++++++++++++++
+ package.json                            |   2 +
+ packages/indexer/src/indexer.ts         |   6 +
+ packages/indexer/src/store.ts           |  11 +
+ packages/registry/src/index.ts          |   1 +
+ packages/registry/src/registry.ts       |   7 +
+ packages/registry/src/tokens-xyz.ts     |  81 ++++++
+ packages/sdk/src/client.ts              |  34 ++-
+ packages/services/src/main.ts           |  94 +++++--
+ packages/services/src/registry.ts       |  38 ++-
+ scripts/devnet-lib.ts                   |  42 ++++
+ scripts/devnet-mints.ts                 |  28 ++-
+ scripts/devnet-registry.ts              |  78 ++++++
+ scripts/devnet-seed.ts                  |  33 +++
+ scripts/list-markets.ts                 |  38 ++-
+ 22 files changed, 1224 insertions(+), 57 deletions(-)
+
+commit a5be87e34c24fe2682f1764dd496066634f701a2
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 19 19:03:14 2026 +0530
+
+    Devnet replicas: the mints, and the runbook for a product without a Pyth plan
+    
+    xStocks, Tessera and PreStocks exist on mainnet only, so devnet has nothing
+    real to escrow. `pnpm devnet:mints` creates replicas that reproduce what the
+    program actually handles: Token-2022 at the same decimals, the scaled UI amount
+    at the issuer's live multiplier, pausable, default account state, permanent
+    delegate and a zeroed transfer-hook slot; 9 decimals and a 20 bps transfer fee
+    for the First Print replica; a six-decimal SPL quote mint we can mint, so a
+    faucet can hand out both legs. Idempotent, and it stops with a named request
+    when the deployer holds no SOL.
+    
+    docs/DEVNET.md records what was probed rather than assumed: keyless Hermes is
+    401 on both hosts and no sponsored on-chain feed account exists for the feeds
+    we use, so the product prices off Jupiter's routed price and the issuer quote,
+    takes realised volatility from the marks it records itself, and leaves
+    auto-exercise off where no verifiable on-chain price can be posted. Exercise is
+    American and unaffected; only the convenience is missing.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ docs/DEVNET.md          |  65 ++++++++++++++++++++
+ package.json            |   2 +
+ pnpm-lock.yaml          |   3 +
+ scripts/devnet-mints.ts | 157 ++++++++++++++++++++++++++++++++++++++++++++++++
+ scripts/eligibility.ts  |   2 +
+ 5 files changed, 229 insertions(+)
+
+commit c61dab4fa50eb6600653c2f523f6d244cce134e4
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 19 18:28:32 2026 +0530
+
+    Drop the caption strip under the workflow frames
+    
+    The screenshot says what the caption said.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/screenshots/act-1280.png        | Bin 172743 -> 171748 bytes
+ apps/web/e2e/screenshots/act-390.png         | Bin 710070 -> 704345 bytes
+ apps/web/e2e/screenshots/buy-1280.png        | Bin 146522 -> 145957 bytes
+ apps/web/e2e/screenshots/buy-390.png         | Bin 569025 -> 573722 bytes
+ apps/web/e2e/screenshots/landing-1280.png    | Bin 1720906 -> 1717746 bytes
+ apps/web/e2e/screenshots/landing-390.png     | Bin 7079882 -> 7050859 bytes
+ apps/web/e2e/screenshots/market-1280.png     | Bin 313467 -> 318348 bytes
+ apps/web/e2e/screenshots/market-390.png      | Bin 1169808 -> 1193968 bytes
+ apps/web/e2e/screenshots/positions-1280.png  | Bin 86110 -> 86348 bytes
+ apps/web/e2e/screenshots/positions-390.png   | Bin 271172 -> 271032 bytes
+ apps/web/e2e/screenshots/pre-ipo-1280.png    | Bin 275569 -> 276387 bytes
+ apps/web/e2e/screenshots/roster-1280.png     | Bin 363504 -> 368673 bytes
+ apps/web/e2e/screenshots/roster-390.png      | Bin 1460217 -> 1470500 bytes
+ apps/web/e2e/screenshots/trade-1280.png      | Bin 221856 -> 224780 bytes
+ apps/web/e2e/screenshots/trade-390.png       | Bin 687378 -> 685597 bytes
+ apps/web/e2e/screenshots/underwrite-1280.png | Bin 179003 -> 177012 bytes
+ apps/web/e2e/screenshots/underwrite-390.png  | Bin 635053 -> 634561 bytes
+ apps/web/public/frames/act.png               | Bin 254591 -> 254368 bytes
+ apps/web/public/frames/positions.png         | Bin 145828 -> 145087 bytes
+ apps/web/public/frames/trade.png             | Bin 212503 -> 213046 bytes
+ apps/web/public/frames/underwrite.png        | Bin 308279 -> 304642 bytes
+ apps/web/src/app/globals.css                 |   1 -
+ apps/web/src/components/landing/sections.tsx |   9 ++++-----
+ 23 files changed, 4 insertions(+), 6 deletions(-)
+
+commit 36da4651ed3a7090bfc43946f0c65c25bcd555f7
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 19 18:24:26 2026 +0530
+
+    Payoff card, page alignment, and the throughput a venue with 22 markets needs
+    
+    The design defects from the operator's screenshots: the payoff chart draws
+    every label inside an explicit plot box on a paper chip, clamped to the edges,
+    with the readout flipping above or below the line so it never covers the curve;
+    the Act and Underwrite pages carry their column weighting in classes that
+    collapse on a phone instead of inline styles that beat every media query; the
+    markets table folds its softer columns to fit 1280; the workflow frames are
+    contained, not cropped; the landing examples read the first quoted xStock and
+    name the stock from the registry; the risk table says always, live or not yet
+    instead of internal phase labels.
+    
+    Underneath, the browser flow found that a Friday where a whole grid expires
+    settled at about two cranks a minute. Three bounded fan-outs sharing mapLimit
+    in @roster/core: the services tick prices and cranks four markets at once, the
+    keeper settles four series and four writers at once, and the indexer reads
+    eight transactions at once in slot order. About seventy settles a minute now.
+    Because a crank must never crowd out a person's transaction, the keeper holds
+    one ceiling of six sends in flight across every market. /v1/positions pulls the
+    chain before it answers, so a receipt is there on the first refresh.
+    
+    That work reached every expired series and uncovered a real bug: close_series
+    was refused on every transfer-fee mint, because Token-2022 will not close an
+    account still holding withheld fees, so a First Print series was immortal and
+    its market's live-series cap filled with dead series. close_series now harvests
+    those fees to the mint first, with a fork test that asserts the withheld amount
+    moves to the mint and the rent comes back.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/flow.spec.ts                          |  15 ++++--
+ apps/web/e2e/frames.spec.ts                        |   2 +-
+ apps/web/e2e/protected-buy.spec.ts                 |   4 +-
+ apps/web/e2e/screenshots/act-1280.png              | Bin 173014 -> 172743 bytes
+ apps/web/e2e/screenshots/act-390.png               | Bin 702136 -> 710070 bytes
+ apps/web/e2e/screenshots/buy-1280.png              | Bin 144082 -> 146522 bytes
+ apps/web/e2e/screenshots/buy-390.png               | Bin 624570 -> 569025 bytes
+ apps/web/e2e/screenshots/landing-1280.png          | Bin 1720736 -> 1720906 bytes
+ apps/web/e2e/screenshots/landing-390.png           | Bin 7090718 -> 7079882 bytes
+ apps/web/e2e/screenshots/market-1280.png           | Bin 326731 -> 313467 bytes
+ apps/web/e2e/screenshots/market-390.png            | Bin 1447196 -> 1169808 bytes
+ apps/web/e2e/screenshots/positions-1280.png        | Bin 84367 -> 86110 bytes
+ apps/web/e2e/screenshots/positions-390.png         | Bin 291919 -> 271172 bytes
+ apps/web/e2e/screenshots/pre-ipo-1280.png          | Bin 229874 -> 275569 bytes
+ apps/web/e2e/screenshots/pre-ipo-390.png           | Bin 686192 -> 797171 bytes
+ apps/web/e2e/screenshots/roster-1280.png           | Bin 355344 -> 363504 bytes
+ apps/web/e2e/screenshots/roster-390.png            | Bin 1558017 -> 1460217 bytes
+ apps/web/e2e/screenshots/trade-1280.png            | Bin 227149 -> 221856 bytes
+ apps/web/e2e/screenshots/trade-390.png             | Bin 732436 -> 687378 bytes
+ apps/web/e2e/screenshots/underwrite-1280.png       | Bin 177944 -> 179003 bytes
+ apps/web/e2e/screenshots/underwrite-390.png        | Bin 782842 -> 635053 bytes
+ apps/web/e2e/shots.spec.ts                         |   2 +-
+ apps/web/public/frames/act.png                     | Bin 255619 -> 254591 bytes
+ apps/web/public/frames/positions.png               | Bin 142546 -> 145828 bytes
+ apps/web/public/frames/trade.png                   | Bin 215183 -> 212503 bytes
+ apps/web/public/frames/underwrite.png              | Bin 313026 -> 308279 bytes
+ apps/web/src/app/(app)/markets/[symbol]/page.tsx   |   6 +--
+ apps/web/src/app/(app)/pre-ipo/[symbol]/page.tsx   |   2 +-
+ apps/web/src/app/(app)/roster/page.tsx             |   2 +-
+ apps/web/src/app/(app)/trade/[term]/page.tsx       |   2 +-
+ apps/web/src/app/(app)/underwrite/page.tsx         |   2 +-
+ apps/web/src/app/(marketing)/page.tsx              |   2 +-
+ apps/web/src/app/globals.css                       |  43 +++++++++++++--
+ apps/web/src/components/landing/examples.tsx       |  45 +++++++++-------
+ apps/web/src/components/landing/sections.tsx       |  27 +++++-----
+ apps/web/src/components/market-list.tsx            |  18 +++----
+ apps/web/src/components/payoff-chart.tsx           |  59 +++++++++++++--------
+ apps/web/src/lib/roster-data.ts                    |   8 ++-
+ docs/BUILD_LOG.md                                  |  18 +++++++
+ docs/OPERATOR.md                                   |   2 +-
+ packages/core/src/concurrency.ts                   |  31 +++++++++++
+ packages/core/src/index.ts                         |   1 +
+ packages/indexer/src/indexer.ts                    |  19 +++++--
+ packages/keeper/src/keeper.ts                      |  28 ++++++----
+ packages/sdk/src/idl/roster_finance.json           |   6 ++-
+ packages/sdk/src/idl/roster_finance.ts             |   6 ++-
+ packages/services/src/main.ts                      |  46 ++++++++++------
+ programs/roster_finance/src/instructions/settle.rs |  20 ++++++-
+ scripts/anchor-deploy.sh                           |   9 +++-
+ scripts/fork-lib.ts                                |   6 +++
+ tests/e2e/p0-foundation.test.ts                    |   9 ++++
+ tests/e2e/p4-first-print.test.ts                   |  37 ++++++++++++-
+ 52 files changed, 355 insertions(+), 122 deletions(-)
+
+commit feee6dc722a96d7fb18c9f300787fd4fdf87f018
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 19 13:31:00 2026 +0530
+
+    Favicon drawn from the wordmark's own mark
+    
+    icon.svg (light and dark) plus a 16/32/48 favicon.ico generated from the
+    same geometry as .wordmark i in globals.css.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/app/favicon.ico | Bin 25931 -> 649 bytes
+ apps/web/src/app/icon.svg    |  10 ++++++++++
+ 2 files changed, 10 insertions(+)
+
+commit ffdde018464b17cb3d3c2adc8d3f77e9e92e3c40
+Author: Adityaakr <08quant@gmail.com>
+Date:   Sat Sep 19 13:26:45 2026 +0530
+
+    Routed price fallback when an issuer quote endpoint is down
+    
+    Jupiter's price API stands in for sizing the grid and for the display
+    mark when xStocks times out or an Ondo wrapper publishes no quote; the
+    source is named in the app.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/markets/[symbol]/page.tsx |  2 +-
+ apps/web/src/lib/model.ts                        |  2 +-
+ apps/web/src/lib/roster-data.ts                  |  2 +-
+ apps/web/src/lib/services.ts                     |  2 +-
+ packages/registry/src/jupiter.ts                 | 14 ++++++++++++++
+ packages/services/src/main.ts                    | 13 ++++++++++---
+ packages/services/src/registry.ts                |  4 ++--
+ scripts/list-markets.ts                          | 14 ++++++++------
+ 8 files changed, 38 insertions(+), 15 deletions(-)
+
+commit 42e5a540e3d75f7fef6b2cdabe4babcf54fbf921
+Author: Adityaakr <08quant@gmail.com>
+Date:   Fri Sep 18 00:26:23 2026 +0530
+
+    Hermes: use every feed the key's grant covers, ask per feed when a batch is refused
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ packages/oracle/src/hermes.ts | 55 ++++++++++++++++++++++++++++++++++++-------
+ packages/services/src/main.ts | 23 ++++++++++++------
+ 2 files changed, 63 insertions(+), 15 deletions(-)
+
+commit e47d8c8d5b77c1eb7eb6759adf59b0857cbe2abc
+Author: Adityaakr <08quant@gmail.com>
+Date:   Fri Sep 18 00:10:09 2026 +0530
+
+    Pyth key wiring and every wrapper of a stock
+    
+    Realised vol from the keyed history API; Hermes entitlement errors
+    surfaced as the blocker; Jupiter-tagged wrapper discovery with
+    DefaultAccountState in the eligibility check; Ondo wrappers proven on the
+    fork and listed at Tier 3; wrapper comparison panel and issuer filter.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/screenshots/act-1280.png            | Bin 172099 -> 173014 bytes
+ apps/web/e2e/screenshots/act-390.png             | Bin 702628 -> 702136 bytes
+ apps/web/e2e/screenshots/buy-1280.png            | Bin 134403 -> 144082 bytes
+ apps/web/e2e/screenshots/buy-390.png             | Bin 529084 -> 624570 bytes
+ apps/web/e2e/screenshots/landing-1280.png        | Bin 1709681 -> 1720736 bytes
+ apps/web/e2e/screenshots/landing-390.png         | Bin 7047877 -> 7090718 bytes
+ apps/web/e2e/screenshots/market-1280.png         | Bin 261459 -> 326731 bytes
+ apps/web/e2e/screenshots/market-390.png          | Bin 1201774 -> 1447196 bytes
+ apps/web/e2e/screenshots/positions-1280.png      | Bin 74256 -> 84367 bytes
+ apps/web/e2e/screenshots/positions-390.png       | Bin 238240 -> 291919 bytes
+ apps/web/e2e/screenshots/pre-ipo-1280.png        | Bin 276281 -> 229874 bytes
+ apps/web/e2e/screenshots/pre-ipo-390.png         | Bin 796805 -> 686192 bytes
+ apps/web/e2e/screenshots/roster-1280.png         | Bin 326725 -> 355344 bytes
+ apps/web/e2e/screenshots/roster-390.png          | Bin 1318187 -> 1558017 bytes
+ apps/web/e2e/screenshots/trade-1280.png          | Bin 203067 -> 227149 bytes
+ apps/web/e2e/screenshots/trade-390.png           | Bin 626125 -> 732436 bytes
+ apps/web/e2e/screenshots/underwrite-1280.png     | Bin 168871 -> 177944 bytes
+ apps/web/e2e/screenshots/underwrite-390.png      | Bin 739136 -> 782842 bytes
+ apps/web/public/frames/act.png                   | Bin 255505 -> 255619 bytes
+ apps/web/public/frames/positions.png             | Bin 119249 -> 142546 bytes
+ apps/web/public/frames/trade.png                 | Bin 210872 -> 215183 bytes
+ apps/web/public/frames/underwrite.png            | Bin 313312 -> 313026 bytes
+ apps/web/src/app/(app)/markets/[symbol]/page.tsx |  41 +-
+ apps/web/src/app/(app)/pre-ipo/[symbol]/page.tsx |   2 +-
+ apps/web/src/app/api/wrappers/route.ts           |  30 +
+ apps/web/src/app/globals.css                     |   2 +
+ apps/web/src/components/market-list.tsx          |  14 +-
+ apps/web/src/components/ui.tsx                   |   4 +-
+ apps/web/src/lib/model.ts                        |   3 +
+ apps/web/src/lib/roster-data.ts                  |  10 +-
+ apps/web/src/lib/services.ts                     |   2 +-
+ docs/BUILD_LOG.md                                |  10 +
+ docs/ELIGIBILITY.md                              |  13 +-
+ docs/OPERATOR.md                                 |   1 +
+ fixtures/registry/registry.json                  | 697 ++++++++++++++++++++++-
+ packages/oracle/src/benchmarks.ts                |  23 +-
+ packages/oracle/src/hermes.ts                    |   2 +-
+ packages/registry/src/eligibility.ts             |   9 +-
+ packages/registry/src/index.ts                   |   1 +
+ packages/registry/src/jupiter.ts                 |  36 ++
+ packages/registry/src/registry.ts                |   4 +-
+ packages/services/src/main.ts                    |   6 +-
+ packages/services/src/registry.ts                |  13 +-
+ scripts/eligibility.ts                           |  17 +-
+ scripts/list-markets.ts                          |   2 +-
+ 45 files changed, 902 insertions(+), 40 deletions(-)
+
+commit 561610eea1a312be1df7e87b967a58978bf08ca6
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 23:41:38 2026 +0530
+
+    Design pass: market pages with charts, list with sparklines, cleaner landing panels
+    
+    Markets list and market page, pre-IPO token page, recorded mark history
+    served by the services, badges restyled, tiers and proof sections
+    rebuilt, quadrant redrawn with a legend.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/flow.spec.ts                        |   9 +-
+ apps/web/e2e/frames.spec.ts                      |   2 +-
+ apps/web/e2e/screenshots/act-1280.png            | Bin 169338 -> 172099 bytes
+ apps/web/e2e/screenshots/act-390.png             | Bin 694855 -> 702628 bytes
+ apps/web/e2e/screenshots/buy-1280.png            | Bin 132428 -> 134403 bytes
+ apps/web/e2e/screenshots/buy-390.png             | Bin 534271 -> 529084 bytes
+ apps/web/e2e/screenshots/landing-1280.png        | Bin 1697430 -> 1709681 bytes
+ apps/web/e2e/screenshots/landing-390.png         | Bin 7086774 -> 7047877 bytes
+ apps/web/e2e/screenshots/market-1280.png         | Bin 0 -> 261459 bytes
+ apps/web/e2e/screenshots/market-390.png          | Bin 0 -> 1201774 bytes
+ apps/web/e2e/screenshots/positions-1280.png      | Bin 72887 -> 74256 bytes
+ apps/web/e2e/screenshots/positions-390.png       | Bin 235233 -> 238240 bytes
+ apps/web/e2e/screenshots/pre-ipo-1280.png        | Bin 270482 -> 276281 bytes
+ apps/web/e2e/screenshots/pre-ipo-390.png         | Bin 788241 -> 796805 bytes
+ apps/web/e2e/screenshots/roster-1280.png         | Bin 302441 -> 326725 bytes
+ apps/web/e2e/screenshots/roster-390.png          | Bin 1258486 -> 1318187 bytes
+ apps/web/e2e/screenshots/trade-1280.png          | Bin 252421 -> 203067 bytes
+ apps/web/e2e/screenshots/trade-390.png           | Bin 823736 -> 626125 bytes
+ apps/web/e2e/screenshots/underwrite-1280.png     | Bin 167514 -> 168871 bytes
+ apps/web/e2e/screenshots/underwrite-390.png      | Bin 732753 -> 739136 bytes
+ apps/web/e2e/shots.spec.ts                       |   3 +-
+ apps/web/public/frames/act.png                   | Bin 251895 -> 255505 bytes
+ apps/web/public/frames/positions.png             | Bin 118189 -> 119249 bytes
+ apps/web/public/frames/trade.png                 | Bin 215683 -> 210872 bytes
+ apps/web/public/frames/underwrite.png            | Bin 311657 -> 313312 bytes
+ apps/web/src/app/(app)/markets/[symbol]/page.tsx | 187 +++++++++++++++++++++++
+ apps/web/src/app/(app)/markets/page.tsx          |  36 +++++
+ apps/web/src/app/(app)/positions/page.tsx        |   4 +-
+ apps/web/src/app/(app)/pre-ipo/[symbol]/page.tsx | 118 ++++++++++++++
+ apps/web/src/app/(app)/pre-ipo/page.tsx          |  10 +-
+ apps/web/src/app/(app)/trade/[term]/page.tsx     |   4 +-
+ apps/web/src/app/(app)/trade/page.tsx            |  65 +-------
+ apps/web/src/app/api/prices/[mint]/route.ts      |  18 +++
+ apps/web/src/app/globals.css                     |  85 ++++++++++-
+ apps/web/src/components/app-shell.tsx            |  10 +-
+ apps/web/src/components/charts.tsx               | 102 +++++++++++++
+ apps/web/src/components/landing/difference.tsx   |  92 ++++++-----
+ apps/web/src/components/landing/ledgers.tsx      | 134 ++++++++--------
+ apps/web/src/components/landing/sections.tsx     |  30 ++--
+ apps/web/src/components/market-list.tsx          |  68 ++++++---
+ apps/web/src/components/site-chrome.tsx          |   4 +-
+ apps/web/src/lib/model.ts                        |   6 +
+ apps/web/src/lib/roster-data.ts                  |  10 +-
+ apps/web/src/lib/services.ts                     |   6 +-
+ docs/BUILD_LOG.md                                |   8 +
+ packages/services/src/main.ts                    |  20 ++-
+ 46 files changed, 806 insertions(+), 225 deletions(-)
+
+commit 3e36dbad0c14bef7779ba2f3079b983bc49a273f
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 22:55:42 2026 +0530
+
+    Feedback round 2: writer cap, product-move guard, exact rescale division
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ docs/01-architecture.md                            |   2 +-
+ docs/BUILD_LOG.md                                  |   8 +
+ .../src/instructions/auto_exercise.rs              |   1 +
+ .../src/instructions/create_market.rs              |   1 +
+ .../roster_finance/src/instructions/exercise.rs    |   2 +
+ .../src/instructions/update_market.rs              |   2 +-
+ programs/roster_finance/src/math.rs                | 191 ++++++++++++++++++++-
+ programs/roster_finance/src/state.rs               |   3 +
+ programs/roster_finance/tests/qa_boundary.rs       |   8 +-
+ tests/e2e/p1-fork-lifecycle.test.ts                |   6 +
+ 10 files changed, 214 insertions(+), 10 deletions(-)
+
+commit b2eb004b56f95e327fe889f541abe42285b5ba79
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 22:31:19 2026 +0530
+
+    Relay only messages the app built
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/lib/tx-server.ts | 37 +++++++++++++++++++++++++++++++------
+ docs/OPERATOR.md              |  1 +
+ 2 files changed, 32 insertions(+), 6 deletions(-)
+
+commit 20ab00f493a6bb74306cb6bc1e3fc58f53f16a2a
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 22:28:06 2026 +0530
+
+    Feedback round 1: assignment rounding, relay gate, keeper fee, caps, scripts
+    
+    P rounds up and settle pays min(owed, vault) so writers are never over-
+    assigned and the last settler always settles; /api/tx/send relays only
+    program transactions; geo header is one configured header; keeper fee paid
+    only to the registered keeper; series creation on Tier 1 and 2 limited to
+    the authority and the quoter; Tier 2 pre-creates the next expiry; quoter
+    verifies funding before cancelling and pulls asks on breakers; positions
+    lookups chunked; program keypair untracked; shell env loading made safe.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ .gitignore                                         |   1 +
+ apps/web/e2e/screenshots/act-1280.png              | Bin 171311 -> 169338 bytes
+ apps/web/e2e/screenshots/act-390.png               | Bin 702246 -> 694855 bytes
+ apps/web/e2e/screenshots/buy-1280.png              | Bin 133062 -> 132428 bytes
+ apps/web/e2e/screenshots/buy-390.png               | Bin 528102 -> 534271 bytes
+ apps/web/e2e/screenshots/landing-1280.png          | Bin 1697300 -> 1697430 bytes
+ apps/web/e2e/screenshots/landing-390.png           | Bin 7091713 -> 7086774 bytes
+ apps/web/e2e/screenshots/pre-ipo-1280.png          | Bin 269931 -> 270482 bytes
+ apps/web/e2e/screenshots/roster-1280.png           | Bin 256484 -> 302441 bytes
+ apps/web/e2e/screenshots/roster-390.png            | Bin 1077088 -> 1258486 bytes
+ apps/web/e2e/screenshots/trade-1280.png            | Bin 244573 -> 252421 bytes
+ apps/web/e2e/screenshots/trade-390.png             | Bin 825656 -> 823736 bytes
+ apps/web/e2e/screenshots/underwrite-1280.png       | Bin 166652 -> 167514 bytes
+ apps/web/e2e/screenshots/underwrite-390.png        | Bin 732761 -> 732753 bytes
+ apps/web/next.config.ts                            |   3 +-
+ apps/web/public/frames/act.png                     | Bin 253138 -> 251895 bytes
+ apps/web/public/frames/trade.png                   | Bin 212493 -> 215683 bytes
+ apps/web/public/frames/underwrite.png              | Bin 309008 -> 311657 bytes
+ apps/web/src/app/(app)/positions/page.tsx          |   6 +-
+ apps/web/src/app/api/swap-quote/route.ts           |  11 +-
+ apps/web/src/app/api/tx/build/route.ts             |   6 +-
+ apps/web/src/app/api/tx/send/route.ts              |   2 +-
+ apps/web/src/lib/model.ts                          |   2 +
+ apps/web/src/lib/roster-data.ts                    |   2 +
+ apps/web/src/lib/services.ts                       |   2 +-
+ apps/web/src/lib/tx-server.ts                      | 106 ++++++++++++++-----
+ apps/web/src/proxy.ts                              |   8 +-
+ docs/01-architecture.md                            |   2 +-
+ docs/BUILD_LOG.md                                  |  14 +++
+ docs/ELIGIBILITY.md                                |   2 +-
+ docs/SEEDING.md                                    |  13 +--
+ fixtures/registry/registry.json                    |  30 +++---
+ packages/indexer/src/indexer.ts                    |  17 +++-
+ packages/quoter/src/quoter.ts                      |  83 ++++++++++-----
+ packages/sdk/src/client.ts                         |  15 ++-
+ packages/sdk/src/idl/roster_finance.json           |  16 ++-
+ packages/sdk/src/idl/roster_finance.ts             |  16 ++-
+ packages/services/src/main.ts                      |  40 ++++++--
+ packages/services/src/registry.ts                  |   9 +-
+ .../roster_finance/roster_finance-keypair.json     |   1 -
+ programs/roster_finance/src/instructions/admin.rs  |   4 +-
+ .../src/instructions/auto_exercise.rs              |   4 +-
+ .../src/instructions/create_market.rs              |   3 +-
+ .../src/instructions/create_series.rs              |   4 +
+ programs/roster_finance/src/instructions/settle.rs |  10 +-
+ programs/roster_finance/src/math.rs                | 113 +++++++++++++++++++--
+ programs/roster_finance/src/state.rs               |   8 +-
+ programs/roster_finance/tests/common/mod.rs        |   8 +-
+ programs/roster_finance/tests/p1b.rs               |  18 +++-
+ programs/roster_finance/tests/qa_boundary.rs       |  48 +++++++++
+ scripts/anchor-deploy.sh                           |  11 +-
+ scripts/fork.sh                                    |   7 +-
+ scripts/list-markets.ts                            |  12 ++-
+ tests/e2e/market.ts                                |   3 +
+ 54 files changed, 527 insertions(+), 133 deletions(-)
+
+commit b88b83b63f8f625b21947d4b1a658e3a3596a3f0
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 22:02:03 2026 +0530
+
+    Lint clean: type-only imports, escaped JSX text, no sync setState in effects
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/app/(app)/buy/page.tsx           | 4 ++--
+ apps/web/src/app/(app)/positions/page.tsx     | 2 +-
+ apps/web/src/app/(app)/pre-ipo/page.tsx       | 2 +-
+ apps/web/src/app/(app)/roster/page.tsx        | 4 +---
+ apps/web/src/app/(app)/trade/[term]/page.tsx  | 2 +-
+ apps/web/src/app/(marketing)/fees/page.tsx    | 6 +++---
+ apps/web/src/app/(marketing)/privacy/page.tsx | 8 ++++----
+ apps/web/src/app/(marketing)/risk/page.tsx    | 8 ++++----
+ apps/web/src/components/tx-status.tsx         | 2 +-
+ apps/web/src/lib/use-positions.ts             | 6 +++++-
+ packages/indexer/src/indexer.ts               | 6 ++++--
+ packages/keeper/src/keeper.ts                 | 5 +++--
+ packages/oracle/src/multiplier.ts             | 2 +-
+ packages/quoter/src/quoter.ts                 | 3 ++-
+ packages/registry/src/eligibility.ts          | 3 ++-
+ tests/e2e/market.ts                           | 2 +-
+ tests/e2e/p0-foundation.test.ts               | 2 +-
+ tests/e2e/p2-services.test.ts                 | 2 +-
+ 18 files changed, 38 insertions(+), 31 deletions(-)
+
+commit efeb50ea44a502c52d84a1314564a3099e928e73
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 21:59:57 2026 +0530
+
+    Update the prism project model
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ .prism/project-model.md | 35 +++++++++++++++++++++++------------
+ 1 file changed, 23 insertions(+), 12 deletions(-)
+
+commit 3c96f521ad1a35795bb80f6eb4fb50331fb91bd0
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 21:59:21 2026 +0530
+
+    Runbook pause semantics from the code; QUOTER_LOTS_PER_SERIES
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ docs/UPGRADE.md               | 2 +-
+ packages/services/src/main.ts | 3 ++-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+commit 51a1e926e99b91bb67708232a5e51b1286b1afe0
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 21:58:46 2026 +0530
+
+    P5 stop documents: seeding proposal and upgrade runbook
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ docs/SEEDING.md | 38 ++++++++++++++++++++++++++++++++++++++
+ docs/UPGRADE.md | 24 ++++++++++++++++++++++++
+ 2 files changed, 62 insertions(+)
+
+commit 40563d04366446018b5388fd9b383f7454890f65
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 21:56:29 2026 +0530
+
+    M8: README with the verifiable "what is live" table
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ README.md    | 57 ++++++++++++++++++++++++++++++++++++++++++++++-----------
+ package.json |  3 ++-
+ 2 files changed, 48 insertions(+), 12 deletions(-)
+
+commit cdb679338bf929ba6f355ffa9f9f4d3b2731e2c8
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 21:55:36 2026 +0530
+
+    M7: Protected Buy and First Print on the fork
+    
+    Jupiter swap plus Floor in one v0 transaction with simulation-checked
+    routing; Tessera and PreStocks registries with fee-aware escrow proofs,
+    issuer-mark pricing, quoter sizing under the fee; tKalshi round trip with
+    fees reconciled to the unit; Protected Buy round trip through the UI.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/protected-buy.spec.ts           |  50 ++++++
+ apps/web/e2e/screenshots/act-1280.png        | Bin 171634 -> 171311 bytes
+ apps/web/e2e/screenshots/act-390.png         | Bin 708673 -> 702246 bytes
+ apps/web/e2e/screenshots/buy-1280.png        | Bin 110796 -> 133062 bytes
+ apps/web/e2e/screenshots/buy-390.png         | Bin 431946 -> 528102 bytes
+ apps/web/e2e/screenshots/landing-1280.png    | Bin 1704662 -> 1697300 bytes
+ apps/web/e2e/screenshots/landing-390.png     | Bin 7152319 -> 7091713 bytes
+ apps/web/e2e/screenshots/positions-1280.png  | Bin 68723 -> 72887 bytes
+ apps/web/e2e/screenshots/positions-390.png   | Bin 217098 -> 235233 bytes
+ apps/web/e2e/screenshots/pre-ipo-1280.png    | Bin 164755 -> 269931 bytes
+ apps/web/e2e/screenshots/pre-ipo-390.png     | Bin 593718 -> 788241 bytes
+ apps/web/e2e/screenshots/roster-1280.png     | Bin 232782 -> 256484 bytes
+ apps/web/e2e/screenshots/roster-390.png      | Bin 885284 -> 1077088 bytes
+ apps/web/e2e/screenshots/trade-1280.png      | Bin 149882 -> 244573 bytes
+ apps/web/e2e/screenshots/trade-390.png       | Bin 532207 -> 825656 bytes
+ apps/web/e2e/screenshots/underwrite-1280.png | Bin 161615 -> 166652 bytes
+ apps/web/e2e/screenshots/underwrite-390.png  | Bin 703240 -> 732761 bytes
+ apps/web/next.config.ts                      |   2 +-
+ apps/web/package.json                        |   1 +
+ apps/web/playwright.config.ts                |   2 +-
+ apps/web/public/frames/act.png               | Bin 256874 -> 253138 bytes
+ apps/web/public/frames/positions.png         | Bin 110306 -> 118189 bytes
+ apps/web/public/frames/trade.png             | Bin 203214 -> 212493 bytes
+ apps/web/public/frames/underwrite.png        | Bin 305722 -> 309008 bytes
+ apps/web/src/app/(app)/buy/page.tsx          | 112 ++++++++----
+ apps/web/src/app/(app)/pre-ipo/page.tsx      | 109 ++++++------
+ apps/web/src/app/(app)/trade/[term]/page.tsx |   1 +
+ apps/web/src/app/api/preipo/route.ts         |  28 +++
+ apps/web/src/app/api/swap-quote/route.ts     |  17 ++
+ apps/web/src/lib/jupiter.ts                  |  52 ++++++
+ apps/web/src/lib/model.ts                    |   6 +-
+ apps/web/src/lib/roster-data.ts              |  10 +-
+ apps/web/src/lib/services.ts                 |   4 +-
+ apps/web/src/lib/tx-server.ts                |  66 +++++++-
+ apps/web/src/lib/tx.ts                       |  11 +-
+ docs/BUILD_LOG.md                            |  12 ++
+ docs/ELIGIBILITY.md                          |  28 +--
+ fixtures/registry/registry.json              | 243 ++++++++++++++++++++++++++-
+ packages/quoter/src/quoter.ts                |  14 +-
+ packages/registry/src/index.ts               |   1 +
+ packages/registry/src/preipo.ts              |  49 ++++++
+ packages/registry/src/registry.ts            |  22 ++-
+ packages/services/src/main.ts                |  53 +++---
+ packages/services/src/registry.ts            |  28 ++-
+ pnpm-lock.yaml                               |   3 +
+ scripts/eligibility.ts                       |  17 +-
+ scripts/list-markets.ts                      |  36 ++--
+ scripts/seed-fork.ts                         |   8 +-
+ tests/e2e/p4-first-print.test.ts             | 101 +++++++++++
+ 49 files changed, 914 insertions(+), 172 deletions(-)
+
+commit 1a950096678203e97795b5039740e4b491f4f202
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 21:36:18 2026 +0530
+
+    M5: registry, eligibility and the launch set on the fork
+    
+    packages/registry (xStocks assets, Hermes feed listing, mint inspection,
+    verdicts), eligibility and list-markets scripts with the escrow proof,
+    tier-aware quoter, issuer quote as the keyless stand-in, nav keeps the
+    market. 11 markets listed and quoted on the fork; browser flow green.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/components/app-shell.tsx |  25 +-
+ apps/web/src/lib/roster-data.ts       |  16 +-
+ docs/BUILD_LOG.md                     |  12 +
+ docs/ELIGIBILITY.md                   |  23 ++
+ fixtures/registry/registry.json       | 677 ++++++++++++++++++++++++++++++++++
+ package.json                          |   2 +
+ packages/indexer/src/indexer.ts       |  11 +-
+ packages/quoter/src/quoter.ts         |  16 +-
+ packages/registry/package.json        |  12 +
+ packages/registry/src/eligibility.ts  |  83 +++++
+ packages/registry/src/feeds.ts        |  42 +++
+ packages/registry/src/index.ts        |   4 +
+ packages/registry/src/registry.ts     |  47 +++
+ packages/registry/src/xstocks.ts      |  60 +++
+ packages/registry/tsconfig.json       |   5 +
+ packages/services/package.json        |   1 +
+ packages/services/src/main.ts         |  32 +-
+ packages/services/src/registry.ts     |  30 +-
+ pnpm-lock.yaml                        |  22 ++
+ scripts/eligibility.ts                |  69 ++++
+ scripts/list-markets.ts               | 123 ++++++
+ scripts/seed-fork.ts                  |   9 +
+ 22 files changed, 1289 insertions(+), 32 deletions(-)
+
+commit f77ecc3f6ce5eb8938fd82732547ad764383f0ca
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 21:21:24 2026 +0530
+
+    M4: app on live data, browser-driven flow, roster names and receipts
+    
+    Indexer carries the ask's writer slot and decimal event data; services
+    pull events on a short loop and batch position lookups; the app names the
+    treasury and quoter, keeps expired series in the history, and the flow
+    spec passes on the fork alongside 20 screenshot runs.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/flow.spec.ts                    |  11 ++++----
+ apps/web/e2e/frames.spec.ts                  |   9 ++++---
+ apps/web/e2e/screenshots/act-1280.png        | Bin 143630 -> 171634 bytes
+ apps/web/e2e/screenshots/act-390.png         | Bin 580342 -> 708673 bytes
+ apps/web/e2e/screenshots/buy-1280.png        | Bin 110398 -> 110796 bytes
+ apps/web/e2e/screenshots/buy-390.png         | Bin 423036 -> 431946 bytes
+ apps/web/e2e/screenshots/landing-1280.png    | Bin 1577948 -> 1704662 bytes
+ apps/web/e2e/screenshots/landing-390.png     | Bin 6668970 -> 7152319 bytes
+ apps/web/e2e/screenshots/positions-1280.png  | Bin 124164 -> 68723 bytes
+ apps/web/e2e/screenshots/positions-390.png   | Bin 499724 -> 217098 bytes
+ apps/web/e2e/screenshots/pre-ipo-1280.png    | Bin 165179 -> 164755 bytes
+ apps/web/e2e/screenshots/pre-ipo-390.png     | Bin 592152 -> 593718 bytes
+ apps/web/e2e/screenshots/roster-1280.png     | Bin 236723 -> 232782 bytes
+ apps/web/e2e/screenshots/roster-390.png      | Bin 932899 -> 885284 bytes
+ apps/web/e2e/screenshots/trade-1280.png      | Bin 122613 -> 149882 bytes
+ apps/web/e2e/screenshots/trade-390.png       | Bin 425682 -> 532207 bytes
+ apps/web/e2e/screenshots/underwrite-1280.png | Bin 146645 -> 161615 bytes
+ apps/web/e2e/screenshots/underwrite-390.png  | Bin 593608 -> 703240 bytes
+ apps/web/public/frames/act.png               | Bin 225645 -> 256874 bytes
+ apps/web/public/frames/positions.png         | Bin 230960 -> 110306 bytes
+ apps/web/public/frames/trade.png             | Bin 225396 -> 203214 bytes
+ apps/web/public/frames/underwrite.png        | Bin 287502 -> 305722 bytes
+ apps/web/src/app/(app)/positions/page.tsx    |   5 +++-
+ apps/web/src/app/(app)/trade/[term]/page.tsx |   3 ++-
+ apps/web/src/lib/roster-data.ts              |  12 +++++----
+ apps/web/src/lib/services.ts                 |  10 +++----
+ docs/BUILD_LOG.md                            |  12 +++++++++
+ packages/indexer/src/indexer.ts              |   9 ++++---
+ packages/services/src/main.ts                |  38 +++++++++++++++++++--------
+ 29 files changed, 74 insertions(+), 35 deletions(-)
+
+commit 7066e02ad9eb22e45219ce4209845c7cff4984f9
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 21:06:55 2026 +0530
+
+    Landing for multi-market, fresh reads after a transaction, flow spec
+    
+    Hero market list, tiers section, coverage row and the fragmentation answer
+    (addendum H); copy fixes; chain-fresh series reads right after a
+    transaction; Playwright flow driving buy, write, exercise and release.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/e2e/flow.spec.ts                      | 109 +++++++++++++++++++++++++
+ apps/web/e2e/shots.spec.ts                     |   9 +-
+ apps/web/next.config.ts                        |   4 +-
+ apps/web/playwright.config.ts                  |   4 +-
+ apps/web/src/app/(app)/positions/page.tsx      |  37 +++++++--
+ apps/web/src/app/(app)/trade/[term]/page.tsx   |   4 +-
+ apps/web/src/app/(app)/underwrite/page.tsx     |  12 +--
+ apps/web/src/app/(marketing)/page.tsx          |   7 +-
+ apps/web/src/app/api/roster/route.ts           |   3 +-
+ apps/web/src/components/app-shell.tsx          |   2 +-
+ apps/web/src/components/discover-table.tsx     |   4 +-
+ apps/web/src/components/landing/difference.tsx |  14 ++--
+ apps/web/src/components/landing/examples.tsx   |   2 +-
+ apps/web/src/components/landing/sections.tsx   |  60 +++++++++++---
+ apps/web/src/components/wallet-menu.tsx        |   2 +-
+ apps/web/src/lib/model.ts                      |  15 ++++
+ apps/web/src/lib/roster-data.ts                |  59 ++++++++++---
+ apps/web/src/lib/tx-server.ts                  |  23 ++++++
+ apps/web/src/lib/use-positions.ts              |  13 +--
+ apps/web/src/lib/use-roster.ts                 |  10 ++-
+ docs/OPERATOR.md                               |   7 ++
+ scripts/env.ts                                 |  18 +++-
+ scripts/fork-lib.ts                            |  24 +++++-
+ 23 files changed, 369 insertions(+), 73 deletions(-)
+
+commit 94d4cbe7c743e509cf2c6036075f5aac0891b5e9
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 20:48:48 2026 +0530
+
+    Geo gate, risk, fees, terms and privacy pages
+    
+    proxy.ts refuses blocked jurisdictions on the app and transaction routes
+    with a plain page and a 451; the doc pages carry the brief's risk and fee
+    facts; empty env values are treated as unset.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ apps/web/src/app/(marketing)/fees/page.tsx    | 24 ++++++++++++++++++
+ apps/web/src/app/(marketing)/privacy/page.tsx | 21 ++++++++++++++++
+ apps/web/src/app/(marketing)/risk/page.tsx    | 35 +++++++++++++++++++++++++++
+ apps/web/src/app/(marketing)/terms/page.tsx   | 23 ++++++++++++++++++
+ apps/web/src/app/globals.css                  | 12 ++++++++-
+ apps/web/src/app/unavailable/page.tsx         | 18 ++++++++++++++
+ apps/web/src/components/doc-page.tsx          | 19 +++++++++++++++
+ apps/web/src/components/site-chrome.tsx       |  6 ++++-
+ apps/web/src/proxy.ts                         | 24 ++++++++++++++++++
+ 9 files changed, 180 insertions(+), 2 deletions(-)
+
+commit a8b113b32f50b905e8564aab6e2d85c1a4fb68f8
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 20:45:29 2026 +0530
+
+    M4 in progress: app on live services data with transaction builders
+    
+    Server-built, wallet-signed, server-sent transactions; market list by
+    executable depth; Act, Manage, Commit and Roster on indexer data with the
+    failure taxonomy; SDK read-only wallet and prepare/send split; indexer event
+    data as decimal strings.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ .env.example                                     |   5 +
+ apps/web/next.config.ts                          |  18 +-
+ apps/web/package.json                            |   3 +
+ apps/web/src/app/(app)/buy/page.tsx              |   4 +-
+ apps/web/src/app/(app)/positions/page.tsx        | 154 ++++++++-----
+ apps/web/src/app/(app)/roster/page.tsx           | 102 ++++++---
+ apps/web/src/app/(app)/trade/[term]/page.tsx     |  96 +++++----
+ apps/web/src/app/(app)/trade/page.tsx            |  42 +++-
+ apps/web/src/app/(app)/underwrite/page.tsx       | 122 ++++++++---
+ apps/web/src/app/api/cluster/route.ts            |   9 +-
+ apps/web/src/app/api/positions/[wallet]/route.ts |  20 ++
+ apps/web/src/app/api/roster/route.ts             |   9 +-
+ apps/web/src/app/api/tx/build/route.ts           |  19 ++
+ apps/web/src/app/api/tx/send/route.ts            |  20 ++
+ apps/web/src/components/discover-table.tsx       |  21 +-
+ apps/web/src/components/landing/ledgers.tsx      |   4 +-
+ apps/web/src/components/market-list.tsx          |  76 +++++++
+ apps/web/src/components/providers.tsx            |  10 +-
+ apps/web/src/components/tx-status.tsx            |  31 +++
+ apps/web/src/lib/format.ts                       |   5 +
+ apps/web/src/lib/model.ts                        | 135 ++++++++++--
+ apps/web/src/lib/roster-data.ts                  | 261 ++++++++++++++++++++---
+ apps/web/src/lib/services.ts                     |  62 ++++++
+ apps/web/src/lib/tx-server.ts                    | 106 +++++++++
+ apps/web/src/lib/tx.ts                           |  82 +++++++
+ apps/web/src/lib/use-positions.ts                |  25 +++
+ apps/web/src/lib/use-roster.ts                   |   6 +-
+ packages/indexer/package.json                    |   4 +-
+ packages/indexer/src/indexer.ts                  |  15 +-
+ packages/sdk/src/client.ts                       | 101 ++++++---
+ pnpm-lock.yaml                                   |  29 +++
+ scripts/env.ts                                   |   5 +-
+ 32 files changed, 1338 insertions(+), 263 deletions(-)
+
+commit 212c7415c82cdd4d313bbfb8718fed84bd8b437e
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 20:27:54 2026 +0530
+
+    M2.1 skeptic fixes and M3 services on the fork
+    
+    Program: per-series auto-exercise opt-in with the keeper fee bounded by the
+    fee vault, halt rule with effective expiry, assignment product epoch roll at
+    zero, puts refused on fee mints, symbol and feed flag on MarketConfig.
+    
+    Services: oracle, indexer, quoter, keeper and REST in one process, proven on
+    a fresh surfpool fork (13 e2e, 18 unit, 27 Rust tests green).
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ docs/01-architecture.md                            |   4 +-
+ docs/BUILD_LOG.md                                  |  18 ++
+ docs/MINT.md                                       |   2 +-
+ package.json                                       |   2 +-
+ packages/indexer/package.json                      |  12 ++
+ packages/indexer/src/index.ts                      |   2 +
+ packages/indexer/src/indexer.ts                    | 152 +++++++++++++++++
+ packages/indexer/src/store.test.ts                 |  32 ++++
+ packages/indexer/src/store.ts                      | 188 +++++++++++++++++++++
+ packages/indexer/tsconfig.json                     |   5 +
+ packages/keeper/package.json                       |  12 ++
+ packages/keeper/src/index.ts                       |   1 +
+ packages/keeper/src/keeper.ts                      | 136 +++++++++++++++
+ packages/keeper/tsconfig.json                      |   5 +
+ packages/oracle/package.json                       |  12 ++
+ packages/oracle/src/benchmarks.test.ts             |  16 ++
+ packages/oracle/src/benchmarks.ts                  |  66 ++++++++
+ packages/oracle/src/hermes.ts                      |  70 ++++++++
+ packages/oracle/src/index.ts                       |   4 +
+ packages/oracle/src/multiplier.ts                  |  49 ++++++
+ packages/oracle/tsconfig.json                      |   5 +
+ packages/quoter/package.json                       |  12 ++
+ packages/quoter/src/index.ts                       |   2 +
+ packages/quoter/src/model.test.ts                  |  40 +++++
+ packages/quoter/src/model.ts                       |  88 ++++++++++
+ packages/quoter/src/quoter.ts                      | 171 +++++++++++++++++++
+ packages/quoter/tsconfig.json                      |   5 +
+ packages/sdk/src/client.ts                         |  14 +-
+ packages/sdk/src/idl/roster_finance.json           |  66 +++++++-
+ packages/sdk/src/idl/roster_finance.ts             |  66 +++++++-
+ packages/sdk/src/pda.ts                            |   4 +-
+ packages/services/package.json                     |  30 ++++
+ packages/services/src/index.ts                     |   1 +
+ packages/services/src/main.ts                      | 187 ++++++++++++++++++++
+ packages/services/src/registry.ts                  |  36 ++++
+ packages/services/tsconfig.json                    |   5 +
+ pnpm-lock.yaml                                     | 140 +++++++++++++++
+ programs/roster_finance/src/instructions/admin.rs  |   2 +-
+ .../src/instructions/auto_exercise.rs              |  16 +-
+ .../src/instructions/create_market.rs              |   4 +
+ .../src/instructions/create_series.rs              |   7 +-
+ .../roster_finance/src/instructions/exercise.rs    |   2 +-
+ .../src/instructions/init_protocol.rs              |   2 +-
+ programs/roster_finance/src/instructions/settle.rs |   4 +-
+ programs/roster_finance/src/instructions/shared.rs |   8 +-
+ programs/roster_finance/src/lib.rs                 |   4 +-
+ programs/roster_finance/src/math.rs                |  31 +++-
+ programs/roster_finance/src/state.rs               |  21 ++-
+ programs/roster_finance/tests/common/mod.rs        |  12 +-
+ programs/roster_finance/tests/compute.rs           |   2 +-
+ programs/roster_finance/tests/p1b.rs               |  95 +++++++----
+ programs/roster_finance/tests/program.rs           |  16 +-
+ tests/e2e/market.ts                                |  35 ++++
+ tests/e2e/p1-fork-lifecycle.test.ts                |  20 +--
+ tests/e2e/p2-services.test.ts                      | 130 ++++++++++++++
+ vitest.config.ts                                   |   6 +-
+ 56 files changed, 1980 insertions(+), 97 deletions(-)
+
+commit 6f44e83ab18f53d036ef2d280e88e004a2e29f24
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 19:29:53 2026 +0530
+
+    SDK client and fork lifecycle: 5 passed on the real NVDAx mint
+    
+    packages/sdk: @anchor-lang/core client, PDAs, zero-copy series decoder, unsigned builders.
+    tests/e2e/p1-fork-lifecycle.test.ts: init protocol, create market from the live mint, series,
+    quote, buy, exercise, time travel, settle, close on surfpool.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ docs/BUILD_LOG.md                   |  13 ++
+ packages/sdk/package.json           |  18 ++
+ packages/sdk/src/client.ts          | 332 ++++++++++++++++++++++++++++++++++++
+ packages/sdk/src/index.ts           |   2 +
+ packages/sdk/src/pda.ts             |  44 +++++
+ packages/sdk/tsconfig.json          |   5 +
+ pnpm-lock.yaml                      |  37 ++++
+ tests/e2e/p1-fork-lifecycle.test.ts | 141 +++++++++++++++
+ 8 files changed, 592 insertions(+)
+
+commit 4018d09c5c9b669bff4c2bdde619703caac2f209
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 19:24:55 2026 +0530
+
+    P1b: fees and pause authorities, auto-exercise with Pyth receiver, halt rule, random invariant test, CU measured
+    
+    update_protocol/withdraw_fees, enable/disable/auto_exercise (program PDA delegate, keeper fee from the
+    fee vault), observe_halt and the 24 h settle grace after an issuer pause, fold skips lossless snapshots.
+    tests/p1b.rs: 4 passed incl. a 160-step random sequence holding the four invariants. docs/COMPUTE.md.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ Cargo.lock                                         |  347 +++++-
+ docs/COMPUTE.md                                    |   12 +
+ packages/sdk/src/idl/roster_finance.json           | 1243 +++++++++++++++++++-
+ packages/sdk/src/idl/roster_finance.ts             | 1243 +++++++++++++++++++-
+ programs/roster_finance/Cargo.toml                 |    2 +
+ programs/roster_finance/src/instructions/admin.rs  |   83 ++
+ .../src/instructions/auto_exercise.rs              |  226 ++++
+ programs/roster_finance/src/instructions/buy.rs    |    1 +
+ programs/roster_finance/src/instructions/mod.rs    |    4 +
+ programs/roster_finance/src/instructions/settle.rs |   28 +-
+ programs/roster_finance/src/instructions/shared.rs |   29 +
+ programs/roster_finance/src/instructions/writer.rs |    3 +-
+ programs/roster_finance/src/lib.rs                 |   29 +
+ programs/roster_finance/src/math.rs                |    4 +
+ programs/roster_finance/tests/common/mod.rs        |  138 ++-
+ programs/roster_finance/tests/compute.rs           |   38 +
+ programs/roster_finance/tests/p1b.rs               |  209 ++++
+ 17 files changed, 3537 insertions(+), 102 deletions(-)
+
+commit 93c3a367f5b994bd74068ffeefb2a1d0e75bdaad
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 19:14:14 2026 +0530
+
+    P1a program core: pooled series with stability-pool assignment, zero-copy, 13 litesvm tests green
+    
+    init_protocol, create_market, update_market, create_series (Token-2022 position mint with on-mint
+    metadata), quote, cancel_ask, withdraw_unsold, claim_premium, buy, exercise, settle_writer,
+    close_series. math.rs replays the skeptic counterexamples on the host; tests/program.rs runs the
+    P1 list on a synthetic NVDAx replica. docs/RENT.md measured.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ Cargo.lock                                         |    2 +
+ docs/BUILD_LOG.md                                  |   12 +
+ docs/RENT.md                                       |   17 +
+ packages/sdk/src/idl/roster_finance.json           | 3191 +++++++++++++++++++
+ packages/sdk/src/idl/roster_finance.ts             | 3197 ++++++++++++++++++++
+ programs/roster_finance/Cargo.toml                 |    4 +-
+ programs/roster_finance/src/error.rs               |   66 +
+ programs/roster_finance/src/events.rs              |   32 +
+ programs/roster_finance/src/instructions/buy.rs    |  124 +
+ .../src/instructions/create_market.rs              |   88 +
+ .../src/instructions/create_series.rs              |  151 +
+ .../roster_finance/src/instructions/exercise.rs    |  100 +
+ .../src/instructions/init_protocol.rs              |    9 +-
+ programs/roster_finance/src/instructions/mod.rs    |   15 +
+ programs/roster_finance/src/instructions/settle.rs |  196 ++
+ programs/roster_finance/src/instructions/shared.rs |   83 +
+ .../src/instructions/update_market.rs              |   58 +
+ programs/roster_finance/src/instructions/writer.rs |  204 ++
+ programs/roster_finance/src/lib.rs                 |   59 +-
+ programs/roster_finance/src/math.rs                |  249 ++
+ programs/roster_finance/src/state.rs               |  213 ++
+ programs/roster_finance/tests/common/mod.rs        |  453 +++
+ programs/roster_finance/tests/program.rs           |  390 +++
+ programs/roster_finance/tests/sizes.rs             |   13 +
+ 24 files changed, 8921 insertions(+), 5 deletions(-)
+
+commit 077e547dd6f1710cfa07e5cc99818634e6be9884
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 18:49:55 2026 +0530
+
+    P0 foundation: Anchor workspace, core units, fork scripts, foundation test green on the fork
+    
+    anchor build --arch v0 green on the init_protocol stub. packages/core: lots, strike per lot, multiplier
+    rule, session clock (8 unit tests). scripts/fork-lib.ts funds Token-2022 accounts by patching the real
+    bytes because surfnet_setTokenAccount drops extensions. P0 e2e: 5 passed against surfpool forked from
+    mainnet, including the NVDAx transfer_checked escrow proof. docs/PLAN.md per the kickoff.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ .gitignore                                         |    8 +-
+ Anchor.toml                                        |   18 +
+ Cargo.lock                                         | 4661 ++++++++++++++++++++
+ Cargo.toml                                         |   16 +
+ docs/02-roadmap.md                                 |   17 +
+ docs/BUILD_LOG.md                                  |   14 +
+ docs/PLAN.md                                       |   89 +
+ eslint.config.js                                   |   15 +
+ package.json                                       |   31 +-
+ packages/core/package.json                         |   11 +
+ packages/core/src/index.ts                         |    3 +
+ packages/core/src/multiplier.ts                    |   22 +
+ packages/core/src/session.ts                       |   38 +
+ packages/core/src/units.test.ts                    |   39 +
+ packages/core/src/units.ts                         |   40 +
+ packages/core/tsconfig.json                        |    5 +
+ pnpm-lock.yaml                                     | 1395 +++++-
+ programs/roster_finance/Cargo.toml                 |   34 +
+ .../roster_finance/roster_finance-keypair.json     |    1 +
+ programs/roster_finance/src/error.rs               |    9 +
+ .../src/instructions/init_protocol.rs              |   40 +
+ programs/roster_finance/src/instructions/mod.rs    |    3 +
+ programs/roster_finance/src/lib.rs                 |   26 +
+ programs/roster_finance/src/state.rs               |   22 +
+ rust-toolchain.toml                                |    4 +
+ scripts/anchor-deploy.sh                           |   10 +
+ scripts/anchor-test.sh                             |   11 +
+ scripts/env-load.ts                                |    3 +
+ scripts/env.ts                                     |   24 +
+ scripts/fork-lib.ts                                |  109 +
+ scripts/fork.sh                                    |   21 +
+ scripts/idl-sync.sh                                |   11 +
+ scripts/seed-fork.ts                               |   37 +
+ tests/e2e/p0-foundation.test.ts                    |  102 +
+ tsconfig.json                                      |    5 +
+ vitest.config.ts                                   |   23 +
+ 36 files changed, 6771 insertions(+), 146 deletions(-)
+
+commit 81554989627680b07536818d5da743069b72049f
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 18:37:43 2026 +0530
+
+    Architecture decision, reconciliation, operator inputs, grounded feeds and mint read
+    
+    Lean Prism pass (5 lenses, 2 probes, 3 skeptics). Part 2 spliced into CLAUDE.md with the
+    addendum; SPYx mint corrected (was NFLXx). Pooled-series program with four corrections the
+    skeptics forced: stability-pool assignment, no on-chain multiplier, writer slots inside the
+    Series, close without supply zero. docs/FEEDS.md and docs/MINT.md from live reads.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ CLAUDE.md                                  |    1 +
+ docs/01-architecture.md                    |   97 ++
+ docs/DECISIONS.md                          |   18 +
+ docs/FEEDS.md                              |   43 +
+ docs/MINT.md                               |   55 +
+ fixtures/probes/feeds_NVDA.json            |    1 +
+ fixtures/probes/feeds_SPY.json             |    1 +
+ fixtures/probes/feeds_TSLA.json            |    1 +
+ fixtures/probes/mint_probe_results.json    | 1727 ++++++++++++++++++++++++++++
+ fixtures/probes/prestocks.json             |    1 +
+ fixtures/probes/tessera_token_details.json |    1 +
+ fixtures/probes/tessera_tokens.json        |    1 +
+ fixtures/probes/xstocks/AAPLx.json         |    1 +
+ fixtures/probes/xstocks/AMZNx.json         |    1 +
+ fixtures/probes/xstocks/CRCLx.json         |    1 +
+ fixtures/probes/xstocks/GOOGLx.json        |    1 +
+ fixtures/probes/xstocks/METAx.json         |    1 +
+ fixtures/probes/xstocks/MSFTx.json         |    1 +
+ fixtures/probes/xstocks/MSTRx.json         |    1 +
+ fixtures/probes/xstocks/NVDAx.json         |    1 +
+ fixtures/probes/xstocks/QQQx.json          |    1 +
+ fixtures/probes/xstocks/SPYx.json          |    1 +
+ fixtures/probes/xstocks/TSLAx.json         |    1 +
+ scripts/probe-mints.cjs                    |  163 +++
+ 24 files changed, 2121 insertions(+)
+
+commit 8c2bbeb8bff7f66f8927856dc84e711397d9e04e
+Author: Adityaakr <08quant@gmail.com>
+Date:   Thu Sep 17 18:08:19 2026 +0530
+
+    Design port: landing page and product screens on the Lookthrough system, fixture cluster
+    
+    Roster Finance web app (Next 16, motion, lenis) carrying CLAUDE.md sections 5 and 6 on the
+    Lookthrough/Aoutive design system copied verbatim. Fixture data layer, seven product screens,
+    1280 and 390 screenshots, docs/DESIGN.md and tokens.css as the visual authority. Part 2 and the
+    addendum appended to CLAUDE.md with docs/RECONCILIATION.md and docs/OPERATOR.md.
+    
+    Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+ .env.example                                       |   18 +
+ .gitignore                                         |   18 +
+ .prism/project-model.md                            |   23 +
+ CLAUDE.md                                          |  609 ++
+ README.md                                          |   26 +
+ apps/web/e2e/frames.spec.ts                        |   23 +
+ apps/web/e2e/screenshots/act-1280.png              |  Bin 0 -> 143630 bytes
+ apps/web/e2e/screenshots/act-390.png               |  Bin 0 -> 580342 bytes
+ apps/web/e2e/screenshots/buy-1280.png              |  Bin 0 -> 110398 bytes
+ apps/web/e2e/screenshots/buy-390.png               |  Bin 0 -> 423036 bytes
+ apps/web/e2e/screenshots/landing-1280.png          |  Bin 0 -> 1577948 bytes
+ apps/web/e2e/screenshots/landing-390.png           |  Bin 0 -> 6668970 bytes
+ apps/web/e2e/screenshots/positions-1280.png        |  Bin 0 -> 124164 bytes
+ apps/web/e2e/screenshots/positions-390.png         |  Bin 0 -> 499724 bytes
+ apps/web/e2e/screenshots/pre-ipo-1280.png          |  Bin 0 -> 165179 bytes
+ apps/web/e2e/screenshots/pre-ipo-390.png           |  Bin 0 -> 592152 bytes
+ apps/web/e2e/screenshots/roster-1280.png           |  Bin 0 -> 236723 bytes
+ apps/web/e2e/screenshots/roster-390.png            |  Bin 0 -> 932899 bytes
+ apps/web/e2e/screenshots/trade-1280.png            |  Bin 0 -> 122613 bytes
+ apps/web/e2e/screenshots/trade-390.png             |  Bin 0 -> 425682 bytes
+ apps/web/e2e/screenshots/underwrite-1280.png       |  Bin 0 -> 146645 bytes
+ apps/web/e2e/screenshots/underwrite-390.png        |  Bin 0 -> 593608 bytes
+ apps/web/e2e/shots.spec.ts                         |   46 +
+ apps/web/eslint.config.mjs                         |   18 +
+ apps/web/next.config.ts                            |   10 +
+ apps/web/package.json                              |   36 +
+ apps/web/playwright.config.ts                      |   18 +
+ apps/web/postcss.config.mjs                        |    7 +
+ .../public/aoutive/1PnsIMz1CFlUkoJef3aMjEI8gI0.png |  Bin 0 -> 21224 bytes
+ .../public/aoutive/5Xi1KCo3xdL82dvk75yFosDI.png    |  Bin 0 -> 51552 bytes
+ .../public/aoutive/6RXFh1pI0qwXT47SRWicqYpU1c4.png |  Bin 0 -> 25770 bytes
+ .../public/aoutive/6qUQoa6uH77wIPi00YA7UqCKdA.png  |  Bin 0 -> 8874 bytes
+ .../public/aoutive/6vPEjmr5mSVqv6nCvhHqm3RCVo.png  |  Bin 0 -> 92806 bytes
+ .../public/aoutive/DydoHmFv2FmmV0kG7IZvyqvYQm0.png |  Bin 0 -> 92077 bytes
+ .../public/aoutive/ERxgGif9yEWCsfonhVbHAMG0.png    |  Bin 0 -> 33475 bytes
+ .../public/aoutive/IH77vpjK4bEC40D5KrSNGrKMM8A.png |  Bin 0 -> 13163 bytes
+ .../public/aoutive/JhzjfMCb4pTovJAZSF95bpUJvw8.png |  Bin 0 -> 11388 bytes
+ .../public/aoutive/JxyvacmwE8hZAAS5I8LvRTYsu8.png  |  Bin 0 -> 34335 bytes
+ .../public/aoutive/Pvy8Hun7Mn4YocYzYCkM9GPYpDM.png |  Bin 0 -> 22770 bytes
+ .../public/aoutive/QBir57op4jgYTYLJkPiDOgvxxI.png  |  Bin 0 -> 12598 bytes
+ .../public/aoutive/QbCOVGfCL21W0VXtNMMoSwdjOk.png  |  Bin 0 -> 54977 bytes
+ .../public/aoutive/XWsRDRkwSEmluDnNCmDwEzrIkU.png  |  Bin 0 -> 79645 bytes
+ .../public/aoutive/aJHJsdQ21rKu9pxBNLgddlrocQ.png  |  Bin 0 -> 49074 bytes
+ .../public/aoutive/jJ0AC4e7s3kkCRTuWq0xdrQ7rO8.png |  Bin 0 -> 9343 bytes
+ .../public/aoutive/kcJjJbJtWmFGA4Ht2pbmc8wGLOE.png |  Bin 0 -> 12350 bytes
+ .../public/aoutive/lfaGEW2Q7Jvf6dRWIpIGDW2JLZ0.png |  Bin 0 -> 80484 bytes
+ apps/web/public/frames/act.png                     |  Bin 0 -> 225645 bytes
+ apps/web/public/frames/positions.png               |  Bin 0 -> 230960 bytes
+ apps/web/public/frames/trade.png                   |  Bin 0 -> 225396 bytes
+ apps/web/public/frames/underwrite.png              |  Bin 0 -> 287502 bytes
+ apps/web/src/app/(app)/buy/page.tsx                |   86 +
+ apps/web/src/app/(app)/layout.tsx                  |    6 +
+ apps/web/src/app/(app)/positions/page.tsx          |   92 +
+ apps/web/src/app/(app)/pre-ipo/page.tsx            |   82 +
+ apps/web/src/app/(app)/roster/page.tsx             |  121 +
+ apps/web/src/app/(app)/trade/[term]/page.tsx       |  126 +
+ apps/web/src/app/(app)/trade/page.tsx              |   38 +
+ apps/web/src/app/(app)/underwrite/page.tsx         |  111 +
+ apps/web/src/app/(marketing)/layout.tsx            |   11 +
+ apps/web/src/app/(marketing)/page.tsx              |   50 +
+ apps/web/src/app/api/cluster/route.ts              |    9 +
+ apps/web/src/app/api/roster/route.ts               |    9 +
+ apps/web/src/app/favicon.ico                       |  Bin 0 -> 25931 bytes
+ apps/web/src/app/globals.css                       |  593 ++
+ apps/web/src/app/layout.tsx                        |   23 +
+ apps/web/src/components/app-shell.tsx              |   72 +
+ apps/web/src/components/copy-button.tsx            |   37 +
+ apps/web/src/components/discover-table.tsx         |   86 +
+ apps/web/src/components/icons.tsx                  |   26 +
+ apps/web/src/components/landing/difference.tsx     |  137 +
+ apps/web/src/components/landing/examples.tsx       |  108 +
+ apps/web/src/components/landing/hours.tsx          |   72 +
+ apps/web/src/components/landing/ledgers.tsx        |   99 +
+ apps/web/src/components/landing/sec.tsx            |   11 +
+ apps/web/src/components/landing/sections.tsx       |  419 ++
+ apps/web/src/components/landing/sketches.tsx       |   45 +
+ apps/web/src/components/landing/sources.ts         |   22 +
+ apps/web/src/components/landing/weekend.tsx        |  122 +
+ apps/web/src/components/mono.tsx                   |   10 +
+ apps/web/src/components/motion.tsx                 |  256 +
+ apps/web/src/components/payoff-chart.tsx           |   69 +
+ apps/web/src/components/providers.tsx              |   26 +
+ apps/web/src/components/site-chrome.tsx            |   56 +
+ apps/web/src/components/smooth-scroll.tsx          |   24 +
+ apps/web/src/components/states.tsx                 |   26 +
+ apps/web/src/components/ui.tsx                     |  129 +
+ apps/web/src/components/wallet-menu.tsx            |   64 +
+ apps/web/src/lib/cluster.tsx                       |   34 +
+ apps/web/src/lib/format.ts                         |   60 +
+ apps/web/src/lib/model.ts                          |  214 +
+ apps/web/src/lib/roster-data.ts                    |  103 +
+ apps/web/src/lib/use-roster.ts                     |   21 +
+ apps/web/tsconfig.json                             |   22 +
+ docs/BUILD_LOG.md                                  |   45 +
+ docs/DESIGN.md                                     |   87 +
+ docs/OPERATOR.md                                   |   37 +
+ docs/RECONCILIATION.md                             |   76 +
+ package.json                                       |   18 +
+ pnpm-lock.yaml                                     | 7360 ++++++++++++++++++++
+ pnpm-workspace.yaml                                |   10 +
+ tokens.css                                         |   46 +
+ tsconfig.base.json                                 |   20 +
+ 102 files changed, 12278 insertions(+)

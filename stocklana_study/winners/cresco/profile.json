@@ -1,0 +1,928 @@
+{
+  "id": "2a02ceaa-17c7-45fa-a5a7-cfa6cd88b1c8",
+  "project_name": "CRESCO",
+  "slug": "cresco",
+  "status": "winner",
+  "is_public": false,
+  "winner": {
+    "place": 4,
+    "prize_usdc": 15000.0,
+    "bounty_track": null
+  },
+  "builder": {
+    "username": null,
+    "name_hidden": false,
+    "wallet": "EwVxPTp59GFhwe3HRdJQLR3nRijtAdykDDmkaQoV1CHC",
+    "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocK1QOMrL3EzRJ9vG8U8XT9uSxdbABgaLmSW5NSgIl46rPRJqg=s96-c"
+  },
+  "team_members": [
+    {
+      "role": "Member",
+      "display_name": "0XBENI",
+      "wallet_address": "HZ39ULRiVP177BvBydjdVB746gPkmg6Zk2zgAm7AmEdX"
+    }
+  ],
+  "submitted_at": "2026-09-25T19:49:03.547Z",
+  "created_at": "2026-09-25T19:49:03.561Z",
+  "short_description": "CRESCO gives young people real financial agency inside family-set boundaries: act freely when an investment fits the Key, get an explainable refusal when it doesn’t, and request more room only at the boundary. Solana enforces that authority where demo capital actually moves.",
+  "long_description": "Financial independence should not happen all at once.\nMost family investing products force a binary choice: either a guardian approves individual actions, or the young person receives broad access. CRESCO introduces a third model: progressive financial agency through standing, enforceable boundaries.\nA guardian creates a Key — technically a versioned Mandate — defining what the young person can do. Inside that Key, they can learn, practice and act independently without asking for permission every time. At the boundary, CRESCO refuses the action, explains why, and offers clear next steps.\nLearn in context. Act freely inside bounds. Ask for more freedom only at the boundary.\nHow it works\nThe canonical demo starts with a $10 per-action boundary.\n1. Maya attempts $5 of AAPL → ALLOW. No guardian approval is required.\n2. Maya attempts $12 of AAPL → REFUSE because it exceeds her standing Key.\n3. She asks for more room.\n4. Her guardian can decline, widen the standing Key, or Allow once for that exact $12 request.\n5. If Maya changes the approved request from $12 to $11 → REFUSE.\n6. Restoring the exact $12 request → ALLOW.\n7. The one-time authorization becomes used.\n8. The standing Key remains unchanged.\n9. Replaying the authorization → REFUSE.\nThe exception moved. The boundary did not.\nWhy Solana\nCRESCO does not rely on the frontend to enforce family authority.\nThe Solana program places the authority boundary in the same execution path that moves demo SPL-token capital. It proves:\n- program-controlled demo-token execution;\n- in-bounds execution without guardian approval;\n- out-of-bounds refusal;\n- versioned Mandates and nonce lineage;\n- stale-authorization refusal;\n- guardian widening;\n- exact single-use exceptions;\n- changed-action refusal;\n- replay refusal;\n- signed Pyth verification;\n- Pyth-derived USD/notional enforcement.\nThe UI is not the guard. The capital path is.\nLearning without gamifying authority\nCRESCO includes learning and practice because young people entering financial markets need context, not just controls. But learning progress never silently converts into financial authority.\nXP, P&L, badges, lessons and AI-generated guidance cannot widen the Key. Human authority remains explicit.\nMarket truth\nPyth provides live market evidence for the proven AAPL Money lane and broader Learn/Practice discovery.\nMarket data can restrict or stop an action when evidence is stale or insufficient. Market data can never grant additional human authority.\nFail closed, not fake success\nCRESCO treats negative outcomes as part of the product:\nALLOW · REFUSE · PENDING · UNKNOWN\nIf execution cannot be proven, CRESCO does not manufacture a success state.\nDuring development, real failures — including blocked Devnet funding, invalid execution input, changed one-time requests and replay attempts — were retained as evidence and converted into product safeguards.\nReal failure > fake success.\nWhat is proven today\nCRESCO currently demonstrates:\n- a deployed Solana Devnet program;\n- program-controlled demo SPL-token execution;\n- live Pyth evidence in the AAPL execution path;\n- guardian and child roles;\n- persistent family state;\n- boundary requests and guardian decisions;\n- exact one-time permissions;\n- replay and changed-action protection;\n- confirmed Devnet receipts;\n- source-backed Learn and Practice experiences;\n- mobile/WebKit coverage.\nCRESCO deliberately does not claim brokerage, custody, mainnet execution, real AAPL ownership, or real minor securities execution.\nThe idea\nCRESCO is not parental approval software.\nIt is an attempt to create a new primitive for family finance:\nstanding authority that gives a young person meaningful independence without pretending that independence has to arrive all at once.",
+  "links": {
+    "platform": "https://hackathons.solana.com/hackathons/stocklana/projects/2a02ceaa-17c7-45fa-a5a7-cfa6cd88b1c8",
+    "github": "https://github.com/Faadil1/cresco",
+    "demo": "https://cresco-lac.vercel.app/",
+    "pitch_video": "https://www.youtube.com/watch?v=e8qMwzTrU4M",
+    "technical_video": "https://www.youtube.com/watch?v=e8qMwzTrU4M"
+  },
+  "bounty_ids": [
+    "86b5cbeb-2e42-44d0-8c6c-b3137b831498",
+    "c0ba28e9-3ee1-497a-9d1d-91db95a8c475",
+    "dab2d4a7-15dc-48c1-914e-062bb380f813"
+  ],
+  "bounties": [
+    "Best use of Pyth market data",
+    "Best Use of PreStocks",
+    "Best Use of Tessera, Pre-IPO stocks"
+  ],
+  "bounty_winner_confirmed": [],
+  "page_links": [
+    {
+      "text": "EwVx...1CHC",
+      "href": "/u/EwVxPTp59GFhwe3HRdJQLR3nRijtAdykDDmkaQoV1CHC"
+    },
+    {
+      "text": "Stocklana",
+      "href": "/hackathons/stocklana"
+    },
+    {
+      "text": "GitHub",
+      "href": "https://github.com/Faadil1/cresco"
+    },
+    {
+      "text": "Demo",
+      "href": "https://cresco-lac.vercel.app/"
+    },
+    {
+      "text": "Pitch Video",
+      "href": "https://www.youtube.com/watch?v=e8qMwzTrU4M"
+    },
+    {
+      "text": "Technical Video",
+      "href": "https://www.youtube.com/watch?v=e8qMwzTrU4M"
+    },
+    {
+      "text": "@0xbeni Member",
+      "href": "/u/0xbeni"
+    }
+  ],
+  "submission_page": "/home/dell/Projects/tests/stocklana/stocklana_study/winners/cresco/submission_page.md",
+  "videos": {
+    "submission": {
+      "video_id": "e8qMwzTrU4M",
+      "url": "https://youtu.be/e8qMwzTrU4M",
+      "meta": {
+        "title": "Cresco for Stocklana hackathon Pitch video",
+        "author": "Ukachi Benita",
+        "upload_date": "2026-09-25T12:27:43-07:00",
+        "duration_seconds": 72,
+        "description": ""
+      },
+      "segments": [
+        {
+          "start": 0.0,
+          "duration": 4.72,
+          "text": "Most young people enter into investing"
+        },
+        {
+          "start": 2.84,
+          "duration": 3.92,
+          "text": "with two bad choices. Either they only"
+        },
+        {
+          "start": 4.72,
+          "duration": 3.84,
+          "text": "practice theory or they jump right"
+        },
+        {
+          "start": 6.76,
+          "duration": 3.2,
+          "text": "straight into real market without"
+        },
+        {
+          "start": 8.56,
+          "duration": 3.4,
+          "text": "understanding what they are doing."
+        },
+        {
+          "start": 9.96,
+          "duration": 4.4,
+          "text": "Cresio is a financial learning and"
+        },
+        {
+          "start": 11.96,
+          "duration": 4.44,
+          "text": "investing app for young people powered"
+        },
+        {
+          "start": 14.36,
+          "duration": 4.84,
+          "text": "by Solana. They learn with real market"
+        },
+        {
+          "start": 16.4,
+          "duration": 4.6,
+          "text": "data, practice investing safely, and"
+        },
+        {
+          "start": 19.2,
+          "duration": 4.08,
+          "text": "eventually graduate into parent"
+        },
+        {
+          "start": 21.0,
+          "duration": 4.36,
+          "text": "supervised real investing. The child"
+        },
+        {
+          "start": 23.28,
+          "duration": 3.8,
+          "text": "under their parent's supervision can set"
+        },
+        {
+          "start": 25.36,
+          "duration": 3.64,
+          "text": "up an account. The parent defines the"
+        },
+        {
+          "start": 27.08,
+          "duration": 4.12,
+          "text": "boundaries of which the child can"
+        },
+        {
+          "start": 29.0,
+          "duration": 4.44,
+          "text": "invest. Inside those limits, the child"
+        },
+        {
+          "start": 31.2,
+          "duration": 4.2,
+          "text": "can act independently. And if they want"
+        },
+        {
+          "start": 33.44,
+          "duration": 3.96,
+          "text": "to go beyond the limits your parents"
+        },
+        {
+          "start": 35.4,
+          "duration": 4.32,
+          "text": "set, they can ask for more room."
+        },
+        {
+          "start": 37.4,
+          "duration": 3.88,
+          "text": "Practice mode happens on Solana devnet"
+        },
+        {
+          "start": 39.72,
+          "duration": 4.16,
+          "text": "where children can learn using real"
+        },
+        {
+          "start": 41.28,
+          "duration": 4.88,
+          "text": "on-chain actions without financial risk."
+        },
+        {
+          "start": 43.88,
+          "duration": 5.04,
+          "text": "Cresio money mode is designed for Solana"
+        },
+        {
+          "start": 46.16,
+          "duration": 4.84,
+          "text": "mainnet where parents control limits can"
+        },
+        {
+          "start": 48.92,
+          "duration": 4.0,
+          "text": "govern real tokenized stock invested."
+        },
+        {
+          "start": 51.0,
+          "duration": 3.8,
+          "text": "And Solana is the perfect place to build"
+        },
+        {
+          "start": 52.92,
+          "duration": 4.04,
+          "text": "this now. Tokenized stocks are coming on"
+        },
+        {
+          "start": 54.8,
+          "duration": 4.4,
+          "text": "chain and the right infrastructure like"
+        },
+        {
+          "start": 56.96,
+          "duration": 4.48,
+          "text": "Pyth which provide real market data to"
+        },
+        {
+          "start": 59.2,
+          "duration": 4.16,
+          "text": "build experience around. Cresio takes"
+        },
+        {
+          "start": 61.44,
+          "duration": 3.68,
+          "text": "real on-chain primitives and turns it"
+        },
+        {
+          "start": 63.36,
+          "duration": 4.0,
+          "text": "into something a young person can"
+        },
+        {
+          "start": 65.12,
+          "duration": 4.52,
+          "text": "actually understand, practice with, and"
+        },
+        {
+          "start": 67.36,
+          "duration": 6.24,
+          "text": "safely eventually use with real money"
+        },
+        {
+          "start": 69.64,
+          "duration": 3.96,
+          "text": "under their parent's supervision."
+        }
+      ]
+    },
+    "technical_demo": {
+      "video_id": "hMjQcjsd-Ws",
+      "url": "https://youtu.be/hMjQcjsd-Ws",
+      "segments": [
+        {
+          "start": 1.12,
+          "duration": 6.04,
+          "text": "Cresco, financial independence should"
+        },
+        {
+          "start": 3.64,
+          "duration": 3.52,
+          "text": "not happen all at once."
+        },
+        {
+          "start": 8.32,
+          "duration": 5.32,
+          "text": "Kids usually get two options. Ask a"
+        },
+        {
+          "start": 10.72,
+          "duration": 5.76,
+          "text": "parent every time or no real boundary at"
+        },
+        {
+          "start": 13.64,
+          "duration": 5.48,
+          "text": "all. Cresco takes a third path. Act"
+        },
+        {
+          "start": 16.48,
+          "duration": 4.08,
+          "text": "freely inside bounds. Ask only at the"
+        },
+        {
+          "start": 19.12,
+          "duration": 4.4,
+          "text": "boundary."
+        },
+        {
+          "start": 20.56,
+          "duration": 5.64,
+          "text": "This is Cresco, the family web app built"
+        },
+        {
+          "start": 23.52,
+          "duration": 5.16,
+          "text": "with Next.js. Learning progress is kept"
+        },
+        {
+          "start": 26.2,
+          "duration": 5.2,
+          "text": "separate from the key."
+        },
+        {
+          "start": 28.68,
+          "duration": 5.04,
+          "text": "Lessons are source backed. Finishing one"
+        },
+        {
+          "start": 31.4,
+          "duration": 4.64,
+          "text": "never changes the key."
+        },
+        {
+          "start": 33.72,
+          "duration": 5.32,
+          "text": "Fresh pith quotes are labeled live."
+        },
+        {
+          "start": 36.04,
+          "duration": 4.56,
+          "text": "Everything else is a labeled sample."
+        },
+        {
+          "start": 39.04,
+          "duration": 4.16,
+          "text": "ZAPLX"
+        },
+        {
+          "start": 40.6,
+          "duration": 4.16,
+          "text": "is a token representation, not automatic"
+        },
+        {
+          "start": 43.2,
+          "duration": 4.68,
+          "text": "shareholder title."
+        },
+        {
+          "start": 44.76,
+          "duration": 7.0,
+          "text": "Practice is virtual. Money mode moves a"
+        },
+        {
+          "start": 47.88,
+          "duration": 6.32,
+          "text": "demo SPL token on Solana devnet. The key"
+        },
+        {
+          "start": 51.76,
+          "duration": 4.48,
+          "text": "page shows the limits and only the"
+        },
+        {
+          "start": 54.2,
+          "duration": 4.84,
+          "text": "boundary moments."
+        },
+        {
+          "start": 56.24,
+          "duration": 5.52,
+          "text": "The key is standing authority, not a per"
+        },
+        {
+          "start": 59.04,
+          "duration": 5.36,
+          "text": "action approval key. Inside the key,"
+        },
+        {
+          "start": 61.76,
+          "duration": 6.16,
+          "text": "allow with no approval."
+        },
+        {
+          "start": 64.4,
+          "duration": 6.56,
+          "text": "At the boundary, refuse and explain. The"
+        },
+        {
+          "start": 67.92,
+          "duration": 6.2,
+          "text": "guardian can say, \"Not this time, allow"
+        },
+        {
+          "start": 70.96,
+          "duration": 6.04,
+          "text": "once, or widen the key.\" Learning and"
+        },
+        {
+          "start": 74.12,
+          "duration": 5.36,
+          "text": "scores never widen authority."
+        },
+        {
+          "start": 77.0,
+          "duration": 5.6,
+          "text": "Here is the canonical flow on two phones"
+        },
+        {
+          "start": 79.48,
+          "duration": 4.56,
+          "text": "at once. Alex, the child, and Sam, the"
+        },
+        {
+          "start": 82.6,
+          "duration": 3.8,
+          "text": "guardian."
+        },
+        {
+          "start": 84.04,
+          "duration": 4.32,
+          "text": "Alex signs in with a child demo session"
+        },
+        {
+          "start": 86.4,
+          "duration": 5.68,
+          "text": "and switches to money mode."
+        },
+        {
+          "start": 88.36,
+          "duration": 7.64,
+          "text": "His key, $10 per action, 50 per month,"
+        },
+        {
+          "start": 92.08,
+          "duration": 7.8,
+          "text": "Apple only. Inside it, he acts alone."
+        },
+        {
+          "start": 96.0,
+          "duration": 6.4,
+          "text": "Step one, $5 an Apple inside the key."
+        },
+        {
+          "start": 99.88,
+          "duration": 4.32,
+          "text": "Allowed, no parent approval, and no"
+        },
+        {
+          "start": 102.4,
+          "duration": 3.72,
+          "text": "request sent."
+        },
+        {
+          "start": 104.2,
+          "duration": 4.92,
+          "text": "The receipt shows the key version,"
+        },
+        {
+          "start": 106.12,
+          "duration": 6.8,
+          "text": "decision, network, and proof."
+        },
+        {
+          "start": 109.12,
+          "duration": 6.84,
+          "text": "Step two, $12, above the $10 limit."
+        },
+        {
+          "start": 112.92,
+          "duration": 4.4,
+          "text": "Refused. Alex can adjust, practice, or"
+        },
+        {
+          "start": 115.96,
+          "duration": 4.44,
+          "text": "ask."
+        },
+        {
+          "start": 117.32,
+          "duration": 5.44,
+          "text": "Step three, Alex asks for more room. His"
+        },
+        {
+          "start": 120.4,
+          "duration": 5.0,
+          "text": "reason never goes on chain."
+        },
+        {
+          "start": 122.76,
+          "duration": 3.6,
+          "text": "Sam gets one request, not an approval"
+        },
+        {
+          "start": 125.4,
+          "duration": 3.4,
+          "text": "queue."
+        },
+        {
+          "start": 126.36,
+          "duration": 6.24,
+          "text": "Three choices, not this time, allow"
+        },
+        {
+          "start": 128.8,
+          "duration": 7.44,
+          "text": "once, or widen the key. Step four, allow"
+        },
+        {
+          "start": 132.6,
+          "duration": 5.56,
+          "text": "once for exactly $12. Key version seven"
+        },
+        {
+          "start": 136.24,
+          "duration": 5.56,
+          "text": "stays unchanged."
+        },
+        {
+          "start": 138.16,
+          "duration": 7.08,
+          "text": "Step five, Alex changes it to $11,"
+        },
+        {
+          "start": 141.8,
+          "duration": 5.32,
+          "text": "refused. $12 was approved, not anything"
+        },
+        {
+          "start": 145.24,
+          "duration": 5.44,
+          "text": "up to 12."
+        },
+        {
+          "start": 147.12,
+          "duration": 6.2,
+          "text": "Step six, back to the exact $12."
+        },
+        {
+          "start": 150.68,
+          "duration": 5.2,
+          "text": "Allowed, the permission is now used and"
+        },
+        {
+          "start": 153.32,
+          "duration": 6.84,
+          "text": "the key is still version seven."
+        },
+        {
+          "start": 155.88,
+          "duration": 6.36,
+          "text": "Step seven, the same $12 again, refused."
+        },
+        {
+          "start": 160.16,
+          "duration": 4.72,
+          "text": "Once means once."
+        },
+        {
+          "start": 162.24,
+          "duration": 5.12,
+          "text": "The exception moved, the boundary did"
+        },
+        {
+          "start": 164.88,
+          "duration": 2.48,
+          "text": "not."
+        },
+        {
+          "start": 170.76,
+          "duration": 4.92,
+          "text": "The web app talks to the Cresco app e on"
+        },
+        {
+          "start": 173.08,
+          "duration": 4.92,
+          "text": "Cloudflare workers. Faith provides"
+        },
+        {
+          "start": 175.68,
+          "duration": 5.08,
+          "text": "signed price evidence. It can stop an"
+        },
+        {
+          "start": 178.0,
+          "duration": 4.36,
+          "text": "action, but never widen a key."
+        },
+        {
+          "start": 180.76,
+          "duration": 4.04,
+          "text": "Every money action goes through the"
+        },
+        {
+          "start": 182.36,
+          "duration": 4.76,
+          "text": "Solana program before the token moves."
+        },
+        {
+          "start": 184.8,
+          "duration": 3.8,
+          "text": "The UI is not the guard, the capital"
+        },
+        {
+          "start": 187.12,
+          "duration": 3.6,
+          "text": "path is."
+        },
+        {
+          "start": 188.6,
+          "duration": 4.36,
+          "text": "The rule lives in the Solana program"
+        },
+        {
+          "start": 190.72,
+          "duration": 4.16,
+          "text": "that moves the demo capital, not in the"
+        },
+        {
+          "start": 192.96,
+          "duration": 4.96,
+          "text": "UI."
+        },
+        {
+          "start": 194.88,
+          "duration": 5.84,
+          "text": "A used permission, a stale nonce, or the"
+        },
+        {
+          "start": 197.92,
+          "duration": 5.68,
+          "text": "wrong request hash is refused before any"
+        },
+        {
+          "start": 200.72,
+          "duration": 5.52,
+          "text": "transfer. The notional is recomputed"
+        },
+        {
+          "start": 203.6,
+          "duration": 5.28,
+          "text": "from signed Pyth prices and must match"
+        },
+        {
+          "start": 206.24,
+          "duration": 4.68,
+          "text": "the approval."
+        },
+        {
+          "start": 208.88,
+          "duration": 5.64,
+          "text": "The permission is consumed in the same"
+        },
+        {
+          "start": 210.92,
+          "duration": 3.6,
+          "text": "instruction as the transfer."
+        },
+        {
+          "start": 215.88,
+          "duration": 4.56,
+          "text": "The durable object mirrors the exact"
+        },
+        {
+          "start": 218.24,
+          "duration": 5.24,
+          "text": "action check and deduplicates with item"
+        },
+        {
+          "start": 220.44,
+          "duration": 3.04,
+          "text": "potency keys."
+        },
+        {
+          "start": 224.76,
+          "duration": 6.6,
+          "text": "This exact sequence ran on Solana devnet"
+        },
+        {
+          "start": 227.48,
+          "duration": 7.84,
+          "text": "in CI with real signatures."
+        },
+        {
+          "start": 231.36,
+          "duration": 8.16,
+          "text": "$11 refused, 12 executed, key seven"
+        },
+        {
+          "start": 235.32,
+          "duration": 7.48,
+          "text": "stays seven, replay refused. 87 back-end"
+        },
+        {
+          "start": 239.52,
+          "duration": 5.96,
+          "text": "tests and 58 web tests pass, negative"
+        },
+        {
+          "start": 242.8,
+          "duration": 4.88,
+          "text": "paths included."
+        },
+        {
+          "start": 245.48,
+          "duration": 5.12,
+          "text": "The phones earlier used a local replay"
+        },
+        {
+          "start": 247.68,
+          "duration": 5.4,
+          "text": "of the API. These devnet transactions"
+        },
+        {
+          "start": 250.6,
+          "duration": 5.2,
+          "text": "are real."
+        },
+        {
+          "start": 253.08,
+          "duration": 6.6,
+          "text": "Refusal and uncertainty are first-class"
+        },
+        {
+          "start": 255.8,
+          "duration": 4.88,
+          "text": "outcomes. Allow, refuse, pending,"
+        },
+        {
+          "start": 259.68,
+          "duration": 3.12,
+          "text": "unknown."
+        },
+        {
+          "start": 260.68,
+          "duration": 3.56,
+          "text": ">> And real failures stay in the record"
+        },
+        {
+          "start": 262.8,
+          "duration": 4.28,
+          "text": "instead of being hidden behind a"
+        },
+        {
+          "start": 264.24,
+          "duration": 5.08,
+          "text": "prettier demo."
+        },
+        {
+          "start": 267.08,
+          "duration": 4.84,
+          "text": ">> Here is what is proven and what is not"
+        },
+        {
+          "start": 269.32,
+          "duration": 2.6,
+          "text": "claimed."
+        },
+        {
+          "start": 275.08,
+          "duration": 4.16,
+          "text": "Solana makes financial assets"
+        },
+        {
+          "start": 276.72,
+          "duration": 4.28,
+          "text": "programmable. Cresco makes authority"
+        },
+        {
+          "start": 279.24,
+          "duration": 4.4,
+          "text": "over those assets programmable for"
+        },
+        {
+          "start": 281.0,
+          "duration": 2.64,
+          "text": "humans."
+        }
+      ],
+      "meta": {
+        "title": "CRESCO Technical Demo: Solana Stocklana 2026 | Onchain Financial Boundaries",
+        "author": "Faadil Boussari",
+        "upload_date": "2026-09-25T22:26:44-07:00",
+        "duration_seconds": 282,
+        "description": "CRESCO explores progressive financial agency: giving young people the ability to learn and act independently inside explicit family-set financial boundaries.\n\nThis technical demo shows how CRESCO turns those boundaries into enforceable rules on Solana."
+      }
+    }
+  },
+  "github": {
+    "url": "https://github.com/Faadil1/cresco",
+    "full_name": "Faadil1/cresco",
+    "created_at": "2026-09-23T15:12:56Z",
+    "pushed_at": "2026-10-22T12:32:40Z",
+    "stars": 1,
+    "forks": 1,
+    "languages": {
+      "JavaScript": 687020,
+      "TypeScript": 588907,
+      "Rust": 88511,
+      "Python": 10363,
+      "CSS": 7647
+    }
+  },
+  "git": {
+    "total_commits": 1078,
+    "first_commit": "2026-09-23T08:15:10-07:00",
+    "last_commit": "2026-10-22T08:32:40-04:00",
+    "before_start": 0,
+    "during": 778,
+    "after_deadline": 300,
+    "authors": {
+      "Faadil1": 1035,
+      "Claude": 40,
+      "Faadil Boussari": 1,
+      "github-actions[bot]": 1,
+      "Ukachi Benita": 1
+    },
+    "additions": 860709,
+    "deletions": 772694,
+    "branches": [
+      "* main",
+      "remotes/origin/HEAD -> origin/main",
+      "remotes/origin/audit/cresco-live-after-pr53-20261012",
+      "remotes/origin/audit/worlds-fair-reality-p0-2026-10-11",
+      "remotes/origin/claude/about-readme-submission-2026-10-12",
+      "remotes/origin/claude/campaign-evidence-2026-10-12",
+      "remotes/origin/claude/devnet-fund-wallet-2026-10-12",
+      "remotes/origin/claude/enforcement-truth-2026-10-12",
+      "remotes/origin/claude/family-app-refresh-2026-10-12",
+      "remotes/origin/claude/fix-program-id-2026-10-12",
+      "remotes/origin/claude/fog-ink-blue-design-2026-10-12",
+      "remotes/origin/claude/integrations-and-ui-2026-10-12",
+      "remotes/origin/claude/judge-readme-2026-10-12",
+      "remotes/origin/claude/live-hermes-prices-2026-10-12",
+      "remotes/origin/claude/phantom-live-record-2026-10-12",
+      "remotes/origin/claude/principal-wallet-guardian-2026-10-12",
+      "remotes/origin/claude/readme-short-pitch-2026-10-13",
+      "remotes/origin/claude/readme-videos-2026-10-13",
+      "remotes/origin/claude/release-lock-and-tester-kit-2026-10-12",
+      "remotes/origin/claude/simple-journey-2026-10-12",
+      "remotes/origin/claude/submission-kit-2026-10-12",
+      "remotes/origin/claude/untrack-node-modules-2026-10-12",
+      "remotes/origin/claude/wallet-guardian-cosign-fix-2026-10-12",
+      "remotes/origin/claude/worlds-fair-operator-principal-workflow-2026-10-12",
+      "remotes/origin/design/cresco-human-editorial-unified-20261012",
+      "remotes/origin/design/cresco-human-illustration-depth-v2-20261012",
+      "remotes/origin/feat/worlds-fair-exception-request-lifecycle-v1",
+      "remotes/origin/feature/cresco-cloudflare-frontend-v1",
+      "remotes/origin/feature/worlds-fair-operator-principal-backend-v1",
+      "remotes/origin/feature/worlds-fair-orca-v1",
+      "remotes/origin/fix/cresco-cloudflare-cors-auth-recovery-v1",
+      "remotes/origin/fix/cresco-live-editorial-visual-qa-20261012",
+      "remotes/origin/fix/cresco-workspace-read-access-devnet-budget-20261021",
+      "remotes/origin/fix/worlds-fair-dynamic-devusdc-refill-v1-clean",
+      "remotes/origin/fix/worlds-fair-fresh-quote-context-v2-clean",
+      "remotes/origin/fix/worlds-fair-hosted-confirmation-v1",
+      "remotes/origin/fix/worlds-fair-live-reliability-observability-v1",
+      "remotes/origin/fix/worlds-fair-mintinfo-read-retry-v1-clean",
+      "remotes/origin/fix/worlds-fair-orca-context-read-retry-v1",
+      "remotes/origin/fix/worlds-fair-orca-mintinfo-read-retry-v1-clean",
+      "remotes/origin/fix/worlds-fair-orca-quote-pool-null-retry-v1-clean",
+      "remotes/origin/fix/worlds-fair-orca-quote-read-backoff-v1",
+      "remotes/origin/fix/worlds-fair-orca-safe-batch-reads-v1-clean",
+      "remotes/origin/fix/worlds-fair-orca-safe-mint-batch-null-v1-clean",
+      "remotes/origin/fix/worlds-fair-orca-whirlpool-read-retry-v1-clean",
+      "remotes/origin/fix/worlds-fair-partial-receipt-pyth-retry-v1",
+      "remotes/origin/fix/worlds-fair-post-swap-orca-refresh-v1",
+      "remotes/origin/fix/worlds-fair-preflight-read-backoff-v1",
+      "remotes/origin/fix/worlds-fair-quote-cause-diagnostic-v1-clean",
+      "remotes/origin/fix/worlds-fair-read-rpc-retry-ownership-v1",
+      "remotes/origin/fix/worlds-fair-reconcile-exact-allowance-20261011",
+      "remotes/origin/fix/worlds-fair-retry-observability-v2-clean",
+      "remotes/origin/fix/worlds-fair-unknown-run-quarantine-v1",
+      "remotes/origin/integration/cresco-auto-canon-pbpd-finisher-20261022",
+      "remotes/origin/integration/cresco-codex-gemini-cursor-auto-routing-20261022",
+      "remotes/origin/integration/cresco-unified-product-entry-20261012",
+      "remotes/origin/integration/worlds-fair-recovery-multirole-v1",
+      "remotes/origin/main",
+      "remotes/origin/ops/cresco-ui-worker-readonly-preflight-20261012",
+      "remotes/origin/ops/worlds-fair-public-promotion-2026-10-04",
+      "remotes/origin/review/worlds-fair-operator-workflow-api-v1",
+      "remotes/origin/state/canonical-baseline-0-1-56",
+      "remotes/origin/visual-lab/bit-living-key",
+      "remotes/origin/visual-lab/bit-stretch",
+      "remotes/origin/visual-lab/family-chat",
+      "remotes/origin/visual-lab/first-pass",
+      "remotes/origin/visual-lab/key-island",
+      "remotes/origin/visual-lab/shear-line",
+      "remotes/origin/visual-lab/stay-in-key"
+    ],
+    "tags": [],
+    "pre_start_files": [],
+    "file_changes": 13757,
+    "pre_start_commit_count": 0,
+    "last_pre_start_commit": null,
+    "last_pre_start_date": null,
+    "first_commit_subject": "chore: initialize KEYS candidate B",
+    "first_commit_hash": "938e43eaf819e4d4dffe7948cd5525d76df2ff7e"
+  },
+  "onchain_artifacts": [
+    "Anchor program for the September family build: `ABjE6V5q9VbD3CAHDXxvztY5kXQmDXHRcEP1kZ4KSSfk` (Devnet).",
+    "World's Fair program (post-hackathon continuation): `7pgPuPZSUUtFcvFtVGmS3piCE1bHY35kjb14vct9v45Z` (Devnet).",
+    "Showcase Devnet transaction: `5QH3cn1ReQTaK4bvSc2wiwmXhzi8jFKJkKzoLWNndJTbgNS1cSDTKMf8sU8B7FXazu5nHhc1ubAP7ZpYBe9otFE3` (instruction `ExecuteSwapOnceWithPyth`).",
+    "16 unique Devnet explorer transaction links in README/evidence/docs."
+  ],
+  "demo_liveness": {
+    "url": "https://cresco-lac.vercel.app/",
+    "http_status": "200",
+    "final_url": "https://cresco-lac.vercel.app/",
+    "bytes": "49130",
+    "title": "Cresco | Your Key. Your decisions."
+  },
+  "onchain_verification": {
+    "programs": [
+      "ABjE6V5q9VbD3CAHDXxvztY5kXQmDXHRcEP1kZ4KSSfk",
+      "7pgPuPZSUUtFcvFtVGmS3piCE1bHY35kjb14vct9v45Z"
+    ],
+    "cluster": "devnet",
+    "exists": true,
+    "executable": true,
+    "showcase_tx": "5QH3cn1ReQTaK4bvSc2wiwmXhzi8jFKJkKzoLWNndJTbgNS1cSDTKMf8sU8B7FXazu5nHhc1ubAP7ZpYBe9otFE3",
+    "showcase_time": "2026-10-12T19:46:02Z",
+    "showcase_instruction": "ExecuteSwapOnceWithPyth",
+    "mainnet": false
+  }
+}

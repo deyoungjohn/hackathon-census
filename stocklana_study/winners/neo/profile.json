@@ -1,0 +1,223 @@
+{
+  "id": "018d4a14-6216-4b33-9c76-f903c6d0eee6",
+  "project_name": "Neo",
+  "slug": "neo",
+  "status": "winner",
+  "is_public": false,
+  "winner": {
+    "place": 3,
+    "prize_usdc": 15000.0,
+    "bounty_track": null
+  },
+  "builder": {
+    "username": "l0ste",
+    "name_hidden": false,
+    "wallet": "2uESnwhDVSPDZCBhegfUxjRNs5vxLh243QpyMGPmda88",
+    "avatar_url": null
+  },
+  "team_members": [],
+  "submitted_at": "2026-09-25T19:07:31.876Z",
+  "created_at": "2026-09-25T13:42:24.958Z",
+  "short_description": "Neo is a personal finance app that gives anyone outside the US access to US stocks. \n\nSpend, Save or pick a portfolio of stocks and ETFs, and Neo buys it and keeps it balanced.",
+  "long_description": "## What Neo is\n\nNeo is a mobile personal finance app with three products:\n\n1. **Spending.** An everyday account for paying and sending money to other people.\n2. **Savings.** An account for most of your money, protected by stronger checks than Spending.\n3. **Investing.** Ready-made portfolios of US stocks and ETFs that Neo buys and keeps balanced for you.\n\nAll balances are in US dollars.\n\n## Who it's for\n\nPeople outside the US who want to invest in US companies and can't do it easily today. \n\nA local broker may not offer US stocks. The minimums or fees may be too high for small amounts. Opening a foreign brokerage account may take paperwork they can't complete. Neo needs none of this. You can start with a few dollars.\n\n## Your account\n\nWhen you signup, you're prompted to log-in or register with an email. \n\nAfter that, you're prompted to create 3 \"keys\":\n- **Your phone:** a key in its secure chip, unlocked with your face.\n- **Your email:** a key held by a provider, unlocked with a code sent to you.\n- **Your cloud backup:** a key saved in your own iCloud or Google account.\n\nNote: you'll never create any Keypair and you'll never need a secret key.\n\n### Recovery\n\n**Lost your phone?** Install Neo on a new phone, enter the code sent to your email, and sign in to your iCloud or Google account. You can spend again within minutes. Savings unlocks after your waiting period (48 hours by default). If someone else started the recovery, you get an alert and can cancel it during that wait.\n\n**Lost your email or cloud account?** Replace it from your phone. Everything keeps working in the meantime.\n\n### Freeze\n\nIf your phone is stolen, any one of your keys can freeze the account. Spending stops and every pending payment is cancelled. Unfreezing waits your Security Hold, so a thief can't undo it.\n\n### Inheritance\n\nName the people who should get your account if you die or become incapacitated, and how many of them must agree. They can take over only after a long waiting period, and you can cancel at any point during it.\n\n### Custody\n\nNeo doesn't hold your money. Your accounts are on Solana and controlled by your keys. Neo builds each transaction, and nothing leaves your accounts without your approval.\n\n### Fees and funding\n\nNeo pays every network fees so you can hold only USDC and no SOL.\n\n## Spending and Savings\n\nKeep a little in Spending for daily life and the rest in Savings, out of reach of anyone who steals your phone or against wrench attacks.\n\n**Spending** works like a debit account. Pay or send money with your face, fingerprint or passcode.\n\n**Savings** is instant for the things you do often:\n- moving money into Spending, up to a daily limit you set;\n- moving money between your own accounts, including your portfolios;\n- paying people you've saved as trusted.\n\nPaying someone new is where theft happens, so it takes more. There are two ways to do it:\n- **Confirm it on a second device** that you keep away from your phone: a family member's phone, a printed QR code or a security key. This works up to a daily amount.\n- **Wait.** The payment waits 24 hours, 48 hours or 7 days (you choose the length). You get an alert and can cancel it during that time.\n\nSaving a new trusted recipient or changing your security settings waits the same way.\n\nSo someone who steals your phone can take at most your Spending balance and one day's limit. Neither account has fees.\n\n## Investing\n\nPick a portfolio, add dollars, and Neo buys it and keeps it balanced.\n\n**What you own.** Each portfolio is a set of US stocks and ETFs around a theme, like AI, robotics or cars, with a target weight for each (e.g. 60% S&P 500, 40% Nvidia). \n\n**How Neo manages it.** Add dollars and Neo buys the stocks at their target weights. Over time some stocks grow faster than others, so Neo sells a little of what grew and buys what fell behind. You choose how often it does this.\n\n**What Neo is allowed to do.** Each portfolio has its own onchain guardrail so Neo can only swap dollars and the portfolio's stocks. Nothing else.\n\n**Getting money out.**\n- **Withdraw any amount, anytime.** Neo sells a little of each stock so the weights stay right, and you receive exactly what you asked for.\n- **Cash out.** Neo sells everything, sends the dollars to Spending, and its permission to trade ends.\n\n**Costs.** Neo takes 0.2% of each trade it makes to buy or rebalance. Withdrawing and cashing out are free. A trade can fill up to 0.5% away from the quoted price. Anything worse is rejected.\n\n**Fixed holdings.** Neo can adjust a portfolio's weights, but never which stocks it holds. A different set of stocks is a new portfolio, and you decide whether to join.",
+  "links": {
+    "platform": "https://hackathons.solana.com/hackathons/stocklana/projects/018d4a14-6216-4b33-9c76-f903c6d0eee6",
+    "github": null,
+    "demo": "https://neo.blueshift.gg/",
+    "pitch_video": "https://www.loom.com/share/9527612e96504ebca1f9c32049c6fbed",
+    "technical_video": "https://www.loom.com/share/53e685a9bd4248fcb5cce0e03d957475"
+  },
+  "bounty_ids": [
+    "c0ba28e9-3ee1-497a-9d1d-91db95a8c475",
+    "dab2d4a7-15dc-48c1-914e-062bb380f813"
+  ],
+  "bounties": [
+    "Best Use of PreStocks",
+    "Best Use of Tessera, Pre-IPO stocks"
+  ],
+  "bounty_winner_confirmed": [],
+  "page_links": [
+    {
+      "text": "@l0ste",
+      "href": "/u/l0ste"
+    },
+    {
+      "text": "Stocklana",
+      "href": "/hackathons/stocklana"
+    },
+    {
+      "text": "Demo",
+      "href": "https://neo.blueshift.gg/"
+    },
+    {
+      "text": "Pitch Video",
+      "href": "https://www.loom.com/share/9527612e96504ebca1f9c32049c6fbed"
+    },
+    {
+      "text": "Technical Video",
+      "href": "https://www.loom.com/share/53e685a9bd4248fcb5cce0e03d957475"
+    }
+  ],
+  "submission_page": "/home/dell/Projects/tests/stocklana/stocklana_study/winners/neo/submission_page.md",
+  "videos": {
+    "pitch": {
+      "url": "https://www.loom.com/share/9527612e96504ebca1f9c32049c6fbed",
+      "name": "NEO -- launch video",
+      "duration_ms": 7233,
+      "description": null,
+      "transcription_status": "no_audio",
+      "transcript_url": null,
+      "captions_url": null,
+      "segments": []
+    },
+    "technical": {
+      "url": "https://www.loom.com/share/53e685a9bd4248fcb5cce0e03d957475",
+      "name": "NEO -- technical Walktrough",
+      "duration_ms": 325600,
+      "description": "This Loom presents Neo, a self-custody app designed to feel like a bank account while hiding crypto complexity. It keeps funds fully on chain and uses a hot wallet keeper based on biometrics on the device plus an email signer for moving funds from custody to an OP wallet, with a user-set spending limit of up to a base amount plus $1,000. Access to call storage requires both a biometric signer and email signer, and a backup signer handles device resets. Neo also sponsors all Solana gas and supports fast indexing for near 400 millisecond updates, while enabling automated rebalancing of USDC index funds without the keeper ever taking custody.",
+      "transcription_status": "success",
+      "transcript_url": "https://cdn.loom.com/os/loom-media-metadata/loom/0303ab82-4e96-4b5e-ba13-d51e15ce58ec/639a8e94-d6fa-41fd-99c9-2dcf53d5f8d3/mediametadata-transcription-53e685a9bd4248fcb5cce0e03d957475-1.json/binary?authToken=eyJraWQiOiJtaWNyb3MtZ3JvdXAvdGRwLW9zLWFyY2hldHlwZS9iMHJxajByZGQ4MHBsNmE4IiwiYWxnIjoiUlMyNTYifQ.eyJicyI6Imxvb20tbWVkaWEtbWV0YWRhdGEiLCJhdWQiOiJ0ZHAtb3MtYXJjaGV0eXBlIiwibmJmIjoxNzkyNzcyOTc5LCJ0aSI6Ijg4MWE0YTE0LWQwZmMtNDBmNC1hY2I3LWE4MzQ5NzlkYzBhNSIsImFkaSI6Imxvb20vbG9vbSIsImlzcyI6Im1pY3Jvcy1ncm91cC90ZHAtb3MtYXJjaGV0eXBlIiwicGlkIjoiMmQ0YjhlZjMtODAzOC00ZmJlLTkwYmEtOTExMjE5M2JjMjAzIiwid2EiOiJmYWxzZSIsIm9pZCI6Im1lZGlhbWV0YWRhdGEtdHJhbnNjcmlwdGlvbi01M2U2ODVhOWJkNDI0OGZjYjVjY2UwZTAzZDk1NzQ3NS0xLmpzb24iLCJleHAiOjE3OTI3NzM1NzksImlhdCI6MTc5Mjc3Mjk3OSwianRpIjoiMTJlYWU3YjctYWQzMy00YWM3LTg2YjAtNjVhOTBmNzc0MjgzIn0.BCABt_MLFzgtMOiaJyQq2pfzJE8YgjC_aNxG_oVdSEUglqnCdOIDXOvHdQtL7ZTAy-FdQeA2f1NZZUsthScm8GKwl13jqtYrDi9PmokxyrSW7CqPmqoIRJYaIzH4NmA3vJZp7ZLVQLPxzxqM8LW1zgexYFTTI4swpTemmcB4A_3cy2_zZrLync-9a5b3p8P3ywQj22-Jgi9sV4dYtqNiKRXKbqpqxajcBTR5TybSt3XwRtdKddj4HsMy6xAxi9SUhrXdDamnjBBN0YjDzw7dBTUXHC3aKPY2S9NlzzPsfxge1R6i8vH_MnMIVl3SRaznrlz9u4G5ogKP9pq-UJtJHg&Expires=1792773580&Signature=WEA3PT9YtcGyuF1YW9IgN4COpbieAEGo1f9IwqFsDi1LATJl8-NQXOB%7EUjb88nkGloBeXaoFKv9-P9WC%7EUd1wHv-nGZcOnIW9fMwUExvOa5FGc9B9brXjwpQtTMuBS34xJhVLG7JGa7bM-nEOyczwGfE8EDytAWuWHXDyCsK7f68t1BfBvtczbiaGNSzrM0qfD3gVqnQ0vTaWPpJ6SRYfDxtr5SLuYJdqVF93C3OBLjR5Lm6sZ3BKF35Jyahd%7EYOuX52sNNqhsanCiOuQ7xG-SE5L09U2y8F5bveqv2t56ptWWaCBWaF4IEI%7ENb3wfEmZcS2auNyIemyjmeJ%7EMMIUQ__&Key-Pair-Id=KQOSYIR44AIC0",
+      "captions_url": "https://cdn.loom.com/os/loom-media-metadata/loom/0303ab82-4e96-4b5e-ba13-d51e15ce58ec/639a8e94-d6fa-41fd-99c9-2dcf53d5f8d3/mediametadata-captions-53e685a9bd4248fcb5cce0e03d957475-1.vtt/binary?authToken=eyJraWQiOiJtaWNyb3MtZ3JvdXAvdGRwLW9zLWFyY2hldHlwZS9iMHJxajByZGQ4MHBsNmE4IiwiYWxnIjoiUlMyNTYifQ.eyJicyI6Imxvb20tbWVkaWEtbWV0YWRhdGEiLCJhdWQiOiJ0ZHAtb3MtYXJjaGV0eXBlIiwibmJmIjoxNzkyNzcyOTc5LCJ0aSI6IjAyOGJlNzE0LTdhYzAtNGEyZS1hNWU4LWQxYTBiYTIyZjBlNSIsImFkaSI6Imxvb20vbG9vbSIsImlzcyI6Im1pY3Jvcy1ncm91cC90ZHAtb3MtYXJjaGV0eXBlIiwicGlkIjoiMmQ0YjhlZjMtODAzOC00ZmJlLTkwYmEtOTExMjE5M2JjMjAzIiwid2EiOiJmYWxzZSIsIm9pZCI6Im1lZGlhbWV0YWRhdGEtY2FwdGlvbnMtNTNlNjg1YTliZDQyNDhmY2I1Y2NlMGUwM2Q5NTc0NzUtMS52dHQiLCJleHAiOjE3OTI3NzM1NzksImlhdCI6MTc5Mjc3Mjk3OSwianRpIjoiZjczNjczMTYtMzJiNC00NjI4LWE1ZDUtODVmZDdmOTFhNzZhIn0.mGTy3syXYpN6NMe_wRR6GnvfM659BQD7W5-rtjRPzxbKn1FTW7P7FlltmvklHhqgedmm_G1l1T5NY-xwoRufWLWeSOGoR9XsxCYnKPikN4meU5mT8OcM3zt8ZGaNL1YNb078GQf6r1NZgKrLnRFb3pVRb6k5aUXhfkKrJJOvh0YQnVPDNl5uMOAyZDri1YLeCRnGofTZcALC3V-3wZ1Fnqf7NyI_KnekWEaxM3_WWlnVsu0f91YM6XjMO4H5BHo596a-GEB9ZVSHkhDnHOsaNz5AAj3eZfsOH-rNZJ1dZ_LRKOMOmCjiJOo6Pd73OHA6oDxntwWkzz3htQ0msjq7jQ&Expires=1792773580&Signature=RRBxXO6uBJTSNvie%7EdaOaWerWw9oBWInuG4lT5bYkZZJP5UUAiBOmJqyy6dfywAhLW54EGIXCsMd0bihaTbub1AZh3VBkOOtfFM8zDzoLuhSVi-L0i3GoGstLhjn1lKCRzXTsVHQdwH5RmLlQOj4cggzvdiQ1jauhfmCYbcWPhMM3SjYykhn-Oj6SMfvbls9zTF2TWc4IDMTTrNJPot7lkdARvj7knAZs1cnUrSHfx1Lhe7vcznpFgnhaXhZfcXF4yCv1CvVRxnbIUOVhs9t-ymHVYqA98gcZewuVN6jo2mH1XQOyZMw4K0WaVKYlqE9XmOHkYW6xzq%7EgZyH%7E4Siig__&Key-Pair-Id=KQOSYIR44AIC0",
+      "transcript_raw_keys": [
+        "phrases",
+        "schemaVersion"
+      ],
+      "segments": [
+        {
+          "start": 0.66,
+          "text": "Hey guys, I'm Leo, one of the founder BlueShift and there I'm here to present our new app that is called Neo and it's a self-custody that behaves like bank account."
+        },
+        {
+          "start": 9.28,
+          "text": "So I was always being a fan of views and like, the user experience and everything and I thought about it, that's probably the perfect way of actually onboarding normies."
+        },
+        {
+          "start": 18.04,
+          "text": "And so, what do we actually do great on blockchain is we hide all the crypto stuff and we actually give them all the value."
+        },
+        {
+          "start": 24.66,
+          "text": "And so for this reason pretty much the all infrastructure is we don't take custody of anything from the user. Everything is fully on chain, all their settings, all the key pairs and all their secret key, everything."
+        },
+        {
+          "start": 41.86,
+          "text": "But the real cache is like there is not a single secret key. So we use, first of all, the hot wallet, the hot wallet keeper is actually a pasky."
+        },
+        {
+          "start": 52.64,
+          "text": "So this means that it It sits inside of your device and you can use biometrics or you can use whatever iPhone or Google actually allow you to use."
+        },
+        {
+          "start": 62.48,
+          "text": "Second of all, there is an email signer, so we use that to move funds from the coasters. So we have an op wallet and a co-bullet, pretty much the op wallet can spend up to whatever it is inside of it plus a thousand dollar of limits that can be set by any user."
+        },
+        {
+          "start": 80.78,
+          "text": "and then we have the call storage where all the other money sits in and so to actually access the call storage you need to both use your white matrix and your email signer."
+        },
+        {
+          "start": 92.46,
+          "text": "Third we have the backup signer that is used for example when you trade your device and you want to reset your saving signer or your Paskey on the on the new app."
+        },
+        {
+          "start": 104.08,
+          "text": "For that pretty much we as a set we use P256 so we use facety pretty much to run any structure."
+        },
+        {
+          "start": 112.5,
+          "text": "Every action that you want to take, it takes your biometric, it uses it, send a transaction. And the cool thing is that we completely sponsor all the soul for everybody."
+        },
+        {
+          "start": 121.76,
+          "text": "So there is no fee payer, you don't need to pay soul on rent, you don't need to pay soul on like transfer, you don't need to pay soul on like actually buying the stocks."
+        },
+        {
+          "start": 129.96,
+          "text": "Everything is fully done. So you can only use the C. And the cool thing is that we actually the positive you can actually the positive use the C from any chain onto Solana could then just use it so you don't need to care about that at all."
+        },
+        {
+          "start": 142.8,
+          "text": "The article thing is like pretty much we have a very very fast indexor underhood where we can stream pretty much all the thing without any duplicates so we could get for example if you receive money we could get that into 400 milliseconds or if you send something if you buy something that's for a 400"
+        },
+        {
+          "start": 160.32,
+          "text": "millisecond to feel very very snappy on the hat. And the other cool thing that we do is pretty much, and it's the whole product for the Destauclana Acton is pretty much, we create a full index where nobody needs to do anything."
+        },
+        {
+          "start": 175.88,
+          "text": "So what does that mean? Pretty much, the way that a policy works is that you can delegate a key pair or something to actually act on your behalf, act to a limit, it, and we're very specifically."
+        },
+        {
+          "start": 191.52,
+          "text": "So in this occasion, for example, me, the admin, creates an index where you could actually invest. What the user do only is deposit their USDC."
+        },
+        {
+          "start": 203.02,
+          "text": "And once they're deposit USDC, we create a positive for them that says, hey, look at this USDC into this account."
+        },
+        {
+          "start": 210.3,
+          "text": "You can rebalance up to that amount of USDC into different index fund based on whatever display is of the index."
+        },
+        {
+          "start": 219.22,
+          "text": "And the cool thing about that is that the keeper can never steal those assets. It's never in custody of those assets."
+        },
+        {
+          "start": 225.9,
+          "text": "The only thing that could happen is what's getting hacked. It's because we have bigger problem than my $100 of stocks inside of my basket."
+        },
+        {
+          "start": 236.86,
+          "text": "The other cool thing that we do is that every day, at the same hour, to remarket open so we don't get a huge slippage, we pretty much rebalance all the stocks that are in the basket because it could be possible that, for example, the pre-suff of un-tropic just pumped so much."
+        },
+        {
+          "start": 254.14,
+          "text": "And so if we want to maintain the same split, we need to sell a little bit of un-tropic and buy another of the other stock that is in the basket."
+        },
+        {
+          "start": 261.58,
+          "text": "And this is completely done automatically by our rebalancer and the hood. And pretty much the cool thing is that we actually designed back into being able to automate whatever you want."
+        },
+        {
+          "start": 273.12,
+          "text": "So we're launching the first thing with the index funds, but in the future you could pretty much automate everything. Think about DCA, think about buying a deposit into a landing market, whenever I received money, this had to buy, like the price goes under a certain flow, and this is fully done with "
+        },
+        {
+          "start": 294.02,
+          "text": "like a single rebalancer key. Never custody of the funds, very, very safe because we could actually explain extremely well what the should be."
+        },
+        {
+          "start": 302.24,
+          "text": "So the rebalancer, even in fact, can never actually touch those money. So yeah, Neo, it's the self-casi, the B.A. exact bank account, and it's user-granteuratority and pretty much anything on chain that could actually use without custody of any funds and without with a field that is full Web2."
+        },
+        {
+          "start": 321.38,
+          "text": "And if you want to look at the field, you can you can see it in the demo."
+        }
+      ]
+    }
+  },
+  "demo_liveness": {
+    "url": "https://neo.blueshift.gg/",
+    "http_status": "200",
+    "final_url": "https://neo.blueshift.gg/",
+    "bytes": "20933",
+    "title": ""
+  },
+  "github": {
+    "url": null,
+    "note": "No public repository submitted"
+  },
+  "git": {
+    "available": false,
+    "reason": "No public repository"
+  },
+  "onchain_verification": {
+    "program": null,
+    "cluster": "unknown",
+    "exists": false,
+    "mainnet": false,
+    "note": "no code published"
+  }
+}
