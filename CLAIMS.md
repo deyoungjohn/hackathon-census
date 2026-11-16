@@ -8,7 +8,6 @@ Scope examples: `research: DoraHacks, 2026-10 results`, `research: deferred queu
 
 | Agent ID | Scope | Files to change | Claimed | Notes |
 |---|---|---|---|---|
-| claude-lead | Monad Metropolis: add winners to census; winners-vs-field study from GitHub-found entrants | `2026_10_29_nimiq_update/` canonical and derived files, `special-events/monad-metropolis-10-2026/`, docs | 2026-11-16 | Non-winners: READMEs only, by user instruction |
 
 ## Closed claims
 
@@ -19,3 +18,4 @@ Scope examples: `research: DoraHacks, 2026-10 results`, `research: deferred queu
 | claude-lead | Solana network backfill; MoonPay and Hedera discovery | 2026-10-29 | 2026-10-29 | 124 Solana records backfilled; Hedera Scaffold-HBAR bounty added (1/5); MoonPay PayBox deferred pending grand prize. Now 85/465. |
 | claude-lead | Continuous-census rule; BNB Hack Tokenized Stocks; window-held rechecks | 2026-10-29 | 2026-10-29 | BNB Tokenized Stocks (1/5) and Superteam RtC MVP (1/10) added; 3 rechecks still deferred. Now 87/480. |
 | claude-lead | wire in stocklana_study; Stocklana bounty units; deferred-queue rechecks; remove 2026_10_23_stocklana_update | 2026-11-06 | 2026-11-16 | Study pack moved to special-events/stocklana-09-2026; Meteora DBC, PreStocks, Tessera bounties added (3/9); Roster and Clawpump corrected; MoonPay, BNB Build the Era, IBM Bob, Arduino still deferred. Now 90/489. |
+| claude-lead | Monad Metropolis: add winners to census; winners-vs-field study from GitHub-found entrants | 2026-11-16 | 2026-11-16 | 22 units / 43 records added (now 112/532); study of 574 non-winners in special-events/monad-metropolis-10-2026. |

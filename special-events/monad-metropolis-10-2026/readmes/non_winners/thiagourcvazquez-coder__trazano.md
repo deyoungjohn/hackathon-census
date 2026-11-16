@@ -1,0 +1,67 @@
+# TRAZANO
+
+**Trazabilidad onchain de la cadena del tabaco salteño, con cálculo y reparto automático del Fondo Especial del Tabaco (FET).**
+
+Proyecto para **Monad Metropolis** — Track 04: Trust, Identity & AI Infrastructure.
+
+---
+
+## El problema
+
+El FET se financia con un impuesto de ~7% sobre cada pack de cigarrillos vendido, declarado por las propias cigarreras. El sector denuncia que ~40% de las operaciones están subfacturadas: ~US$700M/año que no llegan a productores, seguridad social ni a los 60 municipios de Salta.
+
+En septiembre de 2026 los productores pidieron públicamente **QR de trazabilidad en los paquetes** (El Tribuno, La Nación, 17–21 sep 2026). Este proyecto implementa esa demanda.
+
+## Qué hace
+
+- **Cadena de custodia firmada por ambas partes** en cada tramo: productor → acopio → cigarrera → pack con QR. El contrato fuerza la topología: la hoja solo puede ir al acopio, el procesado solo a la cigarrera.
+- **Balance de masa**: los packs declarados se contrastan con el tabaco que efectivamente entró a la cadena.
+- **Aporte al FET calculado por contrato**: se compara lo esperado vs. lo depositado y la discrepancia queda pública.
+- **Reparto automático 60/30/10** (provincia / municipios / productores) sin que nadie toque los fondos.
+- **Monitor de anomalías**: un agente lee los eventos, detecta inconsistencias y las eleva onchain con la identidad firmada del inspector — atribuibles y verificables en el explorador.
+
+## Estructura
+
+| Carpeta | Contenido |
+|---|---|
+| `contracts/` | `ActorRegistry`, `BatchRegistry`, `FETVault`, `AlertRegistry`, `MockUSD` — Hardhat, Solidity 0.8.24 |
+| `worker/` | Monitor de anomalías: detecta y eleva alertas onchain firmadas por el inspector |
+| `app/` | Next.js: panel del inspector, vista pública del pack (QR), acciones por rol |
+| `evaluation/` | Metodología y sets sintéticos para validar el monitor |
+| `docs/` | Guía de demo y decisiones |
+
+## Correr la demo local
+
+```bash
+cd contracts && npm install   # una vez
+npm run node                  # terminal 1: nodo local
+npm run seed                  # terminal 2: deploy + escenario demo
+
+cd ../worker && npm install   # una vez
+node monitor.js               # terminal 3: monitor (o --once / --dry)
+
+cd ../app && npm install      # una vez
+npm run dev                   # terminal 4: http://localhost:3000
+```
+
+Tests: `cd contracts && npm test` (9 tests).
+
+## Deploy a Monad testnet
+
+```bash
+# contracts/.env con DEPLOYER_KEY=0x... (wallet NUEVA de hackathon,
+# fondeada con testnet MON desde https://faucet.monad.xyz)
+cd contracts
+npx hardhat run scripts/deploy-testnet.js --network monadTestnet
+```
+
+El script genera wallets nuevas para los actores, las fondea con gas, despliega los 5 contratos, corre el escenario y actualiza `worker/deployed.json` para que la app y el monitor apunten a testnet.
+
+## El escenario
+
+- **Lote #3 (honesto)**: 2.000 kg hoja → 1.800 kg procesado → 50.000 packs. FET completo, reparto ejecutado.
+- **Lote #6 (fraudulento)**: 900 kg procesados → declara 80.000 packs (los insumos soportan ~45.000 → `BALANCE_DE_MASA`) y aporta la mitad del FET esperado (→ `FET_INCOMPLETO`). Ambas alertas quedan onchain.
+
+## Límites honestos
+
+El registro **no impide mentir sobre los kg entregados en origen** (el problema del oráculo en el borde): hace la inconsistencia **visible y atribuible**. El despliegue real requiere un regulador y/o la Cámara del Tabaco operando el registro de actores. La conversión kg→packs es paramétrica (0,02 kg/pack, supuesto declarado).

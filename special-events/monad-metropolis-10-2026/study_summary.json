@@ -1,0 +1,241 @@
+{
+ "table": [
+  {
+   "signal": "Live app or demo link",
+   "Track & champion winners": 86,
+   "Cash bounty winners": 100,
+   "All cash winners": 96,
+   "Non-winners": 84
+  },
+  {
+   "signal": "Video link",
+   "Track & champion winners": 29,
+   "Cash bounty winners": 25,
+   "All cash winners": 26,
+   "Non-winners": 17
+  },
+  {
+   "signal": "Monad mainnet claim or explorer link",
+   "Track & champion winners": 14,
+   "Cash bounty winners": 70,
+   "All cash winners": 56,
+   "Non-winners": 32
+  },
+  {
+   "signal": "Testnet only",
+   "Track & champion winners": 71,
+   "Cash bounty winners": 30,
+   "All cash winners": 41,
+   "Non-winners": 60
+  },
+  {
+   "signal": "Contract address listed",
+   "Track & champion winners": 57,
+   "Cash bounty winners": 80,
+   "All cash winners": 74,
+   "Non-winners": 72
+  },
+  {
+   "signal": "Transaction link listed",
+   "Track & champion winners": 14,
+   "Cash bounty winners": 45,
+   "All cash winners": 37,
+   "Non-winners": 32
+  },
+  {
+   "signal": "Tests mentioned",
+   "Track & champion winners": 71,
+   "Cash bounty winners": 85,
+   "All cash winners": 81,
+   "Non-winners": 72
+  },
+  {
+   "signal": "Architecture / how-it-works section",
+   "Track & champion winners": 71,
+   "Cash bounty winners": 70,
+   "All cash winners": 70,
+   "Non-winners": 58
+  },
+  {
+   "signal": "Run-locally section",
+   "Track & champion winners": 29,
+   "Cash bounty winners": 55,
+   "All cash winners": 48,
+   "Non-winners": 44
+  },
+  {
+   "signal": "Problem / why section",
+   "Track & champion winners": 57,
+   "Cash bounty winners": 50,
+   "All cash winners": 52,
+   "Non-winners": 48
+  },
+  {
+   "signal": "Traction or user-testing claim",
+   "Track & champion winners": 14,
+   "Cash bounty winners": 15,
+   "All cash winners": 15,
+   "Non-winners": 12
+  },
+  {
+   "signal": "Any sponsor tech named",
+   "Track & champion winners": 71,
+   "Cash bounty winners": 100,
+   "All cash winners": 93,
+   "Non-winners": 84
+  },
+  {
+   "signal": "3+ sponsor techs named",
+   "Track & champion winners": 43,
+   "Cash bounty winners": 75,
+   "All cash winners": 67,
+   "Non-winners": 46
+  },
+  {
+   "signal": "Track declared",
+   "Track & champion winners": 29,
+   "Cash bounty winners": 40,
+   "All cash winners": 37,
+   "Non-winners": 36
+  },
+  {
+   "signal": "AI tool disclosed",
+   "Track & champion winners": 57,
+   "Cash bounty winners": 45,
+   "All cash winners": 48,
+   "Non-winners": 36
+  }
+ ],
+ "numbers": {
+  "Track & champion winners": {
+   "n": 7,
+   "median_readme_words": 1900,
+   "median_contract_addresses": 3,
+   "median_explorer_links": 2
+  },
+  "Cash bounty winners": {
+   "n": 20,
+   "median_readme_words": 2480.0,
+   "median_contract_addresses": 4.5,
+   "median_explorer_links": 6.0
+  },
+  "All cash winners": {
+   "n": 27,
+   "median_readme_words": 2210,
+   "median_contract_addresses": 4,
+   "median_explorer_links": 4
+  },
+  "Non-winners": {
+   "n": 574,
+   "median_readme_words": 1645.0,
+   "median_contract_addresses": 2.0,
+   "median_explorer_links": 1.0
+  }
+ },
+ "sponsor_mentions": {
+  "non_winners": {
+   "alchemy": 68,
+   "envio": 218,
+   "kimi": 56,
+   "mera": 186,
+   "metamask": 127,
+   "qwen_alibaba": 43,
+   "ausd_agora": 153,
+   "chainlink": 134,
+   "perpl": 69,
+   "kuru": 72,
+   "nansen": 54,
+   "privy": 134,
+   "erc8004": 112,
+   "pyth": 32,
+   "aurora": 34,
+   "x402": 82,
+   "cleanverse": 19,
+   "dynamic": 8
+  },
+  "cash_winners": {
+   "ausd_agora": 11,
+   "chainlink": 13,
+   "dynamic": 1,
+   "kuru": 7,
+   "metamask": 6,
+   "x402": 4,
+   "envio": 17,
+   "kimi": 3,
+   "nansen": 6,
+   "perpl": 8,
+   "mera": 7,
+   "aurora": 5,
+   "alchemy": 1,
+   "cleanverse": 2,
+   "erc8004": 3,
+   "qwen_alibaba": 1,
+   "pyth": 1,
+   "privy": 8
+  }
+ },
+ "themes": {
+  "payments_remittance": {
+   "non_winners": 104,
+   "cash_winners": 6
+  },
+  "perps_trading": {
+   "non_winners": 94,
+   "cash_winners": 12
+  },
+  "prediction_markets": {
+   "non_winners": 18,
+   "cash_winners": 3
+  },
+  "agent_payments_x402": {
+   "non_winners": 108,
+   "cash_winners": 6
+  },
+  "social_creator": {
+   "non_winners": 19,
+   "cash_winners": 1
+  },
+  "games": {
+   "non_winners": 45,
+   "cash_winners": 0
+  },
+  "identity_reputation": {
+   "non_winners": 183,
+   "cash_winners": 6
+  },
+  "compute_gpu": {
+   "non_winners": 15,
+   "cash_winners": 3
+  },
+  "rwa_tokenized_stocks": {
+   "non_winners": 13,
+   "cash_winners": 2
+  },
+  "lending_credit": {
+   "non_winners": 45,
+   "cash_winners": 5
+  },
+  "launchpad_tokens": {
+   "non_winners": 20,
+   "cash_winners": 1
+  },
+  "analytics_risk": {
+   "non_winners": 53,
+   "cash_winners": 8
+  },
+  "security_audit": {
+   "non_winners": 43,
+   "cash_winners": 0
+  },
+  "savings_yield": {
+   "non_winners": 37,
+   "cash_winners": 1
+  }
+ },
+ "non_winner_declared_tracks": {
+  "Trust, Identity & AI Infrastructure": 83,
+  "Consumer Products & Payments": 54,
+  "Social, Attention & Culture": 18,
+  "Onchain Finance & Trading": 54
+ }
+}

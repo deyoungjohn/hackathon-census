@@ -1,0 +1,127 @@
+repositories	"monad metropolis"
+repositories	"monad metropolis" in:readme
+repositories	"monad metropolis" in:description
+repositories	"monad metropolis" in:name
+repositories	monadmetropolis
+repositories	monadmetropolis in:readme
+repositories	monadmetropolis in:description
+repositories	monadmetropolis in:name
+repositories	"monad-metropolis"
+repositories	"monad-metropolis" in:readme
+repositories	"monad-metropolis" in:description
+repositories	"monad-metropolis" in:name
+repositories	"metropolis hackathon"
+repositories	"metropolis hackathon" in:readme
+repositories	"metropolis hackathon" in:description
+repositories	"metropolis hackathon" in:name
+repositories	"hackathon.monad.xyz"
+repositories	"hackathon.monad.xyz" in:readme
+repositories	"hackathon.monad.xyz" in:description
+repositories	"hackathon.monad.xyz" in:name
+repositories	metropolis monad
+repositories	metropolis monad in:readme
+repositories	metropolis monad in:description
+repositories	metropolis monad in:name
+repositories	metropolis monad in:readme,description,name created:2026-06-01..2026-06-14
+repositories	metropolis monad in:readme,description,name created:2026-06-15..2026-06-28
+repositories	metropolis monad in:readme,description,name created:2026-06-29..2026-07-12
+repositories	metropolis monad in:readme,description,name created:2026-07-13..2026-07-26
+repositories	metropolis monad in:readme,description,name created:2026-07-27..2026-08-09
+repositories	metropolis monad in:readme,description,name created:2026-08-10..2026-08-23
+repositories	metropolis monad in:readme,description,name created:2026-08-24..2026-09-06
+repositories	metropolis monad in:readme,description,name created:2026-09-07..2026-09-20
+repositories	metropolis monad in:readme,description,name created:2026-09-21..2026-10-04
+repositories	metropolis monad in:readme,description,name created:2026-10-05..2026-10-18
+repositories	metropolis monad in:readme,description,name created:2026-10-19..2026-11-01
+repositories	metropolis monad in:readme,description,name created:2026-11-02..2026-11-15
+repositories	metropolis monad in:readme,description,name created:2026-11-16..2026-11-29
+code	"Monad Metropolis"
+code	"Monad Metropolis" extension:md
+code	"Monad Metropolis" extension:json
+code	"Monad Metropolis" extension:ts
+code	"Monad Metropolis" extension:tsx
+code	"Monad Metropolis" extension:js
+code	"Monad Metropolis" extension:sol
+code	"Monad Metropolis" extension:txt
+code	"Monad Metropolis" extension:toml
+code	"Monad Metropolis" extension:yaml
+code	"Monad Metropolis" extension:html
+code	"Monad Metropolis" extension:py
+code	"Monad Metropolis" extension:rs
+code	"Monad Metropolis" extension:go
+code	"Monad Metropolis" extension:jsx
+code	MonadMetropolis
+code	MonadMetropolis extension:md
+code	MonadMetropolis extension:json
+code	MonadMetropolis extension:ts
+code	MonadMetropolis extension:tsx
+code	MonadMetropolis extension:js
+code	MonadMetropolis extension:sol
+code	MonadMetropolis extension:txt
+code	MonadMetropolis extension:toml
+code	MonadMetropolis extension:yaml
+code	MonadMetropolis extension:html
+code	MonadMetropolis extension:py
+code	MonadMetropolis extension:rs
+code	MonadMetropolis extension:go
+code	MonadMetropolis extension:jsx
+code	"monad-metropolis"
+code	"monad-metropolis" extension:md
+code	"monad-metropolis" extension:json
+code	"monad-metropolis" extension:ts
+code	"monad-metropolis" extension:tsx
+code	"monad-metropolis" extension:js
+code	"monad-metropolis" extension:sol
+code	"monad-metropolis" extension:txt
+code	"monad-metropolis" extension:toml
+code	"monad-metropolis" extension:yaml
+code	"monad-metropolis" extension:html
+code	"monad-metropolis" extension:py
+code	"monad-metropolis" extension:rs
+code	"monad-metropolis" extension:go
+code	"monad-metropolis" extension:jsx
+code	"hackathon.monad.xyz"
+code	"hackathon.monad.xyz" extension:md
+code	"hackathon.monad.xyz" extension:json
+code	"hackathon.monad.xyz" extension:ts
+code	"hackathon.monad.xyz" extension:tsx
+code	"hackathon.monad.xyz" extension:js
+code	"hackathon.monad.xyz" extension:sol
+code	"hackathon.monad.xyz" extension:txt
+code	"hackathon.monad.xyz" extension:toml
+code	"hackathon.monad.xyz" extension:yaml
+code	"hackathon.monad.xyz" extension:html
+code	"hackathon.monad.xyz" extension:py
+code	"hackathon.monad.xyz" extension:rs
+code	"hackathon.monad.xyz" extension:go
+code	"hackathon.monad.xyz" extension:jsx
+code	"Metropolis Hackathon" monad
+code	"Metropolis Hackathon" monad extension:md
+code	"Metropolis Hackathon" monad extension:json
+code	"Metropolis Hackathon" monad extension:ts
+code	"Metropolis Hackathon" monad extension:tsx
+code	"Metropolis Hackathon" monad extension:js
+code	"Metropolis Hackathon" monad extension:sol
+code	"Metropolis Hackathon" monad extension:txt
+code	"Metropolis Hackathon" monad extension:toml
+code	"Metropolis Hackathon" monad extension:yaml
+code	"Metropolis Hackathon" monad extension:html
+code	"Metropolis Hackathon" monad extension:py
+code	"Metropolis Hackathon" monad extension:rs
+code	"Metropolis Hackathon" monad extension:go
+code	"Metropolis Hackathon" monad extension:jsx
+code	"Metropolis" "Monad" hackathon
+code	"Metropolis" "Monad" hackathon extension:md
+code	"Metropolis" "Monad" hackathon extension:json
+code	"Metropolis" "Monad" hackathon extension:ts
+code	"Metropolis" "Monad" hackathon extension:tsx
+code	"Metropolis" "Monad" hackathon extension:js
+code	"Metropolis" "Monad" hackathon extension:sol
+code	"Metropolis" "Monad" hackathon extension:txt
+code	"Metropolis" "Monad" hackathon extension:toml
+code	"Metropolis" "Monad" hackathon extension:yaml
+code	"Metropolis" "Monad" hackathon extension:html
+code	"Metropolis" "Monad" hackathon extension:py
+code	"Metropolis" "Monad" hackathon extension:rs
+code	"Metropolis" "Monad" hackathon extension:go
+code	"Metropolis" "Monad" hackathon extension:jsx
