@@ -8,6 +8,7 @@ Scope examples: `research: DoraHacks, 2026-10 results`, `research: deferred queu
 
 | Agent ID | Scope | Files to change | Claimed | Notes |
 |---|---|---|---|---|
+| claude-lead | Monad Metropolis: add winners to census; winners-vs-field study from GitHub-found entrants | `2026_10_29_nimiq_update/` canonical and derived files, `special-events/monad-metropolis-10-2026/`, docs | 2026-11-16 | Non-winners: READMEs only, by user instruction |
 
 ## Closed claims
 
