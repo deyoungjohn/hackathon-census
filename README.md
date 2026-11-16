@@ -1,6 +1,6 @@
 # 2026 Hackathon Winner Census
 
-Current main census (29 October 2026 release, updated 16 November 2026): **90 award units / 489 rewarded submissions**, 49 hackathon fields / 30 project fields, 48 verified pre-start commit flags. The census is continuous from January 2026.
+Current main census (29 October 2026 release, updated 16 November 2026): **112 award units / 532 rewarded submissions**, 49 hackathon fields / 30 project fields, 49 verified pre-start commit flags. The census is continuous from January 2026.
 
 **Agents: read [`AGENTS.md`](AGENTS.md) first.** Commit straight to `main`; every commit carries the agent's identifier (`[agent-id]` subject prefix and `Agent-Id:` trailer). Note what you're working on in [`CLAIMS.md`](CLAIMS.md).
 
@@ -24,7 +24,7 @@ Current main census (29 October 2026 release, updated 16 November 2026): **90 aw
 
 ## Known limits
 
-- Every winner has a source-bounded deep-review dossier (489/489); none includes full video review or runtime replication.
+- Every winner has a source-bounded deep-review dossier (532/532); none includes full video review or runtime replication.
 - Deferred until results are published or readable: MoonPay PayBox, BNB Build the Era, IBM Bob (AngelHack), Arduino UNO Q / App Lab (Hackster blocks automated reads) and Nimiq Cycle 3 (due 27 November).
 - Notion reads and writes have been paused since 22 October; Notion was last confirmed at 77/419.
 - No full video viewing, program execution or payout verification was performed.

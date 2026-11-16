@@ -1,0 +1,624 @@
+{
+ "monad:metropolis-2026:track-01:piry": {
+  "project_id": "monad:metropolis-2026:track-01:piry",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "Cassxbt/piry",
+  "status": "cloned",
+  "deadline_bounded_commit": "bada716ce28d 2026-10-14T03:10:44+01:00",
+  "earliest": "b7181f3 2026-10-11T04:15:39+01:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 5,
+  "sponsor_refs_at_deadline": [
+   "app/public/evidence/monad-testnet/fast-demo/deliveries.json",
+   "app/public/evidence/monad-testnet/fast-demo/evidence.json",
+   "app/public/evidence/monad-testnet/fast-demo/lifecycle.json",
+   "app/public/evidence/monad-testnet/fast-demo/settlement.json",
+   "app/src/config/monad-testnet.json",
+   "deployments/monad-testnet.public.json"
+  ]
+ },
+ "monad:metropolis-2026:track-01:eros-markets": {
+  "project_id": "monad:metropolis-2026:track-01:eros-markets",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": null,
+  "repo": "CryptoInnovators/eros-markets",
+  "status": "cloned",
+  "deadline_bounded_commit": "91a460f76cb6 2026-10-14T08:23:01+05:30",
+  "earliest": "9e0b068 2026-09-29T14:48:45+05:30",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 0,
+  "sponsor_refs_at_deadline": [
+   "artifacts/deployments/monad-testnet-20261011-nov7-dem-white-women/calibration.json",
+   "artifacts/deployments/monad-testnet-20261011-nov7-dem-white-women/market-verification.json",
+   "artifacts/deployments/monad-testnet-20261011-nov7-dem-white-women/public-manifest.json",
+   "artifacts/deployments/monad-testnet-20261011-nov7-dem-white-women/services/engine-abi.json",
+   "artifacts/deployments/monad-testnet-20261011-nov7-dem-white-women/services/engine-identities.json",
+   "artifacts/deployments/monad-testnet-20261011-nov7-dem-white-women/services/market-ops-gas.json",
+   "artifacts/deployments/monad-testnet-20261011-nov7-dem-white-women/services/market-ops.json",
+   "artifacts/deployments/monad-testnet-20261011-nov7-dem-white-women/services/oracle-deployments.json"
+  ]
+ },
+ "monad:metropolis-2026:track-01:agate": {
+  "project_id": "monad:metropolis-2026:track-01:agate",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": null,
+  "repo": null,
+  "status": "no_repository"
+ },
+ "monad:metropolis-2026:track-02:rip-trade": {
+  "project_id": "monad:metropolis-2026:track-02:rip-trade",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": null,
+  "repo": null,
+  "status": "no_repository"
+ },
+ "monad:metropolis-2026:track-02:chart-arena": {
+  "project_id": "monad:metropolis-2026:track-02:chart-arena",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": null,
+  "repo": null,
+  "status": "no_repository"
+ },
+ "monad:metropolis-2026:track-02:payzoll": {
+  "project_id": "monad:metropolis-2026:track-02:payzoll",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "Blockchains/Payzoll-front",
+  "status": "cloned",
+  "deadline_bounded_commit": "f862fc62788c 2026-10-12T13:17:02+05:30",
+  "earliest": "0a350d0 2025-07-27T13:11:37-07:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 9,
+  "sponsor_refs_at_deadline": []
+ },
+ "monad:metropolis-2026:track-03:rizz-town": {
+  "project_id": "monad:metropolis-2026:track-03:rizz-town",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": null,
+  "repo": null,
+  "status": "no_repository"
+ },
+ "monad:metropolis-2026:track-03:makeo": {
+  "project_id": "monad:metropolis-2026:track-03:makeo",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": null,
+  "repo": null,
+  "status": "no_repository"
+ },
+ "monad:metropolis-2026:track-03:xoox": {
+  "project_id": "monad:metropolis-2026:track-03:xoox",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": null,
+  "repo": null,
+  "status": "no_repository"
+ },
+ "monad:metropolis-2026:track-04:aria": {
+  "project_id": "monad:metropolis-2026:track-04:aria",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "404",
+  "repo": "trustaria/aria-clearing",
+  "status": "cloned",
+  "deadline_bounded_commit": "5870cd6a6922 2026-10-14T05:18:32+02:00",
+  "earliest": "ffab7ee 2026-10-12T19:05:07+02:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 0,
+  "sponsor_refs_at_deadline": []
+ },
+ "monad:metropolis-2026:track-04:tab": {
+  "project_id": "monad:metropolis-2026:track-04:tab",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "CryptoInnovators/Tab",
+  "status": "cloned",
+  "deadline_bounded_commit": "3b225ed6c8fc 2026-10-06T01:27:45+03:00",
+  "earliest": "f2ee171 2026-09-02T09:05:00+03:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 8,
+  "sponsor_refs_at_deadline": [
+   "apps/docs/content/docs/on-monad.mdx",
+   "packages/sdk/src/payments/monad.ts"
+  ]
+ },
+ "monad:metropolis-2026:track-04:interlude": {
+  "project_id": "monad:metropolis-2026:track-04:interlude",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "Veenoway/interlude-sdk",
+  "status": "cloned",
+  "deadline_bounded_commit": "7b3fde219d19 2026-10-01T04:53:51+02:00",
+  "earliest": "4afda81 2026-09-07T15:19:55+02:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 0,
+  "sponsor_refs_at_deadline": []
+ },
+ "monad:metropolis-2026:grand-champion:corpus": {
+  "project_id": "monad:metropolis-2026:grand-champion:corpus",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "JTraversa/corpus-monad",
+  "status": "cloned",
+  "deadline_bounded_commit": "9794b43d4526 2026-10-13T21:21:46-06:00",
+  "earliest": "de81286 2026-10-13T17:53:55+00:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 2,
+  "sponsor_refs_at_deadline": [
+   "oracle/pay-monad.mjs",
+   "web/monad-mark.svg"
+  ]
+ },
+ "monad:metropolis-2026:bounty-envio:sigilo": {
+  "project_id": "monad:metropolis-2026:bounty-envio:sigilo",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "bitfalt/Sigilo",
+  "status": "cloned",
+  "deadline_bounded_commit": "374fd3ff949d 2026-10-13T20:48:43-06:00",
+  "earliest": "c9e1c38 2026-10-07T21:45:37-06:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 0,
+  "sponsor_refs_at_deadline": [
+   "packages/indexer/envio-env.d.ts"
+  ]
+ },
+ "monad:metropolis-2026:bounty-envio:jagomoko": {
+  "project_id": "monad:metropolis-2026:bounty-envio:jagomoko",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "CryptoInnovators/jagomoko",
+  "status": "cloned",
+  "deadline_bounded_commit": "27980a93d9d7 2026-10-13T20:06:17+07:00",
+  "earliest": "7651be0 2026-10-01T11:24:14+07:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 0,
+  "sponsor_refs_at_deadline": []
+ },
+ "monad:metropolis-2026:bounty-cleanverse:kanmani": {
+  "project_id": "monad:metropolis-2026:bounty-cleanverse:kanmani",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "zkasuran/kanmani",
+  "status": "cloned",
+  "deadline_bounded_commit": "a1d47a4d23a0 2026-10-13T20:24:19+05:30",
+  "earliest": "8224a72 2026-09-16T13:48:18+05:30",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 34,
+  "sponsor_refs_at_deadline": [
+   "app/blog/cleanverse/page.tsx",
+   "contracts/script/DeployCleanverseGate.s.sol",
+   "contracts/src/CleanverseGate.sol",
+   "contracts/test/CleanverseCvaFork.t.sol",
+   "contracts/test/CleanverseGate.t.sol",
+   "contracts/test/CleanverseGateFork.t.sol",
+   "docs/20-CLEANVERSE.md",
+   "lib/cleanverse-onchain.test.ts"
+  ]
+ },
+ "monad:metropolis-2026:bounty-kuru-a:trendr": {
+  "project_id": "monad:metropolis-2026:bounty-kuru-a:trendr",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": null,
+  "repo": "CryptoInnovators/Trendr",
+  "status": "cloned",
+  "deadline_bounded_commit": "297c7e904d57 2026-10-14T06:26:42+03:00",
+  "earliest": "57fe695 2026-09-01T09:00:00+03:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 8,
+  "sponsor_refs_at_deadline": [
+   "apps/market-maker/src/kuru.ts",
+   "contracts/src/curve/KuruGraduationVenue.sol",
+   "contracts/src/interfaces/kuru/IKuru.sol",
+   "contracts/test/fork/KuruGraduation.fork.t.sol",
+   "contracts/test/mocks/MockKuru.sol",
+   "contracts/test/unit/KuruGraduationVenue.t.sol",
+   "docs/kuru-attention-contracts.md",
+   "indexer/src/handlers/kuru.ts"
+  ]
+ },
+ "monad:metropolis-2026:bounty-kuru-b:corpus": {
+  "project_id": "monad:metropolis-2026:bounty-kuru-b:corpus",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "JTraversa/corpus-monad",
+  "status": "cloned",
+  "deadline_bounded_commit": "9794b43d4526 2026-10-13T21:21:46-06:00",
+  "earliest": "de81286 2026-10-13T17:53:55+00:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 2,
+  "sponsor_refs_at_deadline": [
+   "kuru/market.mjs",
+   "kuru/package-lock.json",
+   "kuru/package.json"
+  ]
+ },
+ "monad:metropolis-2026:bounty-dynamic:money-moves": {
+  "project_id": "monad:metropolis-2026:bounty-dynamic:money-moves",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": null,
+  "repo": null,
+  "status": "no_repository"
+ },
+ "monad:metropolis-2026:bounty-chainlink:moolam": {
+  "project_id": "monad:metropolis-2026:bounty-chainlink:moolam",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": null,
+  "repo": "ramakrishnanhulk20/Moolam",
+  "status": "cloned",
+  "deadline_bounded_commit": "d151255259d8 2026-10-13T11:10:24+05:30",
+  "earliest": "ec968ed 2026-09-06T19:02:30+05:30",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 2,
+  "sponsor_refs_at_deadline": [
+   "docs/developers/chainlink-workflow.md",
+   "packages/contracts/src/vendor/chainlink/IERC165.sol",
+   "packages/contracts/src/vendor/chainlink/IReceiver.sol",
+   "packages/contracts/src/vendor/chainlink/ReceiverTemplate.sol"
+  ]
+ },
+ "monad:metropolis-2026:bounty-chainlink:sigilo": {
+  "project_id": "monad:metropolis-2026:bounty-chainlink:sigilo",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "bitfalt/Sigilo",
+  "status": "cloned",
+  "deadline_bounded_commit": "374fd3ff949d 2026-10-13T20:48:43-06:00",
+  "earliest": "c9e1c38 2026-10-07T21:45:37-06:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 0,
+  "sponsor_refs_at_deadline": [
+   ".claude/skills/chainlink-cre-skill/SKILL.md",
+   ".claude/skills/chainlink-cre-skill/agents/openai.yaml",
+   ".claude/skills/chainlink-cre-skill/assets/chainlink-icon.png",
+   ".claude/skills/chainlink-cre-skill/assets/cre-docs-index.md",
+   ".claude/skills/chainlink-cre-skill/references/chain-selectors.md",
+   ".claude/skills/chainlink-cre-skill/references/cli-reference.md",
+   ".claude/skills/chainlink-cre-skill/references/concepts.md",
+   ".claude/skills/chainlink-cre-skill/references/confidential-workflows.md"
+  ]
+ },
+ "monad:metropolis-2026:bounty-chainlink:rackrate": {
+  "project_id": "monad:metropolis-2026:bounty-chainlink:rackrate",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "Len3hq/rackrate",
+  "status": "cloned",
+  "deadline_bounded_commit": "ffb06d79865c 2026-10-12T14:56:59+01:00",
+  "earliest": "48c8e44 2026-10-01T18:34:27+01:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 0,
+  "sponsor_refs_at_deadline": []
+ },
+ "monad:metropolis-2026:bounty-perpl-a:monday-trade": {
+  "project_id": "monad:metropolis-2026:bounty-perpl-a:monday-trade",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "moudybk1/monday",
+  "status": "cloned",
+  "deadline_bounded_commit": "6bf790fc7e61 2026-10-14T10:05:07+07:00",
+  "earliest": "17fe041 2026-10-06T11:26:48+07:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 4,
+  "sponsor_refs_at_deadline": [
+   "apps/server/src/stats/perpl.ts",
+   "apps/server/src/venue/perpl/feed.test.ts",
+   "apps/server/src/venue/perpl/feed.ts",
+   "apps/server/src/venue/perpl/index.ts",
+   "apps/server/src/venue/perpl/rest.ts",
+   "apps/server/src/venue/perpl/smoke.ts",
+   "apps/server/src/venue/perpl/socket.ts",
+   "apps/server/src/venue/perpl/trading.test.ts"
+  ]
+ },
+ "monad:metropolis-2026:bounty-perpl-a:airbag": {
+  "project_id": "monad:metropolis-2026:bounty-perpl-a:airbag",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": null,
+  "repo": "0xuser64bit/airbag",
+  "status": "cloned",
+  "deadline_bounded_commit": "db80e592260d 2026-10-11T15:35:05+05:30",
+  "earliest": "ae3a029 2026-09-23T12:12:59+05:30",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 4,
+  "sponsor_refs_at_deadline": [
+   "contracts/src/IPerplExchange.sol",
+   "docs/PERPL.md",
+   "indexer/src/handlers/PerplExchange.ts",
+   "packages/perpl/package.json",
+   "packages/perpl/src/auth.ts",
+   "packages/perpl/src/chain.ts",
+   "packages/perpl/src/context.ts",
+   "packages/perpl/src/index.ts"
+  ]
+ },
+ "monad:metropolis-2026:bounty-perpl-b:plumb": {
+  "project_id": "monad:metropolis-2026:bounty-perpl-b:plumb",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "Huginn-Tech/plumb",
+  "status": "cloned",
+  "deadline_bounded_commit": "d99191c5e8d7 2026-10-09T15:53:23+03:00",
+  "earliest": "d15cfb1 2026-09-12T20:09:32+03:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 98,
+  "sponsor_refs_at_deadline": [
+   "abi/LICENSE-perpl-sdk",
+   "deploy/clickhouse/perpl.xml",
+   "web/img/venues/perpl.png"
+  ]
+ },
+ "monad:metropolis-2026:bounty-perpl-b:perplscope": {
+  "project_id": "monad:metropolis-2026:bounty-perpl-b:perplscope",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": null,
+  "repo": "BinayakSinha/PerplScope",
+  "status": "cloned",
+  "deadline_bounded_commit": "79b5e2f7b620 2026-10-14T08:02:33+05:30",
+  "earliest": "79b5e2f 2026-10-14T08:02:33+05:30",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 0,
+  "sponsor_refs_at_deadline": [
+   "plugin/skills/perpl/SKILL.md",
+   "plugin/src/commands/perpl/account.ts",
+   "plugin/src/commands/perpl/close.ts",
+   "plugin/src/commands/perpl/deposit.ts",
+   "plugin/src/commands/perpl/guard.ts",
+   "plugin/src/commands/perpl/margin.ts",
+   "plugin/src/commands/perpl/markets.ts",
+   "plugin/src/commands/perpl/open.ts"
+  ]
+ },
+ "monad:metropolis-2026:bounty-perpl-b:smindex": {
+  "project_id": "monad:metropolis-2026:bounty-perpl-b:smindex",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "SMIndex/smindex",
+  "status": "cloned",
+  "deadline_bounded_commit": "f7ca36697dd0 2026-10-13T23:57:17+05:30",
+  "earliest": "da80ae1 2026-10-12T15:28:30+05:30",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 92,
+  "sponsor_refs_at_deadline": [
+   "backend/app/routers/perpl_report.py",
+   "backend/app/services/copy_auto/perpl_ws.py",
+   "backend/app/services/perpl_client.py",
+   "backend/perpl_abi.json",
+   "frontend/src/hooks/useEnsurePerpl.ts",
+   "frontend/src/hooks/usePerplAccount.ts",
+   "frontend/src/lib/perplAccountStats.ts",
+   "frontend/src/lib/perplApiKey.ts"
+  ]
+ },
+ "monad:metropolis-2026:bounty-privy:levra": {
+  "project_id": "monad:metropolis-2026:bounty-privy:levra",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "wngstnr-code/levra",
+  "status": "cloned",
+  "deadline_bounded_commit": "4ad8cb0c7a04 2026-10-14T10:40:11+07:00",
+  "earliest": "c44bacb 2026-10-13T13:21:25+07:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 3,
+  "sponsor_refs_at_deadline": [
+   "apps/web/lib/privy.ts"
+  ]
+ },
+ "monad:metropolis-2026:bounty-nansen:tab": {
+  "project_id": "monad:metropolis-2026:bounty-nansen:tab",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "CryptoInnovators/Tab",
+  "status": "cloned",
+  "deadline_bounded_commit": "3b225ed6c8fc 2026-10-06T01:27:45+03:00",
+  "earliest": "f2ee171 2026-09-02T09:05:00+03:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 8,
+  "sponsor_refs_at_deadline": [
+   "apps/app/app/agents/[agent]/_nansen.tsx",
+   "apps/app/components/custom-ui/nansen-profile.tsx",
+   "apps/registry/sql/0002_nansen_profile.sql",
+   "apps/registry/src/nansen-payer.ts",
+   "apps/registry/src/nansen-profile.ts",
+   "apps/registry/src/nansen-store.ts",
+   "apps/registry/src/nansen.ts",
+   "apps/registry/test/nansen-profile.test.ts"
+  ]
+ },
+ "monad:metropolis-2026:bounty-nansen:spoke": {
+  "project_id": "monad:metropolis-2026:bounty-nansen:spoke",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "Enoch208/spoke",
+  "status": "cloned",
+  "deadline_bounded_commit": "f660c836e27f 2026-10-14T00:01:52+01:00",
+  "earliest": "3f2f776 2026-10-12T08:11:34+01:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 14,
+  "sponsor_refs_at_deadline": []
+ },
+ "monad:metropolis-2026:bounty-nansen:trendr": {
+  "project_id": "monad:metropolis-2026:bounty-nansen:trendr",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": null,
+  "repo": "CryptoInnovators/Trendr",
+  "status": "cloned",
+  "deadline_bounded_commit": "297c7e904d57 2026-10-14T06:26:42+03:00",
+  "earliest": "57fe695 2026-09-01T09:00:00+03:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 8,
+  "sponsor_refs_at_deadline": [
+   "apps/cre-oracle/attention-index/src/sources/nansen.ts",
+   "backend/src/sources/nansen.ts",
+   "landing-page/public/assets/logos/nansen.svg"
+  ]
+ },
+ "monad:metropolis-2026:bounty-nansen:xtrading": {
+  "project_id": "monad:metropolis-2026:bounty-nansen:xtrading",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "harshalbhangale/Xtrading",
+  "status": "cloned",
+  "deadline_bounded_commit": "12c1bc9fef78 2026-10-14T08:05:28+05:30",
+  "earliest": "d0469dd 2026-10-11T15:51:22+05:30",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 9,
+  "sponsor_refs_at_deadline": [
+   "apps/extension/src/nansen-panel.ts",
+   "apps/web/lib/nansen.ts",
+   "docs/assets/logos/nansen.png",
+   "packages/integrations/src/nansen-evidence.test.ts",
+   "packages/integrations/src/nansen-evidence.ts",
+   "packages/integrations/src/nansen.ts"
+  ]
+ },
+ "monad:metropolis-2026:bounty-agora-trading:desk": {
+  "project_id": "monad:metropolis-2026:bounty-agora-trading:desk",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "CryptoInnovators/desk",
+  "status": "cloned",
+  "deadline_bounded_commit": "baaf3be23530 2026-10-12T01:22:12+08:00",
+  "earliest": "af499b4 2026-09-11T07:56:05+01:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 138,
+  "sponsor_refs_at_deadline": [
+   "DeskKit/Sources/DeskPerpl/APIKey.swift",
+   "DeskKit/Sources/DeskPerpl/Base64URL.swift",
+   "DeskKit/Sources/DeskPerpl/Freshness.swift",
+   "DeskKit/Sources/DeskPerpl/MarketQuote.swift",
+   "DeskKit/Sources/DeskPerpl/MarketSignals.swift",
+   "DeskKit/Sources/DeskPerpl/OrderBook.swift",
+   "DeskKit/Sources/DeskPerpl/OrderRequest.swift",
+   "DeskKit/Sources/DeskPerpl/OrderTracker.swift"
+  ]
+ },
+ "monad:metropolis-2026:bounty-agora-payments:henad": {
+  "project_id": "monad:metropolis-2026:bounty-agora-payments:henad",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "Divinity-Labs/Henad",
+  "status": "cloned",
+  "deadline_bounded_commit": "1784fd9dfd03 2026-09-25T16:01:35+01:00",
+  "earliest": "e6e5aeb 2026-09-10T11:14:23+01:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 16,
+  "sponsor_refs_at_deadline": [
+   "contracts/lib/openzeppelin-contracts/contracts/access/extensions/AccessControlEnumerable.sol",
+   "contracts/lib/openzeppelin-contracts/contracts/access/extensions/IAccessControlEnumerable.sol",
+   "contracts/lib/openzeppelin-contracts/contracts/interfaces/IERC721Enumerable.sol",
+   "contracts/lib/openzeppelin-contracts/contracts/mocks/docs/AccessManagerEnumerable.sol",
+   "contracts/lib/openzeppelin-contracts/contracts/mocks/token/ERC721ConsecutiveEnumerableMock.sol",
+   "contracts/lib/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Enumerable.sol",
+   "contracts/lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Enumerable.sol",
+   "contracts/lib/openzeppelin-contracts/contracts/utils/structs/EnumerableMap.sol"
+  ]
+ },
+ "monad:metropolis-2026:bounty-mera-ux:trendr": {
+  "project_id": "monad:metropolis-2026:bounty-mera-ux:trendr",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": null,
+  "repo": "CryptoInnovators/Trendr",
+  "status": "cloned",
+  "deadline_bounded_commit": "297c7e904d57 2026-10-14T06:26:42+03:00",
+  "earliest": "57fe695 2026-09-01T09:00:00+03:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 8,
+  "sponsor_refs_at_deadline": [
+   "frontend/e2e/mera-keys.live.spec.ts"
+  ]
+ },
+ "monad:metropolis-2026:bounty-mera-keys:likeness": {
+  "project_id": "monad:metropolis-2026:bounty-mera-keys:likeness",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "rohitshukla11/likeness.website",
+  "status": "cloned",
+  "deadline_bounded_commit": "5ac87a2b3365 2026-10-13T11:52:07+05:30",
+  "earliest": "c7a0d46 2026-10-10T11:47:35+05:30",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 0,
+  "sponsor_refs_at_deadline": [
+   "docs/integrations/mera.md"
+  ]
+ },
+ "monad:metropolis-2026:bounty-metamask:unison": {
+  "project_id": "monad:metropolis-2026:bounty-metamask:unison",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "iamdflame/unison",
+  "status": "cloned",
+  "deadline_bounded_commit": "f685fc09e3e6 2026-10-13T14:47:41+00:00",
+  "earliest": "cbd29f4 2026-10-03T16:48:06+00:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 4,
+  "sponsor_refs_at_deadline": [
+   "video/src/films/MetaMask.tsx",
+   "video/src/scenes/bounty/MetaMask.tsx"
+  ]
+ },
+ "monad:metropolis-2026:bounty-metamask:isotherm": {
+  "project_id": "monad:metropolis-2026:bounty-metamask:isotherm",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "tedinroc/isotherm",
+  "status": "cloned",
+  "deadline_bounded_commit": "5a47b9f3d055 2026-10-13T20:40:47-07:00",
+  "earliest": "3a91f3e 2026-10-06T08:03:53-07:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 11,
+  "sponsor_refs_at_deadline": []
+ },
+ "monad:metropolis-2026:bounty-metamask:piry": {
+  "project_id": "monad:metropolis-2026:bounty-metamask:piry",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "Cassxbt/piry",
+  "status": "cloned",
+  "deadline_bounded_commit": "bada716ce28d 2026-10-14T03:10:44+01:00",
+  "earliest": "b7181f3 2026-10-11T04:15:39+01:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 5,
+  "sponsor_refs_at_deadline": [
+   "plugins/metamask-piry/README.md",
+   "plugins/metamask-piry/oclif.manifest.json",
+   "plugins/metamask-piry/package-lock.json",
+   "plugins/metamask-piry/package.json",
+   "plugins/metamask-piry/skills/piry/SKILL.md",
+   "plugins/metamask-piry/src/base.ts",
+   "plugins/metamask-piry/src/chain.ts",
+   "plugins/metamask-piry/src/commands/piry/hedge.ts"
+  ]
+ },
+ "monad:metropolis-2026:bounty-monad-foundation-5k:orbital": {
+  "project_id": "monad:metropolis-2026:bounty-monad-foundation-5k:orbital",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": null,
+  "repo": null,
+  "status": "no_repository"
+ },
+ "monad:metropolis-2026:bounty-aurora-intents:invoices-on-monad": {
+  "project_id": "monad:metropolis-2026:bounty-aurora-intents:invoices-on-monad",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": null,
+  "repo": null,
+  "status": "no_repository"
+ },
+ "monad:metropolis-2026:bounty-aurora-intents:kova": {
+  "project_id": "monad:metropolis-2026:bounty-aurora-intents:kova",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": "200",
+  "repo": "Cybire1/kova",
+  "status": "cloned",
+  "deadline_bounded_commit": "98e014b6a60b 2026-10-14T04:49:07+01:00",
+  "earliest": "93242ed 2026-09-19T22:38:15+01:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 185,
+  "sponsor_refs_at_deadline": []
+ },
+ "monad:metropolis-2026:bounty-aurora-intents:pact": {
+  "project_id": "monad:metropolis-2026:bounty-aurora-intents:pact",
+  "deadline_boundary": "2026-10-14T03:59:59+00:00",
+  "demo_http": null,
+  "repo": null,
+  "status": "no_repository"
+ }
+}

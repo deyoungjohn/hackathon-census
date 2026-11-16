@@ -5,11 +5,11 @@
   "last_research_update": "2026-11-16",
   "scope": "Continuous main census of qualifying Web3, AI and AI × Web3 project-building competitions whose official results were announced from 1 January 2026 onward, with no closing month. Separate studies (Akindo, Colosseum archive, NEAR archive, serial-builder study) are not merged.",
   "counts": {
-    "competitions_or_independently_judged_award_units": 90,
-    "rewarded_submission_records": 489,
-    "data_lines": 90,
+    "competitions_or_independently_judged_award_units": 112,
+    "rewarded_submission_records": 532,
+    "data_lines": 112,
     "guide_lines": 1,
-    "total_jsonl_lines": 91,
+    "total_jsonl_lines": 113,
     "hackathon_attributes_per_record": 49,
     "project_attributes_per_record": 30
   },
@@ -364,5 +364,16 @@
     "repository_evidence": "main_deep_review_repository_evidence_2026_11_06.json",
     "dossier_builder": "build_dossiers_2026_11_06.py",
     "reference_study": "special-events/stocklana-09-2026/ (user-supplied study pack, not census data)"
+  },
+  "monad_metropolis_2026_11_16": {
+    "summary": "Monad Metropolis added on user instruction: 22 cash award units (4 tracks, grand champion, 17 partner bounties) and 43 award records. A project that won several units has one record per unit. Several winners have no public repository; six winning projects are public only as copies in aggregator organizations (five in CryptoInnovators, one in Blockchains).",
+    "payload": "monad_metropolis_additions_2026_11_16.json",
+    "apply_script": "apply_monad_metropolis_2026_11_16.py",
+    "ledger": "discovery_recheck_2026_11_16.jsonl",
+    "dossiers": "main_deep_review_dossiers_2026_11_16.jsonl",
+    "gaps": "main_deep_review_gaps_2026_11_16.jsonl",
+    "repository_evidence": "main_deep_review_repository_evidence_2026_11_16.json",
+    "dossier_builder": "build_dossiers_2026_11_16.py",
+    "reference_study": "special-events/monad-metropolis-10-2026/ (winners vs GitHub-found entrants; not census data)"
   }
 }
