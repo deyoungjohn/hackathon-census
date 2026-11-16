@@ -6,11 +6,11 @@
   "nested_census": "2026_Hackathons_Census_2026_10_29.jsonl",
   "compact_corpus": "hackathon_winners_compact_corpus_2026_10_29.md",
   "counts": {
-    "award_units": 87,
-    "rewarded_submissions": 480,
+    "award_units": 90,
+    "rewarded_submissions": 489,
     "hackathon_fields": 49,
     "project_fields": 30,
-    "verified_pre_start_flags": 47
+    "verified_pre_start_flags": 48
   },
   "notion_sync": "paused since 2026-10-22 by user instruction; last confirmed 77/419",
   "root_copies_must_match_package": [
@@ -19,5 +19,6 @@
     "2026_Hackathons_Census_2026_10_29.jsonl",
     "hackathon_winners_compact_corpus_2026_10_29.md",
     "compact_corpus.py"
-  ]
+  ],
+  "last_updated": "2026-11-16"
 }

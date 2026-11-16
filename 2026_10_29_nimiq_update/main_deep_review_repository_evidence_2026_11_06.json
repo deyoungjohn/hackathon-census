@@ -1,0 +1,129 @@
+{
+ "solana-hackathons:stocklana:bubblestocks": {
+  "project_id": "solana-hackathons:stocklana:bubblestocks",
+  "deadline_boundary": "2026-09-25T20:00:00+00:00",
+  "demo_http": "500",
+  "repo": "0xbull7000/bubblestock-backend",
+  "status": "not_publicly_retrievable"
+ },
+ "solana-hackathons:stocklana:gabox": {
+  "project_id": "solana-hackathons:stocklana:gabox",
+  "deadline_boundary": "2026-09-25T20:00:00+00:00",
+  "demo_http": "200",
+  "repo": "gabox-labs",
+  "status": "not_a_repository_url"
+ },
+ "solana-hackathons:stocklana:juno": {
+  "project_id": "solana-hackathons:stocklana:juno",
+  "deadline_boundary": "2026-09-25T20:00:00+00:00",
+  "demo_http": "200",
+  "repo": "robinbanter/juno",
+  "status": "cloned",
+  "deadline_bounded_commit": "b9b897ff926d 2026-09-26T01:07:30+05:30",
+  "earliest": "9d9cb7b 2026-09-16T13:13:35+05:30",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 0,
+  "sponsor_refs_at_deadline": [
+   "app/api/juno/tessera/route.ts",
+   "docs/meteora-audit.md",
+   "lib/juno/damm.ts",
+   "lib/juno/dbc.ts",
+   "lib/juno/pyth.ts",
+   "lib/juno/tessera.ts",
+   "tests/integration/juno-pyth.test.ts",
+   "tests/integration/juno-tessera.test.ts"
+  ]
+ },
+ "solana-hackathons:stocklana:plinto": {
+  "project_id": "solana-hackathons:stocklana:plinto",
+  "deadline_boundary": "2026-09-25T20:00:00+00:00",
+  "demo_http": "200",
+  "repo": "0xrke/plinto",
+  "status": "cloned",
+  "deadline_bounded_commit": "2acd3e204983 2026-09-25T21:00:26+03:00",
+  "earliest": "62ca803 2026-09-15T20:28:59+03:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 70,
+  "sponsor_refs_at_deadline": [
+   "docs/research/dbc-facts.md",
+   "docs/research/dbc-launchpad-economics.md",
+   "docs/research/stock-quoted-dbc-configs.json",
+   "packages/sdk/src/dbc/accounts.ts",
+   "packages/sdk/src/dbc/constants.ts",
+   "packages/sdk/src/dbc/curveMath.ts",
+   "packages/sdk/src/dbc/instructions.ts",
+   "packages/sdk/src/dbc/swapQuote.ts"
+  ]
+ },
+ "solana-hackathons:stocklana:continuity": {
+  "project_id": "solana-hackathons:stocklana:continuity",
+  "deadline_boundary": "2026-09-25T20:00:00+00:00",
+  "demo_http": "200",
+  "repo": "Femtech-web/Continuity",
+  "status": "cloned",
+  "deadline_bounded_commit": "624137dca4f5 2026-09-25T20:58:23+01:00",
+  "earliest": "34f951f 2026-09-24T13:59:13+01:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 0,
+  "sponsor_refs_at_deadline": [
+   "public/brands/meteora.svg",
+   "src/domain/continuity/dbc-attestation.test.ts",
+   "src/domain/continuity/dbc-attestation.ts",
+   "src/domain/continuity/stock-aware-dbc-policy.ts",
+   "src/features/dashboard/live-dbc-attestation.tsx",
+   "src/integrations/meteora-dbc.test.ts",
+   "src/integrations/meteora-dbc.ts",
+   "src/integrations/meteora-launch-config.test.ts"
+  ]
+ },
+ "solana-hackathons:stocklana:precall": {
+  "project_id": "solana-hackathons:stocklana:precall",
+  "deadline_boundary": "2026-09-25T20:00:00+00:00",
+  "demo_http": "200",
+  "repo": "MatthewChiang92/precall",
+  "status": "cloned",
+  "deadline_bounded_commit": "9cdf9dcaa3f5 2026-09-24T22:41:17+08:00",
+  "earliest": "2750aee 2026-09-21T22:54:15+08:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 2,
+  "sponsor_refs_at_deadline": [
+   "lib/prestocks.ts"
+  ]
+ },
+ "solana-hackathons:stocklana:pretape": {
+  "project_id": "solana-hackathons:stocklana:pretape",
+  "deadline_boundary": "2026-09-25T20:00:00+00:00",
+  "demo_http": "200",
+  "repo": null,
+  "status": "no_repository"
+ },
+ "solana-hackathons:stocklana:agaripo": {
+  "project_id": "solana-hackathons:stocklana:agaripo",
+  "deadline_boundary": "2026-09-25T20:00:00+00:00",
+  "demo_http": "200",
+  "repo": "wolololord/agaripo",
+  "status": "cloned",
+  "deadline_bounded_commit": "a1744fc61acb 2026-09-24T14:05:47+00:00",
+  "earliest": "a1744fc 2026-09-24T14:05:47+00:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 0,
+  "sponsor_refs_at_deadline": [
+   "tools/assets/prestocks-source.png"
+  ]
+ },
+ "solana-hackathons:stocklana:tearsheet": {
+  "project_id": "solana-hackathons:stocklana:tearsheet",
+  "deadline_boundary": "2026-09-25T20:00:00+00:00",
+  "demo_http": "200",
+  "repo": null,
+  "status": "no_repository"
+ },
+ "solana-hackathons:stocklana:roster-finance": {
+  "project_id": "solana-hackathons:stocklana:roster-finance",
+  "deadline_boundary": "2026-09-25T20:00:00+00:00",
+  "demo_http": "200",
+  "repo": "Adityaakr/roster-stock-options",
+  "status": "not_publicly_retrievable",
+  "study_commit": "4c6b41b0a2ee"
+ }
+}

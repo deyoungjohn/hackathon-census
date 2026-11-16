@@ -1,15 +1,15 @@
 {
   "record_type": "dataset_guide",
   "title": "2026_Hackathons_Census",
-  "exported_at": "2026-10-29",
-  "last_research_update": "2026-10-29",
+  "exported_at": "2026-11-16",
+  "last_research_update": "2026-11-16",
   "scope": "Continuous main census of qualifying Web3, AI and AI × Web3 project-building competitions whose official results were announced from 1 January 2026 onward, with no closing month. Separate studies (Akindo, Colosseum archive, NEAR archive, serial-builder study) are not merged.",
   "counts": {
-    "competitions_or_independently_judged_award_units": 84,
-    "rewarded_submission_records": 460,
-    "data_lines": 84,
+    "competitions_or_independently_judged_award_units": 90,
+    "rewarded_submission_records": 489,
+    "data_lines": 90,
     "guide_lines": 1,
-    "total_jsonl_lines": 85,
+    "total_jsonl_lines": 91,
     "hackathon_attributes_per_record": 49,
     "project_attributes_per_record": 30
   },
@@ -353,5 +353,16 @@
     "standing_rule": "Dossiers are created for every new or changed winner in each update (strategy §40).",
     "full_video_reviews": 0,
     "runtime_replications": 0
+  },
+  "stocklana_bounties_and_rechecks_2026_11_06": {
+    "summary": "Stocklana Meteora DBC (5), PreStocks (3) and Tessera (1) sponsor-bounty units added from the platform bounty records; Roster Finance Solana network corrected to devnet and the Clawpump results date moved to the 2026-10-13 on-chain payout; rechecks of other deferred events recorded.",
+    "payload": "stocklana_bounties_additions_2026_11_06.json",
+    "apply_script": "apply_stocklana_bounties_2026_11_06.py",
+    "recheck_ledger": "discovery_recheck_2026_11_06.jsonl",
+    "dossiers": "main_deep_review_dossiers_2026_11_06.jsonl",
+    "gaps": "main_deep_review_gaps_2026_11_06.jsonl",
+    "repository_evidence": "main_deep_review_repository_evidence_2026_11_06.json",
+    "dossier_builder": "build_dossiers_2026_11_06.py",
+    "reference_study": "special-events/stocklana-09-2026/ (user-supplied study pack, not census data)"
   }
 }

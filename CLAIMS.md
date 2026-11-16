@@ -8,7 +8,6 @@ Scope examples: `research: DoraHacks, 2026-10 results`, `research: deferred queu
 
 | Agent ID | Scope | Files to change | Claimed | Notes |
 |---|---|---|---|---|
-| claude-lead | wire in stocklana_study; Stocklana bounty units; deferred-queue rechecks; remove 2026_10_23_stocklana_update | `special-events/stocklana-09-2026/`, `2026_10_29_nimiq_update/` canonical and derived files, docs | 2026-11-06 | Release date stays 2026_10_29 package; new overlay discovery_recheck_2026_11_06.jsonl |
 
 ## Closed claims
 
@@ -18,3 +17,4 @@ Scope examples: `research: DoraHacks, 2026-10 results`, `research: deferred queu
 | claude-lead | metric rounding (9 values) and Solana network rule | 2026-10-29 | 2026-10-29 | Done. 84/460 unchanged; nine values rounded per §10. |
 | claude-lead | Solana network backfill; MoonPay and Hedera discovery | 2026-10-29 | 2026-10-29 | 124 Solana records backfilled; Hedera Scaffold-HBAR bounty added (1/5); MoonPay PayBox deferred pending grand prize. Now 85/465. |
 | claude-lead | Continuous-census rule; BNB Hack Tokenized Stocks; window-held rechecks | 2026-10-29 | 2026-10-29 | BNB Tokenized Stocks (1/5) and Superteam RtC MVP (1/10) added; 3 rechecks still deferred. Now 87/480. |
+| claude-lead | wire in stocklana_study; Stocklana bounty units; deferred-queue rechecks; remove 2026_10_23_stocklana_update | 2026-11-06 | 2026-11-16 | Study pack moved to special-events/stocklana-09-2026; Meteora DBC, PreStocks, Tessera bounties added (3/9); Roster and Clawpump corrected; MoonPay, BNB Build the Era, IBM Bob, Arduino still deferred. Now 90/489. |
