@@ -13,6 +13,6 @@ node_modules/
 # Undated nested census written by build_chatbot_census.py into the repository root
 /2026_Hackathons_Census.jsonl
 # Workbook preview intermediates
-previews/*.pdf
+**/previews/*.pdf
 # session transcript
 Hackathon_Census_Session_Transcript_23-10-2026.md
