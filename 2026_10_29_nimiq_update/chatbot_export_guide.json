@@ -2,14 +2,14 @@
   "record_type": "dataset_guide",
   "title": "2026_Hackathons_Census",
   "exported_at": "2026-11-16",
-  "last_research_update": "2026-11-16",
+  "last_research_update": "2026-11-26",
   "scope": "Continuous main census of qualifying Web3, AI and AI × Web3 project-building competitions whose official results were announced from 1 January 2026 onward, with no closing month. Separate studies (Akindo, Colosseum archive, NEAR archive, serial-builder study) are not merged.",
   "counts": {
-    "competitions_or_independently_judged_award_units": 112,
-    "rewarded_submission_records": 532,
-    "data_lines": 112,
+    "competitions_or_independently_judged_award_units": 114,
+    "rewarded_submission_records": 543,
+    "data_lines": 114,
     "guide_lines": 1,
-    "total_jsonl_lines": 113,
+    "total_jsonl_lines": 115,
     "hackathon_attributes_per_record": 49,
     "project_attributes_per_record": 30
   },
@@ -375,5 +375,17 @@
     "repository_evidence": "main_deep_review_repository_evidence_2026_11_16.json",
     "dossier_builder": "build_dossiers_2026_11_16.py",
     "reference_study": "special-events/monad-metropolis-10-2026/ (winners vs GitHub-found entrants; not census data)"
+  },
+  "solana_mobile_clock_in_2026_11_26": {
+    "summary": "Solana Mobile CLOCK IN added on user instruction: the $125,000 ten-place main ranking (admitted above the $100,000 ceiling by explicit user override; band Outside standard bands) and the $10,000 SKR integration prize; 11 award records. Gali's $10,000 ORE matching award is noted on its main record. Four winners have no public repository.",
+    "payload": "solana_mobile_clock_in_additions_2026_11_26.json",
+    "apply_script": "apply_solana_mobile_clock_in_2026_11_26.py",
+    "ledger": "discovery_recheck_2026_11_26.jsonl",
+    "prize_filter_exception": "prize_filter_exceptions.json",
+    "dossiers": "main_deep_review_dossiers_2026_11_26.jsonl",
+    "gaps": "main_deep_review_gaps_2026_11_26.jsonl",
+    "repository_evidence": "main_deep_review_repository_evidence_2026_11_26.json",
+    "dossier_builder": "build_dossiers_2026_11_26.py",
+    "reference_study": "special-events/solana-mobile-clock-in-10-2026/ (winners vs GitHub-found entrants; not census data)"
   }
 }

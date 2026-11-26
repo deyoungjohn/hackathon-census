@@ -2,9 +2,9 @@
 
 This file is the durable operating policy for future census and deep-research passes. The canonical JSONL, CSV, workbook, and Notion databases must remain field-for-field aligned.
 
-## Current state — 29 October 2026 release, updated 16 November 2026
+## Current state — 29 October 2026 release, updated 26 November 2026
 
-Main census: **112 award units / 532 rewarded submissions**, 49/30 canonical fields, 49 verified pre-start commit flags. The census is continuous from January 2026 with no closing month. The current working package is `2026_10_29_nimiq_update/`; the complete portable release is `2026_Hackathons_Census_2026_10_29.zip`. Detailed operating rules, file contracts and dated methods are in `Research_Strategy_2026_10_29.md`. How agents share the repository (commits to `main`, agent identifiers, claims) is described in `AGENTS.md`. Dated sections below remain history: their counts were correct on their own dates only. Always recompute counts from the canonical JSONL files.
+Main census: **114 award units / 543 rewarded submissions**, 49/30 canonical fields, 50 verified pre-start commit flags. The census is continuous from January 2026 with no closing month. The current working package is `2026_10_29_nimiq_update/`; the complete portable release is `2026_Hackathons_Census_2026_10_29.zip`. Detailed operating rules, file contracts and dated methods are in `Research_Strategy_2026_10_29.md`. How agents share the repository (commits to `main`, agent identifiers, claims) is described in `AGENTS.md`. Dated sections below remain history: their counts were correct on their own dates only. Always recompute counts from the canonical JSONL files.
 
 Notion reads and writes have been paused since 22 October 2026 by user instruction. The Notion databases were last confirmed at 77/419 and are therefore behind the canonical files. Do not read or write Notion until the user explicitly re-authorizes it; the Notion alignment rule above applies again from that point.
 

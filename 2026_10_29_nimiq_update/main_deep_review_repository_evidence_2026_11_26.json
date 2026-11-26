@@ -1,0 +1,152 @@
+{
+ "solana-mobile:clock-in-2026:sprouts": {
+  "project_id": "solana-mobile:clock-in-2026:sprouts",
+  "deadline_boundary": "2026-10-13T00:00:00+00:00",
+  "demo_http": "200",
+  "repo": "donlucasx/sprouts",
+  "status": "cloned",
+  "deadline_bounded_commit": "b9c1a9e2d6f2 2026-10-12T15:26:35-07:00",
+  "earliest": "4e180f2 2026-09-25T14:06:25-07:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 362,
+  "sponsor_refs_at_deadline": [
+   "api/program/skr-staking-idl.json",
+   "api/scripts/generate-staking-client.ts",
+   "api/scripts/leash-admin-lib.ts",
+   "api/scripts/leash-admin.ts",
+   "api/scripts/new-puller.ts",
+   "api/scripts/setup-accounts.ts"
+  ]
+ },
+ "solana-mobile:clock-in-2026:vanna-protocol": {
+  "project_id": "solana-mobile:clock-in-2026:vanna-protocol",
+  "deadline_boundary": "2026-10-13T00:00:00+00:00",
+  "demo_http": "200",
+  "repo": null,
+  "status": "no_repository"
+ },
+ "solana-mobile:clock-in-2026:glyf": {
+  "project_id": "solana-mobile:clock-in-2026:glyf",
+  "deadline_boundary": "2026-10-13T00:00:00+00:00",
+  "demo_http": "200",
+  "repo": null,
+  "status": "no_repository"
+ },
+ "solana-mobile:clock-in-2026:battle-cities": {
+  "project_id": "solana-mobile:clock-in-2026:battle-cities",
+  "deadline_boundary": "2026-10-13T00:00:00+00:00",
+  "demo_http": "429",
+  "repo": null,
+  "status": "no_repository"
+ },
+ "solana-mobile:clock-in-2026:gali": {
+  "project_id": "solana-mobile:clock-in-2026:gali",
+  "deadline_boundary": "2026-10-13T00:00:00+00:00",
+  "demo_http": "200",
+  "repo": "juntdoe-sol/Gali",
+  "status": "cloned",
+  "deadline_bounded_commit": "808e0fd0ef80 2026-10-09T17:03:14+08:00",
+  "earliest": "50e5750 2026-09-16T01:12:29+00:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 263,
+  "sponsor_refs_at_deadline": [
+   "admin/src/App.tsx",
+   "admin/src/chain.ts",
+   "admin/src/sections.tsx",
+   "admin/src/styles.css",
+   "app/package.json",
+   "app/rpc-backend/functions/games.mjs"
+  ]
+ },
+ "solana-mobile:clock-in-2026:mobiloot": {
+  "project_id": "solana-mobile:clock-in-2026:mobiloot",
+  "deadline_boundary": "2026-10-13T00:00:00+00:00",
+  "demo_http": "200",
+  "repo": "charlienewman/mobiloot",
+  "status": "cloned",
+  "deadline_bounded_commit": "ba420ff195f5 2026-10-12T21:21:06+01:00",
+  "earliest": "9667114 2026-09-26T21:01:11+02:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 11,
+  "sponsor_refs_at_deadline": [
+   "app/features/session.tsx",
+   "app/package.json"
+  ]
+ },
+ "solana-mobile:clock-in-2026:polaris": {
+  "project_id": "solana-mobile:clock-in-2026:polaris",
+  "deadline_boundary": "2026-10-13T00:00:00+00:00",
+  "demo_http": "200",
+  "repo": "nickthelegend/polaris-clockin",
+  "status": "cloned",
+  "deadline_bounded_commit": "bb20a810ab21 2026-10-12T17:51:27+05:30",
+  "earliest": "85b29e4 2026-09-26T14:35:40+05:30",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 0,
+  "sponsor_refs_at_deadline": [
+   "apps/mobile/app/(tabs)/coach.tsx",
+   "apps/mobile/app/(tabs)/credit.tsx",
+   "apps/mobile/app/(tabs)/index.tsx",
+   "apps/mobile/app/(tabs)/me.tsx",
+   "apps/mobile/app/_layout.tsx",
+   "apps/mobile/app/checkout.tsx"
+  ]
+ },
+ "solana-mobile:clock-in-2026:oneplan-travel": {
+  "project_id": "solana-mobile:clock-in-2026:oneplan-travel",
+  "deadline_boundary": "2026-10-13T00:00:00+00:00",
+  "demo_http": "200",
+  "repo": "LumiLabs-TEZ/oneplan-web3",
+  "status": "cloned",
+  "deadline_bounded_commit": "701c54de325f 2026-10-07T21:56:40+07:00",
+  "earliest": "ca103ec 2026-08-22T09:15:23+07:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 0,
+  "sponsor_refs_at_deadline": [
+   "mobile/jest.setup.ts",
+   "mobile/package.json",
+   "mobile/src/api/keys.ts",
+   "mobile/src/api/schema.d.ts",
+   "mobile/src/features/vault/components/ConnectWalletCard.test.tsx",
+   "mobile/src/features/vault/components/ConnectWalletCard.tsx"
+  ]
+ },
+ "solana-mobile:clock-in-2026:beatking": {
+  "project_id": "solana-mobile:clock-in-2026:beatking",
+  "deadline_boundary": "2026-10-13T00:00:00+00:00",
+  "demo_http": "429",
+  "repo": null,
+  "status": "no_repository"
+ },
+ "solana-mobile:clock-in-2026:envelope": {
+  "project_id": "solana-mobile:clock-in-2026:envelope",
+  "deadline_boundary": "2026-10-13T00:00:00+00:00",
+  "demo_http": "200",
+  "repo": "ETIM-PAUL/Envelope",
+  "status": "cloned",
+  "deadline_bounded_commit": "b65a332e5fb0 2026-10-12T22:25:03+01:00",
+  "earliest": "05f5eaa 2026-09-25T03:02:30+01:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 4,
+  "sponsor_refs_at_deadline": [
+   "anchor/programs/envelope_stake/Cargo.toml",
+   "anchor/programs/envelope_stake/src/instructions/buy_pass.rs",
+   "anchor/programs/envelope_stake/src/instructions/initialize_pass_config.rs",
+   "anchor/programs/envelope_stake/src/instructions/request_unstake.rs",
+   "anchor/programs/envelope_stake/src/instructions/stake.rs",
+   "anchor/programs/envelope_stake/src/instructions/withdraw_unstaked.rs"
+  ]
+ },
+ "solana-mobile:clock-in-2026:paytience": {
+  "project_id": "solana-mobile:clock-in-2026:paytience",
+  "deadline_boundary": "2026-10-13T00:00:00+00:00",
+  "demo_http": "200",
+  "repo": "PAYtienceOrg/mobileapp-paytience",
+  "status": "cloned",
+  "deadline_bounded_commit": "aad84d5cc0ee 2026-10-04T21:19:57+08:00",
+  "earliest": "aad84d5 2026-10-04T21:19:57+08:00",
+  "readme_at_deadline": true,
+  "commits_after_deadline_default_branch": 0,
+  "sponsor_refs_at_deadline": []
+ }
+}

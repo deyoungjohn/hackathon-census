@@ -6,5 +6,13 @@
     "waive_prize_filter": true,
     "assigned_review_band": "$51k–$100k",
     "scope": "This event only; no assertion that the cash split or extended competitiveness review has been verified."
+  },
+  {
+    "hackathon_id": "solana-mobile:clock-in-2026:main",
+    "authorized_at": "2026-11-26",
+    "authorization": "Answer \"Override: add all 10\" to the question: \"The CLOCK IN main ranking is a single $125,000 USDC pool (10 places), which is above the census's $100,000 cash ceiling, and the rules say not to split one pool to get under it. How should I handle it in the census?\" (option text: \"Like 0G APAC: admit the full ranking with an event-specific note; I'd set the band to 'Outside standard bands'.\")",
+    "waive_prize_filter": true,
+    "assigned_review_band": "Outside standard bands",
+    "scope": "This unit only; no assertion that an extended competitiveness review has been completed."
   }
 ]
