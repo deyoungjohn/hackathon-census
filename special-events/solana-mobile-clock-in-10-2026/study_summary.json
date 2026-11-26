@@ -4,139 +4,139 @@
    "signal": "Live app or demo link",
    "Winners with public code": 100,
    "Non-winners (confirmed: explicit+likely)": 73,
-   "Non-winners (all incl. possible)": 72
+   "All non-winners (incl. possible and probable)": 72
   },
   {
    "signal": "APK or build link",
    "Winners with public code": 71,
    "Non-winners (confirmed: explicit+likely)": 60,
-   "Non-winners (all incl. possible)": 59
+   "All non-winners (incl. possible and probable)": 44
   },
   {
    "signal": "Video link",
    "Winners with public code": 0,
    "Non-winners (confirmed: explicit+likely)": 19,
-   "Non-winners (all incl. possible)": 19
+   "All non-winners (incl. possible and probable)": 12
   },
   {
    "signal": "Screenshots in README",
    "Winners with public code": 43,
    "Non-winners (confirmed: explicit+likely)": 31,
-   "Non-winners (all incl. possible)": 31
+   "All non-winners (incl. possible and probable)": 32
   },
   {
    "signal": "Mainnet claim",
    "Winners with public code": 71,
    "Non-winners (confirmed: explicit+likely)": 59,
-   "Non-winners (all incl. possible)": 58
+   "All non-winners (incl. possible and probable)": 53
   },
   {
    "signal": "Devnet mentioned",
    "Winners with public code": 86,
    "Non-winners (confirmed: explicit+likely)": 59,
-   "Non-winners (all incl. possible)": 64
+   "All non-winners (incl. possible and probable)": 57
   },
   {
    "signal": "Program ID or address listed",
    "Winners with public code": 100,
    "Non-winners (confirmed: explicit+likely)": 43,
-   "Non-winners (all incl. possible)": 45
+   "All non-winners (incl. possible and probable)": 37
   },
   {
    "signal": "Explorer link",
    "Winners with public code": 0,
    "Non-winners (confirmed: explicit+likely)": 27,
-   "Non-winners (all incl. possible)": 25
+   "All non-winners (incl. possible and probable)": 20
   },
   {
    "signal": "Anchor program",
    "Winners with public code": 71,
    "Non-winners (confirmed: explicit+likely)": 35,
-   "Non-winners (all incl. possible)": 34
+   "All non-winners (incl. possible and probable)": 33
   },
   {
    "signal": "Tests mentioned",
    "Winners with public code": 100,
    "Non-winners (confirmed: explicit+likely)": 54,
-   "Non-winners (all incl. possible)": 53
+   "All non-winners (incl. possible and probable)": 54
   },
   {
    "signal": "Architecture / how-it-works section",
    "Winners with public code": 57,
    "Non-winners (confirmed: explicit+likely)": 44,
-   "Non-winners (all incl. possible)": 46
+   "All non-winners (incl. possible and probable)": 41
   },
   {
    "signal": "Run-locally section",
    "Winners with public code": 57,
    "Non-winners (confirmed: explicit+likely)": 62,
-   "Non-winners (all incl. possible)": 62
+   "All non-winners (incl. possible and probable)": 57
   },
   {
    "signal": "Problem / why section",
    "Winners with public code": 14,
    "Non-winners (confirmed: explicit+likely)": 35,
-   "Non-winners (all incl. possible)": 33
+   "All non-winners (incl. possible and probable)": 25
   },
   {
    "signal": "Traction or user-testing claim",
    "Winners with public code": 0,
    "Non-winners (confirmed: explicit+likely)": 6,
-   "Non-winners (all incl. possible)": 7
+   "All non-winners (incl. possible and probable)": 5
   },
   {
    "signal": "SKR named",
    "Winners with public code": 71,
    "Non-winners (confirmed: explicit+likely)": 63,
-   "Non-winners (all incl. possible)": 55
+   "All non-winners (incl. possible and probable)": 39
   },
   {
    "signal": "Mobile Wallet Adapter named",
    "Winners with public code": 71,
    "Non-winners (confirmed: explicit+likely)": 90,
-   "Non-winners (all incl. possible)": 86
+   "All non-winners (incl. possible and probable)": 75
   },
   {
    "signal": "Seed Vault named",
    "Winners with public code": 43,
    "Non-winners (confirmed: explicit+likely)": 46,
-   "Non-winners (all incl. possible)": 44
+   "All non-winners (incl. possible and probable)": 36
   },
   {
    "signal": "dApp Store named",
    "Winners with public code": 29,
    "Non-winners (confirmed: explicit+likely)": 35,
-   "Non-winners (all incl. possible)": 34
+   "All non-winners (incl. possible and probable)": 30
   },
   {
    "signal": "Expo / React Native",
    "Winners with public code": 100,
    "Non-winners (confirmed: explicit+likely)": 54,
-   "Non-winners (all incl. possible)": 52
+   "All non-winners (incl. possible and probable)": 48
   },
   {
    "signal": "Native Kotlin",
    "Winners with public code": 0,
    "Non-winners (confirmed: explicit+likely)": 32,
-   "Non-winners (all incl. possible)": 29
+   "All non-winners (incl. possible and probable)": 24
   },
   {
    "signal": "Any partner protocol named (excl. SKR)",
    "Winners with public code": 71,
    "Non-winners (confirmed: explicit+likely)": 74,
-   "Non-winners (all incl. possible)": 75
+   "All non-winners (incl. possible and probable)": 69
   },
   {
    "signal": "AI tool disclosed",
    "Winners with public code": 0,
    "Non-winners (confirmed: explicit+likely)": 9,
-   "Non-winners (all incl. possible)": 10
+   "All non-winners (incl. possible and probable)": 10
   },
   {
    "signal": "AI feature in product",
    "Winners with public code": 29,
    "Non-winners (confirmed: explicit+likely)": 48,
-   "Non-winners (all incl. possible)": 48
+   "All non-winners (incl. possible and probable)": 46
   }
  ],
  "numbers": {
@@ -148,34 +148,34 @@
    "n": 182,
    "median_readme_words": 1348.0
   },
-  "Non-winners (all incl. possible)": {
-   "n": 229,
-   "median_readme_words": 1295
+  "All non-winners (incl. possible and probable)": {
+   "n": 406,
+   "median_readme_words": 1228.5
   }
  },
  "themes": {
   "payments_p2p": {
-   "non_winners_all": 16,
+   "non_winners_all": 28,
    "winners_with_code": 4
   },
   "savings_yield": {
-   "non_winners_all": 40,
+   "non_winners_all": 56,
    "winners_with_code": 4
   },
   "lending_credit_bnpl": {
-   "non_winners_all": 3,
+   "non_winners_all": 9,
    "winners_with_code": 2
   },
   "trading_perps": {
-   "non_winners_all": 34,
+   "non_winners_all": 68,
    "winners_with_code": 1
   },
   "prediction_markets": {
-   "non_winners_all": 20,
+   "non_winners_all": 27,
    "winners_with_code": 0
   },
   "games": {
-   "non_winners_all": 50,
+   "non_winners_all": 79,
    "winners_with_code": 1
   },
   "ore_mining": {
@@ -183,39 +183,39 @@
    "winners_with_code": 1
   },
   "social_creator": {
-   "non_winners_all": 8,
+   "non_winners_all": 12,
    "winners_with_code": 0
   },
   "privacy": {
-   "non_winners_all": 16,
+   "non_winners_all": 36,
    "winners_with_code": 1
   },
   "ai_agents": {
-   "non_winners_all": 27,
+   "non_winners_all": 58,
    "winners_with_code": 2
   },
   "loyalty_rewards_quests": {
-   "non_winners_all": 52,
+   "non_winners_all": 84,
    "winners_with_code": 1
   },
   "fitness_health_move": {
-   "non_winners_all": 22,
+   "non_winners_all": 39,
    "winners_with_code": 1
   },
   "travel_local_commerce": {
-   "non_winners_all": 12,
+   "non_winners_all": 22,
    "winners_with_code": 1
   },
   "nft_collectibles": {
-   "non_winners_all": 16,
+   "non_winners_all": 22,
    "winners_with_code": 0
   },
   "identity_proof": {
-   "non_winners_all": 24,
+   "non_winners_all": 39,
    "winners_with_code": 0
   },
   "depin_hardware": {
-   "non_winners_all": 16,
+   "non_winners_all": 21,
    "winners_with_code": 0
   },
   "telecom_esim": {
@@ -225,25 +225,25 @@
  },
  "sponsor_mentions": {
   "non_winners_all": {
-   "jupiter": 55,
-   "drift": 17,
-   "helius": 36,
-   "phantom": 100,
-   "skr": 126,
-   "solana_pay": 23,
-   "token2022": 41,
-   "privy": 10,
-   "pyth": 12,
-   "blinks": 14,
-   "meteora": 7,
-   "x402": 11,
-   "magicblock": 9,
-   "metaplex": 19,
-   "ore": 12,
+   "jupiter": 97,
+   "drift": 24,
+   "helius": 62,
+   "phantom": 153,
+   "skr": 160,
+   "solana_pay": 35,
+   "token2022": 62,
+   "privy": 26,
+   "pyth": 26,
+   "blinks": 17,
+   "meteora": 18,
+   "x402": 20,
+   "magicblock": 15,
+   "metaplex": 30,
+   "ore": 17,
    "tensor": 3,
-   "raydium": 2,
-   "squads": 11,
-   "kamino": 6
+   "raydium": 4,
+   "squads": 16,
+   "kamino": 10
   },
   "winners_with_code": {
    "skr": 5,

@@ -6,8 +6,8 @@ The winners are in the census as two award units and eleven records (`solana-mob
 
 | Path | What it is |
 |---|---|
-| `Solana_Mobile_CLOCK_IN_Winners_vs_Field_2026_11_26.md` | The study: what the 11 winners did differently from 229 GitHub-found non-winning entrants |
-| `participants_index.csv`, `participants_index.json` | One row per repository: group, GitHub metadata and README signals. Also lists 182 unconfirmed Seeker repositories from the window and 8 entrant-labelled repositories created after the close, neither used in the comparison |
+| `Solana_Mobile_CLOCK_IN_Winners_vs_Field_2026_11_26.md` | The study: what the 11 winners did differently from 406 GitHub-found non-winning entrants (229 that name the event or a hackathon, and 177 Seeker apps built during the window) |
+| `participants_index.csv`, `participants_index.json` | One row per repository: group, GitHub metadata and README signals. Also lists 8 entrant-labelled repositories created after the close, not used in the comparison |
 | `study_summary.json` | The comparison tables behind the report |
 | `winners_repo_metrics.json` | Static code metrics for the cloned winner repositories at the last commit before 13 October 00:00 UTC |
 | `readmes/winners/` | Winner READMEs at that commit |

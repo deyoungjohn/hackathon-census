@@ -30,9 +30,12 @@ GitHub search found 9,957 candidate repositories through 107 queries: repository
 
 - **explicit**: the README or description names CLOCK IN with the hackathon, Solana Mobile, Seeker or Radiants (161 non-winning projects);
 - **likely**: "clock in" plus Seeker or Solana Mobile and Solana terms, created after 15 August (21);
-- **possible**: a Seeker or Solana Mobile app that mentions a hackathon, created 1 September–13 October, naming no other hackathon (47).
+- **possible**: a Seeker or Solana Mobile app that mentions a hackathon, created 1 September–13 October, naming no other hackathon (47);
+- **probable**: a Solana app built for Seeker (it names Seeker, Mobile Wallet Adapter, Seed Vault or the dApp Store, or uses the Solana Mobile SDK packages, plus an Android client stack), created 1 September–13 October and naming no other hackathon, but not naming any hackathon either (177).
 
-That gives **229 non-winning projects** (230 repositories) and **11 winners**: 240 of the reported 659 entries, or 36%. A further 182 Seeker-related repositories created during the window but naming no hackathon are listed as `unconfirmed`. They are excluded from the comparison. Forks, mirrors, templates and repositories created after the close were dropped. Non-winner repositories were not cloned; only their READMEs were read. Winner repositories were cloned and measured at the last commit before 13 October 00:00 UTC.
+The probable tier is counted as entrants because Seeker development spiked during the event. Among Seeker apps found by the searches that have no date filter (Solana Mobile SDK package searches and GitHub topics), new repositories appeared at 2.5 a week from 1 June to 7 September, 14.8 a week from 8 September to 12 October, and 3.0 a week from 13 October to 25 November: about six times the background rate, falling back as soon as submissions closed. Most new Seeker apps from the window are therefore CLOCK IN builds, though some will not be. Earlier spikes in the same series (September 2024, February–March 2026) also line up with Solana Mobile hackathons.
+
+That gives **406 non-winning projects** (411 repositories) and **11 winners**: 417 of the reported 659 entries, or 63%. Forks, mirrors, templates and repositories created after the close were dropped. Non-winner repositories were not cloned; only their READMEs were read. Winner repositories were cloned and measured at the last commit before 13 October 00:00 UTC.
 
 Seven winning projects have public code to compare. With so few winners, the percentages below are directional only.
 
@@ -40,57 +43,59 @@ Seven winning projects have public code to compare. With so few winners, the per
 
 **1. Most of the money went to closed code.** Places 1 to 4 ($90,000 of the $125,000) had no public source at the close. Sprouts kept its repository private and shared it with judges; Vanna, Glyf, Battle Cities and Beatking have no public repository at all. The rules asked for "a GitHub repository", not a public one. Public code was not what separated winners from the rest.
 
-**2. Winners picked everyday money uses; the field crowded elsewhere.** Four of eleven winners are payment apps (Glyf, Polaris, OnePlan, Envelope), against 7% of the field. Two more turn yield into something consumers want (Sprouts' savings, Mobiloot's phone plan), and two are leverage or option products (Vanna, PAYtience). Games won three places (27%), close to their share of the field (22%). Several popular themes won nothing:
+**2. Winners picked everyday money uses; the field crowded elsewhere.** Four of eleven winners are payment apps (Glyf, Polaris, OnePlan, Envelope), against 7% of the non-winning field. Two more turn yield into something consumers want (Sprouts' savings, Mobiloot's phone plan), and two are leverage or option products (Vanna, PAYtience). Games won three places (27%), close to their share of the field (19%). Several popular themes won nothing:
 
-| Theme in the field (first 1,500 characters of README) | Non-winners | Winners |
+| Theme in the field (first 1,500 characters of README) | Non-winners (n=406) | Winners (n=11) |
 |---|---|---|
-| Quests, streaks, daily check-ins, loyalty, cashback | 52 (23%) | 0 |
-| Games | 50 (22%) | 3 |
-| Savings, staking, yield | 40 (17%) | 2 |
-| Trading, swaps, perps, tokenized stocks | 34 (15%) | 2 |
-| AI agents or assistants | 27 (12%) | 0 |
-| Identity, attestation, proof of presence | 24 (10%) | 0 |
-| Fitness and move-to-earn | 22 (10%) | 0 |
-| Prediction markets and betting | 20 (9%) | 0 |
-| P2P and merchant payments | 16 (7%) | 4 |
-| NFTs and collectibles | 16 (7%) | 0 |
-| DePIN, NFC, sensors | 16 (7%) | 0 |
+| Quests, streaks, daily check-ins, loyalty, cashback | 84 (21%) | 0 |
+| Games | 79 (19%) | 3 |
+| Trading, swaps, perps, tokenized stocks | 68 (17%) | 2 |
+| AI agents or assistants | 58 (14%) | 0 |
+| Savings, staking, yield | 56 (14%) | 2 |
+| Identity, attestation, proof of presence | 39 (10%) | 0 |
+| Fitness and move-to-earn | 39 (10%) | 0 |
+| Privacy and confidential payments | 36 (9%) | 1 |
+| P2P and merchant payments | 28 (7%) | 4 |
+| Prediction markets and betting | 27 (7%) | 0 |
+| NFTs and collectibles | 22 (5%) | 0 |
+| DePIN, NFC, sensors | 21 (5%) | 0 |
 
 The event's name invited daily check-in apps, and that turned out to be the most crowded theme. Polaris is the only winner with a check-in, and there it feeds a credit limit rather than being the product.
 
 **3. Every winner with public code shipped Expo / React Native, with a real on-chain program.**
 
-| README or repository signal | Winners with code (n=7) | Confirmed non-winners (n=182) | All non-winners (n=229) |
+| README or repository signal | Winners with code (n=7) | Confirmed non-winners (n=182) | All non-winners (n=406) |
 |---|---|---|---|
-| Expo / React Native client | 100% | 54% | 52% |
-| Native Kotlin client | 0% | 32% | 29% |
-| Program ID or address listed | 100% | 43% | 45% |
-| Anchor program | 71% | 35% | 34% |
-| Tests mentioned | 100% | 54% | 53% |
+| Expo / React Native client | 100% | 54% | 48% |
+| Native Kotlin client | 0% | 32% | 24% |
+| Program ID or address listed | 100% | 43% | 37% |
+| Anchor program | 71% | 35% | 33% |
+| Tests mentioned | 100% | 54% | 54% |
 | Live app or demo link | 100% | 73% | 72% |
-| APK or build link | 71% | 60% | 59% |
-| Architecture / how-it-works section | 57% | 44% | 46% |
-| Problem / why section | 14% | 35% | 33% |
-| Video link in README | 0% | 19% | 19% |
-| Explorer link | 0% | 27% | 25% |
-| Mobile Wallet Adapter named | 71% | 90% | 86% |
-| SKR named | 71% | 63% | 55% |
-| AI feature in the product | 29% | 48% | 48% |
+| APK or build link | 71% | 60% | 44% |
+| Architecture / how-it-works section | 57% | 44% | 41% |
+| Problem / why section | 14% | 35% | 25% |
+| Video link in README | 0% | 19% | 12% |
+| Explorer link | 0% | 27% | 20% |
+| Mobile Wallet Adapter named | 71% | 90% | 75% |
+| SKR named | 71% | 63% | 39% |
+| AI feature in the product | 29% | 48% | 46% |
 | AI tool disclosed in README | 0% | 9% | 10% |
-| Median README length (words) | 2,004 | 1,348 | 1,295 |
+| Median README length (words) | 2,004 | 1,348 | 1,229 |
 
-The video and pitch deck went to the platform, not the README, so winners rarely linked them there. Pitch sections ("the problem", traction) did not mark winners either. What did was a program that exists on-chain: every winner with code listed an address, and the RPC checks below confirm it.
+The confirmed column is the cleaner comparison; the wider column adds the probable tier, whose READMEs by definition never name the event, so they are less likely to mention event-specific items such as SKR or an APK. The video and pitch deck went to the platform, not the README, so winners rarely linked them there. Pitch sections ("the problem", traction) did not mark winners either. What did was a program that exists on-chain: every winner with code listed an address, and the RPC checks below confirm it.
 
 **4. Devnet was enough.** At the close, the programs of Envelope, OnePlan, PAYtience, Mobiloot, Polaris and Gali were executable on devnet, each with its first transaction on or before 12 October. Two winners touched mainnet before the close. Sprouts' leash program was on mainnet from 5 October; Gali's player deploys and claims are plain instructions on ORE's mainnet board, while Gali's own program is on devnet. Envelope's vault program reached mainnet only on 19 November, after judging.
 
 **5. Builds were short, mostly solo and often AI-written.** Every public winner repository starts after 8 September, except OnePlan's snapshot, which has two commits from 22 August; the rules allowed existing products. Each repository has one commit author by the close, except Polaris and OnePlan with two. Commits carrying an AI co-author trailer: Polaris 676 of 694, Sprouts 671 of 694, Mobiloot all 36, PAYtience all 5; Gali and Envelope none. The two largest winners (Sprouts and Polaris, each about 690 commits) were built in about two and a half weeks.
 
-**6. SKR integration was common, so it didn't set winners apart.** 63% of confirmed non-winners name SKR. The SKR-track winner, PAYtience, names it in neither public README nor its public code at the close, so its SKR integration is not visible from public sources. Partner protocols don't separate the groups either: 74% of non-winners and 71% of winners with code name at least one (Jupiter, Pyth, Helius, Phantom and others).
+**6. SKR integration was common, so it didn't set winners apart.** 63% of confirmed non-winners name SKR (39% across all non-winners). The SKR-track winner, PAYtience, names it in neither public README nor its public code at the close, so its SKR integration is not visible from public sources. Partner protocols don't separate the groups either: 74% of confirmed non-winners and 71% of winners with code name at least one (Jupiter, Pyth, Helius, Phantom and others).
 
 ## Caveats
 
 - Only seven winners have public code, so the comparison is a description, not a statistical test.
-- About two in three entries are not in the field set. Entries without a public repository, or whose README never names the event or Seeker, cannot be found this way. The field skews towards builders who document publicly.
+- About a third of entries are not in the field set. Entries without a public repository, or whose README names neither the event nor Seeker, cannot be found this way. The field skews towards builders who document publicly.
+- The probable tier is inferred from timing and stack, not from an event mention. Some of its 177 projects will be unrelated Seeker apps or entries to other events held at the same time, such as Stocklana (deadline 25 September).
 - Themes and signals are pattern matches on README text. "Mainnet" and "devnet" matches are mentions, not deployments, so this study relies only on the RPC checks for networks.
 - One account, nickthelegend (the Polaris builder), has five public repositories labelled as CLOCK IN builds (Polaris plus four others). The rules forbid multiple submissions per person. Whether the others were submitted, or by other team members, is not known.
 - No demo video was watched, no app was installed and no project code was run.
