@@ -8,6 +8,7 @@ Scope examples: `research: DoraHacks, 2026-10 results`, `research: deferred queu
 
 | Agent ID | Scope | Files to change | Claimed | Notes |
 |---|---|---|---|---|
+| claude-lead | Solana Mobile CLOCK IN: add winners to census; winners-vs-field study from GitHub-found entrants | 2026_10_29_nimiq_update/, special-events/solana-mobile-clock-in-10-2026/, root release files | 2026-11-26 | Winners announced 2026-11-10 |
 
 ## Closed claims
 
