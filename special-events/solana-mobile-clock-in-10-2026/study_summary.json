@@ -1,0 +1,261 @@
+{
+ "table": [
+  {
+   "signal": "Live app or demo link",
+   "Winners with public code": 100,
+   "Non-winners (confirmed: explicit+likely)": 73,
+   "Non-winners (all incl. possible)": 72
+  },
+  {
+   "signal": "APK or build link",
+   "Winners with public code": 71,
+   "Non-winners (confirmed: explicit+likely)": 60,
+   "Non-winners (all incl. possible)": 59
+  },
+  {
+   "signal": "Video link",
+   "Winners with public code": 0,
+   "Non-winners (confirmed: explicit+likely)": 19,
+   "Non-winners (all incl. possible)": 19
+  },
+  {
+   "signal": "Screenshots in README",
+   "Winners with public code": 43,
+   "Non-winners (confirmed: explicit+likely)": 31,
+   "Non-winners (all incl. possible)": 31
+  },
+  {
+   "signal": "Mainnet claim",
+   "Winners with public code": 71,
+   "Non-winners (confirmed: explicit+likely)": 59,
+   "Non-winners (all incl. possible)": 58
+  },
+  {
+   "signal": "Devnet mentioned",
+   "Winners with public code": 86,
+   "Non-winners (confirmed: explicit+likely)": 59,
+   "Non-winners (all incl. possible)": 64
+  },
+  {
+   "signal": "Program ID or address listed",
+   "Winners with public code": 100,
+   "Non-winners (confirmed: explicit+likely)": 43,
+   "Non-winners (all incl. possible)": 45
+  },
+  {
+   "signal": "Explorer link",
+   "Winners with public code": 0,
+   "Non-winners (confirmed: explicit+likely)": 27,
+   "Non-winners (all incl. possible)": 25
+  },
+  {
+   "signal": "Anchor program",
+   "Winners with public code": 71,
+   "Non-winners (confirmed: explicit+likely)": 35,
+   "Non-winners (all incl. possible)": 34
+  },
+  {
+   "signal": "Tests mentioned",
+   "Winners with public code": 100,
+   "Non-winners (confirmed: explicit+likely)": 54,
+   "Non-winners (all incl. possible)": 53
+  },
+  {
+   "signal": "Architecture / how-it-works section",
+   "Winners with public code": 57,
+   "Non-winners (confirmed: explicit+likely)": 44,
+   "Non-winners (all incl. possible)": 46
+  },
+  {
+   "signal": "Run-locally section",
+   "Winners with public code": 57,
+   "Non-winners (confirmed: explicit+likely)": 62,
+   "Non-winners (all incl. possible)": 62
+  },
+  {
+   "signal": "Problem / why section",
+   "Winners with public code": 14,
+   "Non-winners (confirmed: explicit+likely)": 35,
+   "Non-winners (all incl. possible)": 33
+  },
+  {
+   "signal": "Traction or user-testing claim",
+   "Winners with public code": 0,
+   "Non-winners (confirmed: explicit+likely)": 6,
+   "Non-winners (all incl. possible)": 7
+  },
+  {
+   "signal": "SKR named",
+   "Winners with public code": 71,
+   "Non-winners (confirmed: explicit+likely)": 63,
+   "Non-winners (all incl. possible)": 55
+  },
+  {
+   "signal": "Mobile Wallet Adapter named",
+   "Winners with public code": 71,
+   "Non-winners (confirmed: explicit+likely)": 90,
+   "Non-winners (all incl. possible)": 86
+  },
+  {
+   "signal": "Seed Vault named",
+   "Winners with public code": 43,
+   "Non-winners (confirmed: explicit+likely)": 46,
+   "Non-winners (all incl. possible)": 44
+  },
+  {
+   "signal": "dApp Store named",
+   "Winners with public code": 29,
+   "Non-winners (confirmed: explicit+likely)": 35,
+   "Non-winners (all incl. possible)": 34
+  },
+  {
+   "signal": "Expo / React Native",
+   "Winners with public code": 100,
+   "Non-winners (confirmed: explicit+likely)": 54,
+   "Non-winners (all incl. possible)": 52
+  },
+  {
+   "signal": "Native Kotlin",
+   "Winners with public code": 0,
+   "Non-winners (confirmed: explicit+likely)": 32,
+   "Non-winners (all incl. possible)": 29
+  },
+  {
+   "signal": "Any partner protocol named (excl. SKR)",
+   "Winners with public code": 71,
+   "Non-winners (confirmed: explicit+likely)": 74,
+   "Non-winners (all incl. possible)": 75
+  },
+  {
+   "signal": "AI tool disclosed",
+   "Winners with public code": 0,
+   "Non-winners (confirmed: explicit+likely)": 9,
+   "Non-winners (all incl. possible)": 10
+  },
+  {
+   "signal": "AI feature in product",
+   "Winners with public code": 29,
+   "Non-winners (confirmed: explicit+likely)": 48,
+   "Non-winners (all incl. possible)": 48
+  }
+ ],
+ "numbers": {
+  "Winners with public code": {
+   "n": 7,
+   "median_readme_words": 2004
+  },
+  "Non-winners (confirmed: explicit+likely)": {
+   "n": 182,
+   "median_readme_words": 1348.0
+  },
+  "Non-winners (all incl. possible)": {
+   "n": 229,
+   "median_readme_words": 1295
+  }
+ },
+ "themes": {
+  "payments_p2p": {
+   "non_winners_all": 16,
+   "winners_with_code": 4
+  },
+  "savings_yield": {
+   "non_winners_all": 40,
+   "winners_with_code": 4
+  },
+  "lending_credit_bnpl": {
+   "non_winners_all": 3,
+   "winners_with_code": 2
+  },
+  "trading_perps": {
+   "non_winners_all": 34,
+   "winners_with_code": 1
+  },
+  "prediction_markets": {
+   "non_winners_all": 20,
+   "winners_with_code": 0
+  },
+  "games": {
+   "non_winners_all": 50,
+   "winners_with_code": 1
+  },
+  "ore_mining": {
+   "non_winners_all": 2,
+   "winners_with_code": 1
+  },
+  "social_creator": {
+   "non_winners_all": 8,
+   "winners_with_code": 0
+  },
+  "privacy": {
+   "non_winners_all": 16,
+   "winners_with_code": 1
+  },
+  "ai_agents": {
+   "non_winners_all": 27,
+   "winners_with_code": 2
+  },
+  "loyalty_rewards_quests": {
+   "non_winners_all": 52,
+   "winners_with_code": 1
+  },
+  "fitness_health_move": {
+   "non_winners_all": 22,
+   "winners_with_code": 1
+  },
+  "travel_local_commerce": {
+   "non_winners_all": 12,
+   "winners_with_code": 1
+  },
+  "nft_collectibles": {
+   "non_winners_all": 16,
+   "winners_with_code": 0
+  },
+  "identity_proof": {
+   "non_winners_all": 24,
+   "winners_with_code": 0
+  },
+  "depin_hardware": {
+   "non_winners_all": 16,
+   "winners_with_code": 0
+  },
+  "telecom_esim": {
+   "non_winners_all": 0,
+   "winners_with_code": 1
+  }
+ },
+ "sponsor_mentions": {
+  "non_winners_all": {
+   "jupiter": 55,
+   "drift": 17,
+   "helius": 36,
+   "phantom": 100,
+   "skr": 126,
+   "solana_pay": 23,
+   "token2022": 41,
+   "privy": 10,
+   "pyth": 12,
+   "blinks": 14,
+   "meteora": 7,
+   "x402": 11,
+   "magicblock": 9,
+   "metaplex": 19,
+   "ore": 12,
+   "tensor": 3,
+   "raydium": 2,
+   "squads": 11,
+   "kamino": 6
+  },
+  "winners_with_code": {
+   "skr": 5,
+   "helius": 2,
+   "jupiter": 2,
+   "pyth": 3,
+   "phantom": 3,
+   "squads": 1,
+   "ore": 1,
+   "privy": 1,
+   "solana_pay": 1,
+   "token2022": 1
+  }
+ }
+}

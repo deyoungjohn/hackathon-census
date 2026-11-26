@@ -1,0 +1,22 @@
+code	"@solana-mobile/mobile-wallet-adapter-protocol" filename:package.json clockin
+code	"mobile-wallet-adapter-protocol-web3js" filename:package.json
+code	"@wallet-ui/react-native-web3js" filename:package.json
+code	"@wallet-ui/react-native-kit" filename:package.json
+code	"mobile-wallet-adapter-clientlib-ktx" filename:build.gradle.kts
+code	"mobile-wallet-adapter-clientlib-ktx" filename:libs.versions.toml
+code	"solana_mobile_client" filename:pubspec.yaml
+code	"seedvault" filename:build.gradle.kts
+code	"SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3"
+repositories	topic:solana-mobile
+repositories	topic:seeker
+repositories	topic:solana-seeker
+repositories	topic:clockin
+repositories	topic:mobile-wallet-adapter
+repositories	"seeker" in:name solana created:2026-08-15..2026-10-13
+repositories	"solana mobile" in:description created:2026-08-15..2026-10-13
+repositories	"dApp Store" in:readme created:2026-08-15..2026-10-13
+repositories	"Seed Vault" in:readme created:2026-08-15..2026-10-13
+repositories	"Mobile Wallet Adapter" in:readme created:2026-08-15..2026-08-19
+repositories	"SKR" in:readme created:2026-08-15..2026-10-13
+repositories	"Genesis Token" in:readme created:2026-08-15..2026-10-13
+repositories	"Seeker" "APK" in:readme created:2026-08-15..2026-10-13
