@@ -8,7 +8,6 @@ Scope examples: `research: DoraHacks, 2026-10 results`, `research: deferred queu
 
 | Agent ID | Scope | Files to change | Claimed | Notes |
 |---|---|---|---|---|
-| claude-lead | Deferred-event recheck; import 29 Superteam side-track units; award-time code reads and repository search for dossier gaps | 2026_10_29_nimiq_update/, root release files | 2026-11-27 | User instruction "Do all" |
 
 ## Closed claims
 
@@ -21,3 +20,4 @@ Scope examples: `research: DoraHacks, 2026-10 results`, `research: deferred queu
 | claude-lead | wire in stocklana_study; Stocklana bounty units; deferred-queue rechecks; remove 2026_10_23_stocklana_update | 2026-11-06 | 2026-11-16 | Study pack moved to special-events/stocklana-09-2026; Meteora DBC, PreStocks, Tessera bounties added (3/9); Roster and Clawpump corrected; MoonPay, BNB Build the Era, IBM Bob, Arduino still deferred. Now 90/489. |
 | claude-lead | Monad Metropolis: add winners to census; winners-vs-field study from GitHub-found entrants | 2026-11-16 | 2026-11-16 | 22 units / 43 records added (now 112/532); study of 574 non-winners in special-events/monad-metropolis-10-2026. |
 | claude-lead | Solana Mobile CLOCK IN: add winners to census; winners-vs-field study from GitHub-found entrants | 2026-11-26 | 2026-11-26 | 2 units / 11 records added by user override of the prize ceiling (now 114/543); study of 229 non-winners in special-events/solana-mobile-clock-in-10-2026. |
+| claude-lead | Deferred-event recheck; import 29 Superteam side-track units; award-time code reads and repository search for dossier gaps | 2026-11-27 | 2026-11-27 | 29 units / 194 records added (now 143/737); 249 award-time code reads; 65 repositories attached; 9 pre-start flags (now 59). |
