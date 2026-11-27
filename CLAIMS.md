@@ -8,6 +8,7 @@ Scope examples: `research: DoraHacks, 2026-10 results`, `research: deferred queu
 
 | Agent ID | Scope | Files to change | Claimed | Notes |
 |---|---|---|---|---|
+| claude-lead | Deferred-event recheck; import 29 Superteam side-track units; award-time code reads and repository search for dossier gaps | 2026_10_29_nimiq_update/, root release files | 2026-11-27 | User instruction "Do all" |
 
 ## Closed claims
 
