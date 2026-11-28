@@ -1,0 +1,232 @@
+{
+ "counts": {
+  "directory_projects": 2454,
+  "finalists": 75,
+  "finalists_with_repo": 73,
+  "field_repos": 2818,
+  "field_linked_to_directory": 2085,
+  "lookalike_repos": 182,
+  "finalists_with_lookalikes": 57
+ },
+ "readme_median_words": {
+  "finalists": 4213,
+  "lookalikes": 2347.0,
+  "all_field": 2141.5
+ },
+ "table": [
+  {
+   "signal": "keyless_account",
+   "finalists": 48,
+   "lookalikes": 22,
+   "all_field": 15
+  },
+  {
+   "signal": "ai_disclosure",
+   "finalists": 67,
+   "lookalikes": 43,
+   "all_field": 38
+  },
+  {
+   "signal": "explorer_link",
+   "finalists": 81,
+   "lookalikes": 58,
+   "all_field": 50
+  },
+  {
+   "signal": "video_or_x_post",
+   "finalists": 42,
+   "lookalikes": 24,
+   "all_field": 18
+  },
+  {
+   "signal": "tee_or_private_ai",
+   "finalists": 67,
+   "lookalikes": 49,
+   "all_field": 50
+  },
+  {
+   "signal": "screenshots",
+   "finalists": 56,
+   "lookalikes": 40,
+   "all_field": 34
+  },
+  {
+   "signal": "intents",
+   "finalists": 73,
+   "lookalikes": 58,
+   "all_field": 53
+  },
+  {
+   "signal": "mainnet",
+   "finalists": 78,
+   "lookalikes": 64,
+   "all_field": 61
+  },
+  {
+   "signal": "evidence_section",
+   "finalists": 41,
+   "lookalikes": 27,
+   "all_field": 32
+  },
+  {
+   "signal": "chain_signatures",
+   "finalists": 30,
+   "lookalikes": 18,
+   "all_field": 18
+  },
+  {
+   "signal": "testnet",
+   "finalists": 86,
+   "lookalikes": 75,
+   "all_field": 78
+  },
+  {
+   "signal": "shade_or_outlayer",
+   "finalists": 29,
+   "lookalikes": 18,
+   "all_field": 13
+  },
+  {
+   "signal": "deployed_account",
+   "finalists": 96,
+   "lookalikes": 86,
+   "all_field": 83
+  },
+  {
+   "signal": "judges_doc_link",
+   "finalists": 11,
+   "lookalikes": 3,
+   "all_field": 3
+  },
+  {
+   "signal": "judge_steps",
+   "finalists": 88,
+   "lookalikes": 81,
+   "all_field": 73
+  },
+  {
+   "signal": "prehackathon_disclosure",
+   "finalists": 32,
+   "lookalikes": 25,
+   "all_field": 23
+  },
+  {
+   "signal": "tests_claim",
+   "finalists": 82,
+   "lookalikes": 76,
+   "all_field": 74
+  },
+  {
+   "signal": "problem_first",
+   "finalists": 36,
+   "lookalikes": 30,
+   "all_field": 29
+  },
+  {
+   "signal": "license_mention",
+   "finalists": 90,
+   "lookalikes": 84,
+   "all_field": 76
+  },
+  {
+   "signal": "architecture",
+   "finalists": 63,
+   "lookalikes": 59,
+   "all_field": 51
+  },
+  {
+   "signal": "live_demo",
+   "finalists": 99,
+   "lookalikes": 96,
+   "all_field": 93
+  },
+  {
+   "signal": "sister_disclosure",
+   "finalists": 15,
+   "lookalikes": 13,
+   "all_field": 10
+  },
+  {
+   "signal": "names_near_hackathon",
+   "finalists": 78,
+   "lookalikes": 77,
+   "all_field": 69
+  },
+  {
+   "signal": "limitations_section",
+   "finalists": 12,
+   "lookalikes": 14,
+   "all_field": 13
+  },
+  {
+   "signal": "track_named",
+   "finalists": 44,
+   "lookalikes": 63,
+   "all_field": 48
+  }
+ ],
+ "paired_gap_points": {
+  "judge_steps": 8,
+  "judges_doc_link": 8,
+  "live_demo": 4,
+  "video_or_x_post": 19,
+  "deployed_account": 15,
+  "mainnet": 14,
+  "testnet": 5,
+  "explorer_link": 17,
+  "tests_claim": 4,
+  "evidence_section": 11,
+  "limitations_section": 1,
+  "architecture": -2,
+  "problem_first": 9,
+  "names_near_hackathon": 8,
+  "track_named": -8,
+  "sister_disclosure": 1,
+  "prehackathon_disclosure": 5,
+  "ai_disclosure": 27,
+  "tee_or_private_ai": 18,
+  "intents": 20,
+  "chain_signatures": 13,
+  "keyless_account": 22,
+  "shade_or_outlayer": 5,
+  "license_mention": 9,
+  "screenshots": 19
+ },
+ "finalist_code": {
+  "finalists_with_code": 73,
+  "median_commits_by_deadline": 71,
+  "median_source_kb": 1062,
+  "with_near_sdk_rust_contract": 64,
+  "with_tests": 69,
+  "median_test_files": 16,
+  "with_judge_doc": 26,
+  "with_license": 67,
+  "with_ci": 50,
+  "with_prestart_commits": 14,
+  "solo_author": 51,
+  "with_ai_coauthor_trailers": 34
+ },
+ "min_score": 0.12,
+ "excluded_pairs": [
+  [
+   "10kobo",
+   "blockfuselabs/10kobo-frontend"
+  ],
+  [
+   "CompanyOS",
+   "Jayesh1512/company-for-none"
+  ],
+  [
+   "Dragon Link",
+   "vertum111/lunearcy"
+  ],
+  [
+   "KAMERTON",
+   "interactive-media-lab-ops/opora"
+  ],
+  [
+   "Mosaec",
+   "Femtech-web/Sicara"
+  ]
+ ]
+}

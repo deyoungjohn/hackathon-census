@@ -17,7 +17,7 @@ Current main census (29 October 2026 release, updated 28 November 2026): **114 a
 | `hackathon_winners_compact_corpus_2026_10_29.md` | Compact corpus for ideation agents. |
 | `AGENTS.md`, `CLAUDE.md`, `AGENT_REGISTRY.md`, `CLAIMS.md` | How agents share the repository, their identifiers and work claims. |
 | `tools/` | `preflight.py` (release, copy, validator and hash checks) and `agent_attribution.py` (lists commits missing an agent identifier). |
-| `special-events/` | Reference material for single events, one folder per event named `<event>-<MM>-<YYYY>` (deadline month): 0G APAC input, Akindo study, Algorand x402 study, BNB Tokenized Stocks field study, the separate Colosseum and NEAR archives, the Nimiq input, the Stocklana study pack, the Monad Metropolis and Solana Mobile CLOCK IN field studies and the Zama reconciliation note. See its README. |
+| `special-events/` | Reference material for single events, one folder per event named `<event>-<MM>-<YYYY>` (deadline month): 0G APAC input, Akindo study, Algorand x402 study, BNB Tokenized Stocks field study, the separate Colosseum and NEAR archives, the Nimiq input, the Stocklana study pack, the Monad Metropolis and Solana Mobile CLOCK IN field studies, the NEAR HACKATHON shortlist study and the Zama reconciliation note. See its README. |
 | `studies/` | Cross-event studies kept out of the census (the Serial Builder Study). |
 | `reference/` | Historical handoff documents and original supplied lead files. |
 | `2026_Hackathons_Census_2026_10_22.zip` | Historical release (80/439). It is also the base the packaging script builds on. |
