@@ -8,6 +8,7 @@ Scope examples: `research: DoraHacks, 2026-10 results`, `research: deferred queu
 
 | Agent ID | Scope | Files to change | Claimed | Notes |
 |---|---|---|---|---|
+| claude-lead | NEAR HACKATHON (Nov 2026) shortlist: clone finalists; READMEs of similar non-shortlisted entries; separate study | special-events/near-hackathon-11-2026/ | 2026-11-28 | Shortlist published 2026-11-27; winners pending |
 
 ## Closed claims
 
