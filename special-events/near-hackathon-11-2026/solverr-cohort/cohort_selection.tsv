@@ -1,0 +1,72 @@
+1	merchant checkout / gateway	nearpay-money/nearpay
+1	merchant checkout / gateway	obsrvgmi/gateway
+1	merchant checkout / gateway	holyaustin/omnipay
+1	merchant checkout / gateway	Mandicrypt/BexleyPay
+1	merchant checkout / gateway	hackcat29/PayRouta
+1	merchant checkout / gateway	sopskistar/RouteTill
+1	merchant checkout / gateway	meetaminx/lona
+1	merchant checkout / gateway	space-rock/tilll
+1	merchant checkout / gateway	big14way/dues
+1	merchant checkout / gateway	IamYerhyer/near-intents-checkout
+1	merchant checkout / gateway	kungker/anypay-near-checkout
+1	merchant checkout / gateway	BigWave45/Pelargo
+1	merchant checkout / gateway	R-byte028/ROMBUS-
+1	merchant checkout / gateway	ExoDus768/XoDuspay-
+1	merchant checkout / gateway	nearswaps/nearswaps-checkout
+1	merchant checkout / gateway	SonOfUri/Tendr
+1	merchant checkout / gateway	Guglielmo15/intents-checkout
+1	merchant checkout / gateway	demir-sama/ferry-checkout
+1	merchant checkout / gateway	akaniooh/spendX
+1	merchant checkout / gateway	Timioni001/cascade
+1	merchant checkout / gateway	payminto-io/payminto-near
+1	merchant checkout / gateway	kate-ev/Anytill
+1	merchant checkout / gateway	thesithunyein/hasp
+1	merchant checkout / gateway	avelex/gateflow
+1	merchant checkout / gateway	Eshan276/settle
+1	merchant checkout / gateway	Kite-01/server
+1	merchant checkout / gateway	deyoungjohn/openrail
+1	merchant checkout / gateway	maxone01/frenzypay
+1	merchant checkout / gateway	manexustechnology/manexus-intents
+1	merchant checkout / gateway	port66-official/Near-intent
+1	merchant checkout / gateway	Kwespay/kwespay-near
+1	merchant checkout / gateway	farzadkb/near-recurra
+2	merchant QR / point of sale	aufaakmalbunaya/satuqr
+2	merchant QR / point of sale	ethcryptohub/nearpay-app
+2	merchant QR / point of sale	Risingtell/rajista-pay-near
+2	merchant QR / point of sale	KhaTruong123/anyqr
+2	merchant QR / point of sale	dev-doji/beeline-relay
+2	merchant QR / point of sale	Afropanda-Esports/whatsapp-intents-checkout
+2	merchant QR / point of sale	Dengel88/NEARHACKATON
+2	merchant QR / point of sale	neezer28/OJAagent
+2	merchant QR / point of sale	Rizzzo21/near-business-intent-shop
+2	merchant QR / point of sale	mekongintelligence-debug/sampan_near_pub
+2	invoice / payment links	DCRYPTOVILLE/oga-pay
+2	invoice / payment links	Sirjamnesy/nearzap
+2	invoice / payment links	ayinmodeolarewaju-bot/invoice-link
+2	invoice / payment links	Isaaco3349/Kobo
+2	invoice / payment links	AjnasNB/balancedue
+2	invoice / payment links	MFrancis-dev/settle
+2	invoice / payment links	Ayosensei/openteller
+2	invoice / payment links	Labi-Joy/neda
+2	invoice / payment links	rhapy01/Veyrufinance
+2	invoice / payment links	Taufiq-ul-islam/payflow-on-near
+2	invoice / payment links	Tofunmi-Baller/near-payflow
+2	invoice / payment links	Olusegun-Light/PayLink
+2	invoice / payment links	ZSP111/settl
+2	invoice / payment links	faze39/payday
+2	invoice / payment links	Sketchify-Dev/settleform
+2	invoice / payment links	jayplume/nearvoice
+2	invoice / payment links	GoodnessTech/PayMe
+2	invoice / payment links	queenellis2026-hash/paid-in-full-near
+2	invoice / payment links	riberasistemas/cobra-near
+2	invoice / payment links	Bellickkruz/paypact
+2	invoice / payment links	mallikaakash/Zap
+2	invoice / payment links	Frankjoe4u/carerail
+2	invoice / payment links	Jennivarl/qr-invoice
+2	invoice / payment links	HATWHY4041/pay-me-in-anything
+2	invoice / payment links	mhrk04/quietpay
+2	invoice / payment links	Darrkzero/allot
+2	invoice / payment links	geekpayco/geekpay
+2	invoice / payment links	starkdevx/Near-VielPay
+2	invoice / payment links	Blockchain-Oracle/tegata
+2	invoice / payment links	miku-wwl/invoiceflow-near
