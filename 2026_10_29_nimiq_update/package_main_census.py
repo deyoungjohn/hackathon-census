@@ -109,7 +109,7 @@ validation.update({
     "status": "PASS (canonical/graph/schema/CSV/nested/compact/workbook/ZIP members)",
     "hackathons": len(h), "projects": len(p),
     "canonical_fields": [len(h[0]), len(p[0])],
-    "all_workbook_canonical_cells": "PASS 2026-11-27 (build_review_workbook.py; cell-by-cell compare, float repr only)",
+    "all_workbook_canonical_cells": "PASS 2026-11-28 (build_review_workbook.py; cell-by-cell compare, float repr only)",
     "workbook_regenerated": True, "workbook_rows": wb_rows, "formula_errors": 0,
     "verified_pre_start_flags": sum(1 for a in p if a["commits_before_hackathon_start"] is True),
     "recheck_labels": len(queue),
@@ -117,7 +117,7 @@ validation.update({
     "package_base_zip": previous.name,
     "package_members_overridden_from_current_dir": len(overridden),
     "package_members_added_from_current_dir": added,
-    "packaged_at": "2026-11-27",
+    "packaged_at": "2026-11-28",
 })
 files["package_validation.json"] = (json.dumps(validation, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
 files["SHA256SUMS.txt"] = "".join(f"{hashlib.sha256(b).hexdigest()}  {n}\n" for n, b in sorted(files.items())).encode()

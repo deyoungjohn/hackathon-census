@@ -6,8 +6,8 @@
   "nested_census": "2026_Hackathons_Census_2026_10_29.jsonl",
   "compact_corpus": "hackathon_winners_compact_corpus_2026_10_29.md",
   "counts": {
-    "award_units": 143,
-    "rewarded_submissions": 737,
+    "award_units": 114,
+    "rewarded_submissions": 543,
     "hackathon_fields": 49,
     "project_fields": 30,
     "verified_pre_start_flags": 59

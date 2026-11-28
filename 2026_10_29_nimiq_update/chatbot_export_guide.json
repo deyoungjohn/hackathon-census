@@ -2,14 +2,14 @@
   "record_type": "dataset_guide",
   "title": "2026_Hackathons_Census",
   "exported_at": "2026-11-16",
-  "last_research_update": "2026-11-27",
+  "last_research_update": "2026-11-28",
   "scope": "Continuous main census of qualifying Web3, AI and AI × Web3 project-building competitions whose official results were announced from 1 January 2026 onward, with no closing month. Separate studies (Akindo, Colosseum archive, NEAR archive, serial-builder study) are not merged.",
   "counts": {
-    "competitions_or_independently_judged_award_units": 143,
-    "rewarded_submission_records": 737,
-    "data_lines": 143,
+    "competitions_or_independently_judged_award_units": 114,
+    "rewarded_submission_records": 543,
+    "data_lines": 114,
     "guide_lines": 1,
-    "total_jsonl_lines": 144,
+    "total_jsonl_lines": 115,
     "hackathon_attributes_per_record": 49,
     "project_attributes_per_record": 30
   },
@@ -389,19 +389,19 @@
     "reference_study": "special-events/solana-mobile-clock-in-10-2026/ (winners vs GitHub-found entrants; not census data)"
   },
   "superteam_sidetracks_and_dossier_gaps_2026_11_27": {
-    "summary": "29 Superteam Earn side-track units announced by 2026-11-27 (mostly Colosseum Crypto World's Fair regional and sponsor tracks) with 194 winners, imported from the deferred queue; 3 credit-only listings excluded. Names, repositories and team sizes completed from the Colosseum project directory in the user's signed-in session where linked or matched. Award-time code reads at the deadline commit for 249 records; 131 linked repositories private or removed; 65 existing records gained a repository; 9 new verified pre-start flags.",
+    "summary": "On 2026-11-27, 29 Superteam Earn side-track units (194 winners) were imported; on 2026-11-28 they were moved out of the main census by user instruction and are kept as a side event in special-events/superteam-sidetracks-10-2026/ until Colosseum's Crypto World's Fair main results. Still in the main census from that day's work: award-time code reads, 65 repositories attached to existing records and 9 verified pre-start flags.",
     "payloads": [
-      "superteam_cwf_sidetracks_additions_2026_11_27.json",
       "deep_review_repository_updates_2026_11_27.json"
     ],
     "apply_scripts": [
-      "apply_superteam_cwf_sidetracks_2026_11_27.py",
       "apply_deep_review_repository_updates_2026_11_27.py"
     ],
     "ledger": "discovery_recheck_2026_11_27.jsonl",
-    "dossiers": "main_deep_review_dossiers_2026_11_27.jsonl",
-    "gaps": "main_deep_review_gaps_2026_11_27.jsonl",
+    "dossiers": "main_deep_review_dossiers_2026_11_28.jsonl",
+    "gaps": "main_deep_review_gaps_2026_11_28.jsonl",
     "repository_evidence": "main_deep_review_repository_evidence_2026_11_27.json",
-    "dossier_builder": "build_dossiers_2026_11_27.py"
+    "dossier_builder": "build_dossiers_2026_11_28.py (filters the 2026_11_27 files to the main census)",
+    "side_event": "special-events/superteam-sidetracks-10-2026/",
+    "hold_ledger": "discovery_recheck_2026_11_28.jsonl"
   }
 }
